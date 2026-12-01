@@ -1,647 +1,233 @@
-# Delta Air Lines | Business Analyst Improvement Case
+# GFAM | Delta Business Analysis Improvement Case
 
-## Operational Performance & Process Improvement
+**Author:** Aamir Sohaib  
+**Status:** Completed portfolio proposal; operational implementation and stakeholder validation have not occurred.  
+**Evidence:** 2025 BTS-derived operational reporting, executed EDA notebook, consolidated FY2021–2025 financial reporting, and owner-reported retrospective ML evaluation.  
+**Independence:** This project is not affiliated with or endorsed by Delta Air Lines.
 
-**Project:** Delta Air Lines | Operational & Financial Intelligence
+## 1. Decision and business problem
 
-**Author:** Aamir Sohaib
+Recommend a limited, human-reviewed pilot of earlier disruption assessment for flights serving LGA, with network-wide retrospective benchmarking. Prioritize sufficiently large airport/route/time groups using both delay volume and rates. The pilot is a proposal, not an implemented Delta process or an assertion that LGA caused inbound delays.
 
-**Business Analysis Phase:** Phase 3
+LGA combines 18,554 delayed eligible arrivals with a 23.46% destination delay rate, compared with 19.44% for the analyzed network. Its September and December rates were 13.37% and 34.55%, respectively. These are descriptive differences, not seasonally adjusted causal effects. ATL has greater absolute exposure (46,481 delayed arrivals), but its 16.93% rate is below the network average; volume alone is not sufficient to select a poor-performing location.
 
-**Current Status:** Planned — Preliminary Evidence Established
+The process problem is a proposed decision-support gap: retrospective reporting can identify disruption patterns, but does not itself establish a controlled workflow for reviewing a prospective risk queue, recording actions, and measuring incremental benefit. Delta's actual internal workflow has not been observed.
 
-**Data Sources:** BTS Flight Operations, Delta Financial Reports
+**Business objective:** Determine whether a capacity-limited, human-reviewed risk queue can improve identification of actionable disruption exposure and support measurable operational decisions without increasing cancellations, workload, or unsafe operational pressure.
 
-**Operational Analysis Period:** January–December 2025
+## 2. Evidence and population reconciliation
 
----
+| Population / measure | Value | Verification boundary |
+|---|---:|---|
+| Original Delta-marketed domestic records | 1,626,898 | Existing reporting exports reconcile |
+| Descriptive eligible arrivals | 1,600,753 | Not cancelled/diverted; valid arrival delay |
+| Descriptive delayed arrivals | 311,211 | Arrival delay ≥15 minutes |
+| EDA eligible flights | 1,600,752 | Executed notebook additionally excludes non-positive scheduled duration |
+| EDA delayed arrivals | 311,210 | One excluded invalid-duration record was delayed |
+| Late departures in recovery analysis | 299,006 | Sum of five distance-band counts in executed EDA output |
+| Recovered late departures | 52,374 | Sum of five distance-band recovered counts |
+| Recovery success rate | 17.52% | 52,374 / 299,006; arrival delay <15 after departure delay ≥15 |
+| Owner-reported eligible ML population | 1,600,744 | Eight short-duration records are flagged in EDA; final exclusion rule awaits ML source inspection |
+| Owner-reported test population | 258,903 | Confusion counts reconcile |
+| True positives / false positives | 15,880 / 29,571 | Owner-reported; arithmetic checked |
+| False negatives / true negatives | 41,964 / 171,488 | Owner-reported; arithmetic checked |
+| Precision / recall | 34.94% / 27.45% | Recomputed from counts |
+| F1 / alert rate | 0.3075 / 17.56% | Recomputed from counts |
+| Actual test delay rate | 22.34% | 57,844 / 258,903 |
+| Missed share of actual test delays | 72.55% | 41,964 / 57,844 |
+| ROC-AUC / average precision | 0.6373 / 0.3196 | Owner-reported; cannot be recomputed without scores |
 
-## 1. Problem Statement
+The ML model is **LightGBM Advanced Tuned**, described as a retrospective risk-prioritization prototype. EDA proposes scoring 60 minutes before scheduled departure; actual final feature availability and split dates require verification from the completed ML notebook. Departure-delay and recovery information belongs to retrospective outcome analysis and must not become a pre-departure predictor.
 
-### Business Context
+Sources: [executed EDA](../notebooks/01_exploration.ipynb), [monthly operations](../powerBI/vw_monthly_operations.csv), [airport-month operations](../powerBI/vw_airport_monthly_operations.csv), [reporting SQL](../sql/04_powerbi_views.sql), and [report identity audit](powerbi_consolidation_audit.md).
 
-Airline operational disruptions create challenges
-for scheduling, reliability, resource allocation,
-and customer service.
+## 3. Stakeholders and proposed governance
 
-The completed operational analysis identified
-differences in delay performance across airports,
-routes, operating carriers, and reporting periods.
+All roles below are hypothetical stakeholder roles. No interviews, approvals, or organizational commitments are claimed.
 
-These findings provide potential opportunities
-for further business investigation.
-
-### Preliminary Business Problem
-
-Certain airports and operating periods exhibit
-elevated arrival-delay volumes, delay rates,
-or seasonal deterioration.
-
-However, the analytical results do not yet
-establish the underlying operational causes.
-
-### Business Analysis Objective
-
-Identify one material, evidence-backed operational
-problem and develop a structured improvement proposal.
-
-The proposal should:
-
-- Define a specific business problem.
-- Identify affected stakeholders.
-- Investigate potential root causes.
-- Document current operational processes.
-- Identify opportunities for improvement.
-- Define business requirements.
-- Establish measurable success criteria.
-- Assess implementation risks and constraints.
-
-**Final problem selection: Pending Phase 3 investigation.**
-
----
-
-## 2. Evidence
-
-### 2.1 Network-Wide Operational Performance
-
-The completed SQL analysis established the
-following 2025 results:
-
-| Metric | Result |
-|---|---:|
-| Total Flights | 1,626,898 |
-| Eligible Arrivals | 1,600,753 |
-| Delayed Arrivals | 311,211 |
-| On-Time Arrival Rate | 80.56% |
-| Arrival Delay Rate | 19.44% |
-| Cancellation Rate | 1.36% |
-| Diversion Rate | 0.24% |
-
-These metrics establish the network-level
-baseline for evaluating potential problems.
-
-### 2.2 Candidate A — Atlanta Delay Volume
-
-Atlanta (ATL) recorded:
-
-- 46,481 delayed arrivals.
-- Approximately 14.94% of analyzed network delays.
-- A destination arrival-delay rate of 16.93%.
-
-The network-wide delay rate was 19.44%.
-
-### Interpretation
-
-ATL had the highest delay volume, but its
-delay rate was below the network average.
-
-This suggests substantial operational exposure
-due to flight volume.
-
-It does not establish that ATL has unusually
-poor delay performance.
-
-### Potential Investigation
-
-Examine whether specific routes, departure
-periods, or disruption categories account
-for a disproportionate share of ATL delays.
-
-**Status: Candidate only**
-
----
-
-### 2.3 Candidate B — LaGuardia Performance
-
-LaGuardia (LGA) recorded:
-
-- 18,554 delayed arrivals.
-- A destination arrival-delay rate of 23.46%.
-- A December-versus-September delay-rate
-  increase of 21.18 percentage points.
-
-The analysis identified LGA as a location
-combining substantial delay volume with
-an above-average delay rate.
-
-### Potential Investigation
-
-Examine:
-
-- Seasonal delay patterns
-- High-delay routes
-- Operating-carrier differences
-- Scheduled departure periods
-- Reported delay attribution
-- Operational processes relevant to disruption
-
-### Important Limitation
-
-The BTS destination airport does not
-necessarily indicate where a delay originated.
-
-**Status: Candidate only**
-
----
-
-### 2.4 Candidate C — Seasonal Disruption
-
-Network-wide monthly performance varied
-substantially during 2025.
-
-| Month | On-Time Arrival Rate |
-|---|---:|
-| September | 87.46% |
-| December | 73.16% |
-
-The difference was:
-
-**14.30 percentage points**
-
-Among six selected airports,
-Chicago O'Hare (ORD) showed a
-December-versus-September delay-rate
-increase of 25.13 percentage points.
-
-### Potential Investigation
-
-Examine seasonal changes in:
-
-- Operational demand
-- Flight scheduling
-- Delay attribution
-- Airport-specific patterns
-- Route exposure
-
-Weather and capacity constraints may be
-relevant hypotheses, but the observed data
-alone does not establish their causal effects.
-
-**Status: Candidate only**
-
----
-
-### 2.5 Evidence Sources
-
-The preliminary findings are supported by:
-
-[SQL Operational Analysis](../sql/03_analysis.sql)
-
-[Data Validation Report](validation_report.md)
-
-[Operational Intelligence Dashboard](../powerBI/screenshots/02-Operational_Intelligence.png)
-
-### Evidence Limitations
-
-The existing analysis is primarily descriptive.
-
-It identifies where disruptions occur but
-does not independently establish why they occur.
-
-Additional investigation is required before
-recommending operational process changes.
-
----
-
-## 3. Stakeholder Map
-
-The following represents a preliminary
-stakeholder assessment for the planned
-improvement case.
-
-These are proposed stakeholder roles,
-not individuals who participated in
-the independent project.
-
-| Stakeholder | Potential Interest | Information Required |
+| Role | Interest / power | Information and engagement |
 |---|---|---|
-| Executive Leadership | Operational reliability | Business impact and proposed outcomes |
-| Airport Operations | Ground and airport processes | Operational workflows and constraints |
-| Network Planning | Schedules and route performance | Scheduling patterns and capacity |
-| Flight Operations | Aircraft and crew coordination | Operational dependencies |
-| Finance / FP&A | Financial feasibility | Implementation costs and benefits |
-| Business Intelligence | KPI monitoring | Reporting requirements and data definitions |
-| Data Analytics | Evidence and measurement | Analytical findings and limitations |
+| Pilot sponsor / operations leadership | High / high | Scope, service reliability, guardrails; approve pilot gates |
+| Airport operations lead | High / high | Actionable queue, constraints, workload; co-design review workflow |
+| Network planning / operations control | High / high | Route/schedule dependencies; validate intervention feasibility |
+| Flight operations / safety representative | High / high | Operational constraints; reject unsafe or unauthorized actions |
+| Data science lead | High / medium | Feature provenance, model behavior, drift and scoring integrity |
+| BI / data engineering lead | High / medium | Stable definitions, refresh lineage, report behavior |
+| Finance / FP&A | Medium / high | Incremental costs, auditable benefit attribution, scenario assumptions |
+| Business analyst / change lead | High / medium | Requirements, process design, adoption and issue resolution |
+| Front-line reviewers | High / medium | Clear instructions, manageable review capacity and feedback |
 
-### Phase 3 Task
+### Proposed RACI
 
-Refine the stakeholder map after selecting
-the specific business problem.
+R = responsible; A = accountable; C = consulted; I = informed. Each activity has one accountable role.
 
----
+| Activity | Sponsor | Ops lead | DS lead | BI lead | Finance | BA / change | Safety |
+|---|---|---|---|---|---|---|---|
+| Scope and pilot gate approval | A | R | C | I | C | R | C |
+| Source and scoring validation | I | C | A/R | R | I | C | C |
+| Review queue and action approval | I | A/R | C | I | I | C | C |
+| Operational safety controls | I | R | C | I | I | C | A |
+| KPI reporting and reconciliation | I | C | C | A/R | C | R | I |
+| Benefit evaluation | A | C | C | R | R | C | I |
+| Training and adoption | I | A | C | C | I | R | C |
+| Go / revise / stop decision | A | R | C | C | C | R | C |
 
-## 4. Root-Cause Analysis
+## 4. AS-IS process — illustrative analytical baseline
 
-### Current Status
+This map represents the portfolio's available analytical workflow, not verified Delta procedures.
 
-**Not yet performed.**
+```mermaid
+flowchart TD
+ A["Historical public data"] --> B["Clean and validate"]
+ B --> C["Monthly SQL and Power BI reporting"]
+ C --> D["Analyst investigates hotspots"]
+ D --> E["Management review hypothesis"]
+ E --> F["No observed intervention log or counterfactual"]
+```
 
-The completed SQL analysis identified
-performance patterns and potential
-investigation areas.
+Inputs are historical flight outcomes, reported delay-attribution minutes, financial statements and fuel benchmarks. Outputs are performance indicators and investigation priorities. The public data does not expose real-time aircraft/crew constraints, action authority, marginal disruption costs, or an operational decision log.
 
-It did not establish a verified
-root-cause explanation.
+## 5. TO-BE process — proposed pilot
 
-### Proposed Investigation Methods
+```mermaid
+flowchart TD
+ A["Validate scoring inputs and freshness"] --> B{"Data and model checks pass?"}
+ B -->|No| C["Suspend model queue; use established review"]
+ B -->|Yes| D["Rank risk within agreed capacity"]
+ D --> E{"Reviewer finds an actionable case?"}
+ E -->|No| F["Record reason and monitor"]
+ E -->|Yes| G["Authorized operations team assesses action"]
+ G --> H["Log action, effort and outcome"]
+ F --> H
+ H --> I["Compare outcomes and guardrails"]
+ I --> J{"Pilot gate"}
+ J -->|Pass| K["Sponsor considers limited expansion"]
+ J -->|Fail| L["Revise or stop"]
+```
 
-Depending on the selected problem,
-Phase 3 may use:
+The model informs review priority. It does not dispatch aircraft, alter safety decisions, cancel flights, or replace operations control.
 
-- Five Whys analysis
-- Fishbone diagrams
-- Process mapping
-- Pareto analysis
-- Comparative performance analysis
-- Stakeholder requirement analysis
+## 6. Gap and root-cause assessment
 
-### Required Evidence
-
-The final case should distinguish:
-
-1. Observed operational outcomes.
-2. Statistical associations.
-3. Potential contributing factors.
-4. Verified root causes, where evidence permits.
-
-Correlation must not be presented as causation.
-
----
-
-## 5. AS-IS Process
-
-### Objective
-
-Document the existing operational process
-associated with the selected problem.
-
-### Planned Deliverables
-
-- Current process map
-- Process activities
-- Decision points
-- Responsible stakeholder roles
-- Inputs and outputs
-- Operational dependencies
-- Known constraints
-- Identified process inefficiencies
-
-### Evidence Requirement
-
-Public data may not provide sufficient
-information to reconstruct Delta's
-actual internal operating procedures.
-
-Where necessary, the case will use
-an explicitly labeled illustrative
-process model.
-
-An illustrative model must not be
-represented as a verified Delta process.
-
-**Status: Pending**
-
----
-
-## 6. TO-BE Process
-
-### Objective
-
-Design a potential improved process
-based on the selected business problem
-and available evidence.
-
-### Planned Deliverables
-
-- Proposed process map
-- Recommended changes
-- Decision-support requirements
-- Relevant monitoring KPIs
-- Stakeholder responsibilities
-- Implementation considerations
-- Expected operational outcomes
-
-The TO-BE process will be developed
-only after the problem and available
-root-cause evidence have been assessed.
-
-**Status: Pending**
-
----
-
-## 7. Business Requirements
-
-Business requirements will be finalized
-during Phase 3.
-
-The following table defines the
-documentation structure.
-
-| ID | Requirement | Priority | Rationale | Status |
-|---|---|---|---|---|
-| BR-01 | Define selected operational problem | TBD | Establish business scope | Pending |
-| BR-02 | Establish measurable baseline | TBD | Enable performance evaluation | Pending |
-| BR-03 | Identify required operational information | TBD | Support decision-making | Pending |
-| BR-04 | Define proposed process improvement | TBD | Address selected problem | Pending |
-| BR-05 | Establish monitoring and reporting needs | TBD | Track results | Pending |
-
-These entries describe requirements
-development activities.
-
-They are not approved requirements
-from Delta or any external stakeholder.
-
-### Planned Requirement Categories
-
-- Business requirements
-- Functional requirements
-- Non-functional requirements
-- Reporting requirements
-- Data requirements
-- Acceptance criteria
-
----
-
-## 8. KPI Definitions
-
-Final KPIs will depend on the
-selected business problem.
-
-Candidate measures include:
-
-| KPI | Definition |
-|---|---|
-| Arrival Delay Rate | Delayed eligible arrivals / eligible arrivals |
-| On-Time Arrival Rate | On-time eligible arrivals / eligible arrivals |
-| Cancellation Rate | Cancelled flights / total flights |
-| Diversion Rate | Diverted flights / total flights |
-| Delay Attribution Minutes | Source-reported minutes by category |
-| Route Delay Rate | Delayed eligible arrivals on a route / eligible route arrivals |
-| Airport Delay Rate | Delayed eligible arrivals at a destination / eligible destination arrivals |
-
-### Measurement Principles
-
-KPIs should have:
-
-- Clearly defined populations
-- Consistent denominators
-- Appropriate reporting periods
-- Documented data sources
-- Defined comparison groups
-- Transparent calculation rules
-
-The final case will select only
-those KPIs relevant to its problem.
-
----
-
-## 9. Acceptance Criteria
-
-Acceptance criteria have not
-yet been established.
-
-During Phase 3, they should be:
-
-- Specific
-- Measurable
-- Relevant to the business problem
-- Supported by reliable data
-- Realistic for the proposed intervention
-- Linked to business requirements
-
-### Acceptance Criteria Template
-
-| ID | Related Requirement | Acceptance Criterion | Validation Method |
+| Gap / observed pattern | Hypothesis | Evidence needed | Proposed response |
 |---|---|---|---|
-| AC-01 | TBD | TBD | TBD |
-| AC-02 | TBD | TBD | TBD |
-| AC-03 | TBD | TBD | TBD |
+| LGA delay-rate and seasonal exposure | Time/route mix, capacity or upstream disruption may contribute | Stratified routes, departure times, comparable periods, operational review | Select a narrow pilot cohort and compare like-for-like groups |
+| Carrier and Late Aircraft jointly account for 71.66% of attributed minutes | Aircraft rotations or controllable process constraints may matter | Rotation, turnaround, staffing and action logs | Investigate with operations; do not equate attribution with root cause |
+| Recovery depends strongly on initial delay severity | Late intervention may offer less opportunity | Time-stamped decisions and actionability assessments | Test earlier review and record reasons for non-action |
+| Most actual test delays are missed | Current features and ranking have limited discrimination | Score distributions, subgroup recall, drift, feature provenance | Retain normal monitoring and assess missed-delay cohorts |
+| Probability calibration is not yet verified | Raw scores may not match realized frequencies | Calibration bins, Brier score, reliability plot on untouched periods | Display ranking cautiously; validate before probability-based costing |
+| No observed action-cost-benefit linkage | Financial impact cannot be inferred from consolidated expenses | Incremental case-level costs and controlled outcome comparison | Use scenarios only until measured evidence exists |
 
-Performance targets will not be
-invented without an appropriate
-baseline and supporting rationale.
+No verified operational root cause has been established. Weather, congestion, staffing, rotations and scheduling are investigation hypotheses. A Five Whys workshop should begin only after an operations-supported failure case is available; it must not invent interview evidence.
 
----
+## 7. Requirements, MoSCoW and traceability
 
-## 10. Recommended Actions
+These are proposed portfolio requirements, not approved Delta requirements.
 
-### Current Status
+| ID / type | Requirement | MoSCoW | Acceptance criterion / evidence | Proposed owner |
+|---|---|---|---|---|
+| BR-01 Business | Define pilot cohort, decision time and capacity before launch | Must | Signed pilot specification names airport, routes, period, K reviews/shift and decision authority | Sponsor / Ops |
+| DR-01 Data | Preserve population lineage and exclusions | Must | Reconcile original, descriptive, EDA, train, validation and test counts with reason-coded exclusions | DS / BI |
+| FR-01 Functional | Score only information available at the decision cutoff | Must | Feature allowlist and timestamp audit exclude actual outcomes and future information | DS |
+| FR-02 Functional | Prioritize within approved reviewer capacity | Must | Queue never exceeds agreed K per shift; all overflow and overrides logged | Ops / DS |
+| FR-03 Functional | Record every reviewed case and action decision | Must | Every reviewed row has model version, decision time, reviewer role, action/reason and effort | Ops / BI |
+| FR-04 Functional | Report classification outcomes and model limitations | Must | Exact confusion reconciliation and metric checks; missing score-dependent diagnostics visibly identified | DS / BI |
+| FR-05 Functional | Separate descriptive, test-summary and scenario filters | Must | Date/airport selections do not misleadingly alter fixed test summaries or global risk-band rates | BI |
+| NFR-01 Reliability | Fail safely on invalid/stale inputs | Must | Missing required fields, unknown schema or failed freshness checks suspend the model queue | BI / DS |
+| NFR-02 Reproducibility | Reproduce scores from frozen inputs and a versioned model | Must | Clean-environment scoring reproduces the recorded row IDs, probabilities and classifications within documented tolerance | DS |
+| NFR-03 Accessibility | Provide readable, consistent reporting | Must | No clipping/overlap; counts and rates labeled; risk conveyed through text as well as color | BI / BA |
+| NFR-04 Governance | Preserve access and operational authority boundaries | Must | No public exposure or autonomous operational action introduced by the pilot | Sponsor / Safety |
+| FR-06 Explainability | Present validated SHAP output with correct units | Should | Feature order, background population, class, output space and sampling are documented; no causal wording | DS |
+| FR-07 Monitoring | Compare seasonal and subgroup performance | Should | Monthly metrics include counts, prevalence, precision, recall, calibration and flagged volume | DS / BI |
+| FR-08 Recovery | Report recovery by initial severity and distance | Should | Recovery numerator and late-departure denominator reconcile with eligible EDA records | BI |
+| FR-09 Scenario | Provide editable financial assumptions | Could | Every result recomputes from disclosed costs, capacity, actionability and assumed efficacy | Finance / BI |
+| OOS-01 Scope | Production dispatch integration or proven savings claims | Won't in this phase | Portfolio labels remain retrospective; pilot outcomes are not represented as achieved | Sponsor |
 
-**Final recommendations: Pending**
+## 8. KPI framework and acceptance gates
 
-The completed analysis supports
-further investigation rather than
-a specific untested intervention.
+| KPI | Definition / denominator | Baseline | Proposed decision use |
+|---|---|---|---|
+| Arrival delay rate | Arrivals ≥15 minutes late / eligible completed arrivals | Network 19.44%; LGA 23.46% in 2025 | Operational outcome; compare aligned cohorts |
+| Cancellation / diversion rates | Cancelled or diverted / all flights; separately measured | 1.36% / 0.24% network | Guardrails against apparent improvement through exclusions |
+| Recovery success | Departures ≥15 minutes late arriving <15 minutes late / eligible departures ≥15 minutes late | 17.52% in EDA | Retrospective resilience; not causal intervention efficacy |
+| Precision / recall | TP/(TP+FP); TP/(TP+FN) | 34.94% / 27.45% owner-reported test counts | Review yield and missed-delay exposure |
+| Alert rate | Flagged flights / scored flights | 17.56% owner-reported test counts | Workload proxy, not approved intervention capacity |
+| Precision at capacity K | True delayed outcomes among top-K / K | Not established | Evaluate realistic fixed review capacity |
+| Review coverage | Reviewed alerts / alerts offered to reviewers | Not established | Adoption and workload |
+| Actionability | Cases with a feasible authorized action / reviewed cases | Not established | Distinguish a correct prediction from an actionable case |
+| Decision latency | Review completion time minus queue creation time | Not established | Feasibility within operational lead time |
+| Calibration / Brier score | Predicted probabilities vs binary outcomes | Not verified | Probability reliability and seasonal monitoring |
+| Incremental net benefit | Attributable avoided marginal cost less review, action and platform costs | Not measured | Finance-led pilot evaluation |
 
-### Preliminary Investigation Priorities
+No untested delay-reduction target is presented as evidence-backed. Before launch, the sponsor must choose the smallest worthwhile effect, maximum acceptable workload, service guardrails and minimum sample size. A statistician should design the measurement around clustering by route/day and seasonal variation.
 
-1. Evaluate LGA's combination of elevated
-   delay volume, delay rate, and seasonality.
-2. Examine ATL's contribution to total
-   delayed arrivals.
-3. Investigate the seasonal deterioration
-   observed at selected airports.
-4. Compare route-level and operating-carrier
-   performance within candidate locations.
-5. Review the reported delay categories
-   and their analytical limitations.
+**Release acceptance:** population lineage, source artifacts, scoring reproduction, DAX reconciliation, accessibility review, and source-status labeling pass. Source-dependent ML checks currently remain open.
 
-These are investigation priorities,
-not verified solutions.
+**Pilot launch acceptance:** named operations authority, approved K, training, action log, data-failure fallback and pre-registered evaluation plan are present.
 
-### Final Recommendation Requirements
+**Expansion acceptance:** a prospectively defined analysis demonstrates a meaningful benefit with uncertainty reported, no material guardrail deterioration, and finance-validated incremental costs. Otherwise revise or stop.
 
-Any final recommendation should include:
+## 9. Intervention strategy and pilot roadmap
 
-- Supporting evidence
-- Business rationale
-- Affected stakeholders
-- Implementation assumptions
-- Relevant risks
-- Measurement approach
-- Expected operational outcomes
+| Stage | Illustrative duration | Deliverables and gate |
+|---|---|---|
+| 0 — Evidence and design | Weeks 1–2 | Verify final ML files, feature availability, calibration and split provenance; agree cohort, K and authority |
+| 1 — Shadow operation | Weeks 3–4 | Generate a queue without operational changes; measure precision at K, missing data, reviewer burden and actionability |
+| 2 — Controlled pilot | Weeks 5–8 | Test only authorized interventions with a pre-specified comparison; capture actions, costs, outcomes and spillovers |
+| 3 — Evaluation | Weeks 9–10 | Analyze effect and confidence intervals, seasonal/subgroup results, guardrails and net benefit |
+| 4 — Decision | After evaluation | Sponsor decides stop, revise or limited expansion; maintain rollback and monitoring |
 
----
+Durations are planning assumptions. They are not committed delivery dates or a claim that ten weeks is statistically sufficient.
 
-## 11. Expected Business Benefits
+Candidate interventions include earlier coordination review, targeted turnaround-risk investigation, and improved handoff visibility. Operational specialists must establish feasibility. There is no proposal to pressure crews to recover time, bypass safety controls, or treat all flagged flights as intervention candidates.
 
-### Current Status
+Prefer randomization within operationally feasible units; otherwise document a justified matched comparison or difference-in-differences design, its assumptions, spillovers and residual confounding. The historical model evaluation is not evidence that an intervention reduces delays.
 
-**Not quantified.**
+## 10. Financial scenario analysis — hypothetical only
 
-The project has not established
-a defensible relationship between
-a proposed operational intervention
-and a measurable financial benefit.
+The consolidated financial statements provide context, not a per-flight cost allocation. The following scenarios are illustrative arithmetic and are not Delta cost estimates, a forecast, or demonstrated savings.
 
-### Potential Benefit Categories
+For 1,000 reviewed alerts, let:
+- p = 15,880 / 45,451 = 0.34938725 (historical owner-reported test precision).
+- a = assumed fraction of true-positive cases with a feasible intervention.
+- e = assumed effectiveness among actionable true-positive cases.
+- c = assumed avoidable marginal cost per prevented delayed flight.
+- Review cost = assumed $5 per reviewed alert; fixed pilot cost = assumed $1,000.
 
-Depending on the selected problem:
+Expected prevented delays = 1,000 × p × a × e.  
+Gross benefit = expected prevented delays × c.  
+Net benefit = gross benefit − $5,000 − $1,000.  
+Break-even c = $6,000 / expected prevented delays.
 
-- Improved service reliability
-- Lower arrival-delay frequency
-- Better operational visibility
-- Improved management reporting
-- More consistent decisions
-- More effective disruption monitoring
+| Scenario | a | e | Assumed c | Expected prevented delays | Gross benefit | Net benefit |
+|---|---:|---:|---:|---:|---:|---:|
+| Conservative | 25% | 10% | $100 | 8.73 | $873 | −$5,127 |
+| Central | 50% | 20% | $150 | 34.94 | $5,241 | −$759 |
+| Optimistic | 75% | 30% | $200 | 78.61 | $15,722 | $9,722 |
 
-These are potential outcomes,
-not achieved results.
+The historical precision is not guaranteed for the pilot, LGA, future periods, or a top-K queue. All other inputs are invented scenario assumptions. Action costs beyond the assumed review and fixed costs would reduce net benefit further. Delay-minute and delayed-flight benefits must not be added without checking overlap. Do not infer actual operating margin improvement from this table.
 
-### Financial Benefits
+## 11. Risk register
 
-Financial savings will not be
-estimated without:
+| Risk | Likelihood / impact | Mitigation and owner |
+|---|---|---|
+| Seasonal and future-year distribution shift | High / high | Shadow testing and monthly evaluation; DS |
+| Missed delays create false confidence | High / high | Retain established monitoring; disclose 72.55% missed test delays; Ops |
+| False positives overload reviewers | High / medium | K cap, precision-at-K and workload monitoring; Ops |
+| Score miscalibration | Unknown / high | Reliability plot and Brier assessment before probability-based decisions; DS |
+| Leakage or unavailable historical schedule features | Medium / high | Timestamp provenance and allowlist audit; DS |
+| Survivor bias from completed-flight eligibility | High / high | Monitor cancellations/diversions separately; BI |
+| Root-cause attribution overreach | Medium / high | Treat associations and SHAP as non-causal; BA |
+| Unsupported financial benefit claim | Medium / high | Clearly labeled scenarios; independent marginal-cost evidence; Finance |
+| Stakeholder or action-log non-adoption | Medium / medium | Co-design, role training and feedback; BA / Ops |
+| Report duplication or model dependency breakage | Medium / high | Canonical report IDs, dependency audit and versioned documentation; BI |
 
-1. A clearly defined intervention.
-2. An evidence-supported impact estimate.
-3. Relevant operational cost information.
-4. Transparent assumptions.
-5. A defensible calculation method.
+## 12. Change management and recommendation
 
-Delta's consolidated financial results
-will not be used to invent route-level
-or airport-level savings.
+Co-design a reviewer playbook with operations and safety representatives. Provide role-based training on false positives, missed delays, conditional eligibility, overrides and escalation. Use short shadow-stage feedback reviews and a versioned decision log. The BA owns requirement changes; the sponsor owns scope and funding; DS owns model versions; BI owns published definitions.
 
----
+The appropriate recommendation is **a gated feasibility pilot**, conditional on completing source verification and operational design. It is not a production deployment recommendation. No operational intervention, causal improvement, or financial savings has been demonstrated by this independent portfolio project.
 
-## 12. Risks and Limitations
+## Supporting documentation
 
-| Risk or Limitation | Consideration |
-|---|---|
-| Descriptive evidence | Observed delays do not establish causes |
-| Public-data limitations | Internal processes may not be observable |
-| Airport attribution | Destination does not necessarily indicate delay origin |
-| Seasonal variation | Comparisons must account for changing conditions |
-| Route differences | Operational comparisons may not be directly equivalent |
-| Sample size | Small groups can produce unstable percentages |
-| Financial attribution | Consolidated costs cannot be assigned directly to domestic routes |
-| Stakeholder assumptions | Actual Delta stakeholder requirements are unavailable |
-| Implementation feasibility | Changes require operational assessment |
-| Benefit estimates | Financial outcomes require defensible evidence |
-
-### Analytical Integrity
-
-This independent portfolio project
-does not claim:
-
-- Access to Delta's internal systems
-- Direct engagement with Delta management
-- Verified internal process documentation
-- Implementation of operational changes
-- Proven cost savings
-- Causal proof from descriptive analysis
-
----
-
-## 13. Case Selection Framework
-
-Before developing the final improvement
-proposal, candidate problems should
-be compared using consistent criteria.
-
-| Selection Criterion | Assessment Question |
-|---|---|
-| Business Materiality | Is the problem operationally meaningful? |
-| Data Evidence | Is it supported by validated observations? |
-| Performance Gap | Is the problem significant after normalization? |
-| Actionability | Can a realistic intervention be proposed? |
-| Stakeholder Relevance | Does it affect meaningful business decisions? |
-| Measurement | Can improvement be evaluated? |
-| Feasibility | Can the case be developed using available information? |
-
-The selected problem must be documented
-with its supporting rationale.
-
-### Candidate Problems
-
-- Atlanta delay-volume concentration
-- LaGuardia performance and seasonality
-- Seasonal disruption at selected airports
-
-**Final selection: Pending**
-
----
-
-## 14. Phase 3 Deliverables
-
-The completed Business Analyst case
-should contain:
-
-1. Selected business problem
-2. Supporting analytical evidence
-3. Stakeholder assessment
-4. Root-cause investigation
-5. AS-IS process representation
-6. TO-BE process proposal
-7. Business requirements
-8. Functional and non-functional requirements
-9. Defined KPIs
-10. Acceptance criteria
-11. Recommended actions
-12. Risks and assumptions
-13. Benefits assessment
-14. Executive recommendation
-
-All conclusions must distinguish
-verified findings from proposed
-changes and assumptions.
-
----
-
-## 15. Current Project Position
-
-### Completed
-
-- Python data preparation
-- PostgreSQL database development
-- SQL operational analysis
-- SQL financial analysis
-- Data quality validation
-- Power BI dashboards
-- Operational and financial findings
-- Technical documentation
-
-### Planned — Phase 2
-
-- Exploratory Data Analysis
-- Feature engineering
-- Flight-delay prediction
-- Machine learning evaluation
-
-### Planned — Phase 3
-
-- Final business problem selection
-- Root-cause investigation
-- Business process analysis
-- Requirements development
-- Improvement proposal
-- Acceptance criteria
-- Benefits assessment
-
-This document will be expanded
-during Phase 3 using the completed
-analytical work and any additional
-evidence developed during Phase 2.
-
----
-
-## Supporting Documentation
-
-[Project Charter](project_charter.md)
-
-[Project Methodology](methodology.md)
-
-[Data Dictionary](data_dictionary.md)
-
-[SQL Analytical Findings](../sql/03_analysis.sql)
-
-[Power BI Technical Documentation](../powerBI/POWER_BI_TECHNICAL_DOCUMENTATION.md)
-
----
-
-**Author:** Aamir Sohaib
-
-**Disclaimer:** Independent analytical portfolio project
-using publicly available data. Not affiliated with
-or endorsed by Delta Air Lines.
+[Project charter](project_charter.md) · [Methodology](methodology.md) · [Data dictionary](data_dictionary.md) · [Validation report](validation_report.md) · [Power BI documentation](../powerBI/POWER_BI_TECHNICAL_DOCUMENTATION.md)
