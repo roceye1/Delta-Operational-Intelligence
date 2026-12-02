@@ -1,0 +1,67 @@
+// Create EACH definition separately with New measure in MLPredictions.
+// All measures respond to filters on MLPredictions. The MLP prefix avoids the existing ML summary measure names.
+
+MLP Flights = COUNTROWS ( 'MLPredictions' )
+
+MLP Actual Delays = SUM ( 'MLPredictions'[actual_delay] )
+
+MLP Flagged Flights = SUM ( 'MLPredictions'[predicted_delay] )
+
+MLP Identified Delays = SUM ( 'MLPredictions'[true_positive] )
+
+MLP False Alarms = SUM ( 'MLPredictions'[false_positive] )
+
+MLP Missed Delays = SUM ( 'MLPredictions'[false_negative] )
+
+MLP True Negatives = SUM ( 'MLPredictions'[true_negative] )
+
+MLP Observed Delay Rate = DIVIDE ( [MLP Actual Delays], [MLP Flights] )
+
+MLP Alert Rate = DIVIDE ( [MLP Flagged Flights], [MLP Flights] )
+
+MLP Precision = DIVIDE ( [MLP Identified Delays], [MLP Flagged Flights] )
+
+MLP Recall = DIVIDE ( [MLP Identified Delays], [MLP Actual Delays] )
+
+MLP F1 = DIVIDE (
+    2 * [MLP Identified Delays],
+    2 * [MLP Identified Delays] + [MLP False Alarms] + [MLP Missed Delays]
+)
+
+MLP Mean Predicted Risk = AVERAGE ( 'MLPredictions'[delay_probability] )
+
+MLP Calibration Gap pp = 100 * ( [MLP Observed Delay Rate] - [MLP Mean Predicted Risk] )
+
+MLP Brier Score = AVERAGEX (
+    'MLPredictions',
+    POWER ( 'MLPredictions'[delay_probability] - 'MLPredictions'[actual_delay], 2 )
+)
+
+// Not percent: format 0.00x (custom format 0.00"x").
+MLP Alert Yield Lift = DIVIDE ( [MLP Precision], [MLP Observed Delay Rate] )
+
+// Remove both the label and its sort key; preserve date/carrier/airport/route cohort.
+MLP Cohort Delay Rate Without Risk Band = CALCULATE (
+    [MLP Observed Delay Rate],
+    REMOVEFILTERS ( 'MLPredictions'[risk_level], 'MLPredictions'[risk_sort] )
+)
+
+MLP Risk Band Lift = DIVIDE (
+    [MLP Observed Delay Rate], [MLP Cohort Delay Rate Without Risk Band]
+)
+
+// Hypothetical benchmark, not approved operational capacity.
+MLP Hypothetical Alert Share = 0.20
+
+// Both workload measures assess the CURRENT FILTERED COHORT.
+// They are not network-wide capacity if an airport/route/risk filter is active.
+MLP Days Above Hypothetical Share = COUNTROWS (
+    FILTER (
+        VALUES ( 'MLPredictions'[flight_date] ),
+        CALCULATE ( [MLP Alert Rate] ) > [MLP Hypothetical Alert Share]
+    )
+)
+
+MLP Peak Daily Alert Rate = MAXX (
+    VALUES ( 'MLPredictions'[flight_date] ), CALCULATE ( [MLP Alert Rate] )
+)

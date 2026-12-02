@@ -1,0 +1,7 @@
+# Versions recorded by the exported model; scoring reproduction is still pending.
+# Original Python: 3.13.16. Training also used xgboost==3.4.1.
+pandas==2.3.3
+numpy==2.1.3
+scikit-learn==1.6.1
+lightgbm==4.6.0
+joblib==1.6.0

@@ -1,0 +1,16 @@
+Feature,Mean Absolute SHAP
+route,0.18383931427269706
+month_sin,0.1583042324098575
+departure_sin,0.12720715250034786
+scheduled_departure_minutes,0.10673932469109886
+day_of_week_number,0.0942731661811701
+origin,0.08780562473545339
+month_cos,0.07849816089446733
+scheduled_arrival_minutes,0.06968307927394543
+destination,0.0590165101039924
+arrival_cos,0.033606048866100365
+arrival_sin,0.01706204914832127
+operating_carrier,0.013462053526154207
+departure_cos,0.004895161464884101
+distance_miles,0.0
+scheduled_elapsed_time,0.0

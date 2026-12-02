@@ -1,0 +1,329 @@
+{
+  "inspection": "Restricted structural decoding; estimator classes replaced with inert placeholders; no model scoring or training",
+  "sha256": "50aaae41d0d9284f36da9b17cdf2cb214ce1a4f2adb748ab79af4f7094b06859",
+  "bundle_keys": [
+    "model_name",
+    "model",
+    "preprocessor",
+    "calibrator",
+    "features",
+    "feature_set",
+    "native_categorical",
+    "feature_types",
+    "classification_threshold",
+    "medium_threshold",
+    "critical_threshold",
+    "random_state"
+  ],
+  "serialized_classes": [
+    "lightgbm.sklearn.LGBMClassifier",
+    "lightgbm.basic.Booster",
+    "sklearn.preprocessing._label.LabelEncoder",
+    "sklearn.compose._column_transformer.ColumnTransformer",
+    "sklearn.preprocessing._encoders.OrdinalEncoder",
+    "numpy.float32",
+    "sklearn.compose._column_transformer._RemainderColsList",
+    "sklearn.preprocessing._function_transformer.FunctionTransformer",
+    "sklearn.linear_model._logistic.LogisticRegression"
+  ],
+  "arrays": [
+    {
+      "path": "bundle.model.state._classes",
+      "shape": [
+        2
+      ],
+      "dtype": "int8"
+    },
+    {
+      "path": "bundle.model.state._le.state.classes_",
+      "shape": [
+        2
+      ],
+      "dtype": "int8"
+    },
+    {
+      "path": "bundle.preprocessor.state.feature_names_in_",
+      "shape": [
+        15
+      ],
+      "dtype": "object"
+    },
+    {
+      "path": "bundle.preprocessor.state.transformers_[0][1].state.feature_names_in_",
+      "shape": [
+        5
+      ],
+      "dtype": "object"
+    },
+    {
+      "path": "bundle.preprocessor.state.transformers_[0][1].state.categories_[0]",
+      "shape": [
+        4
+      ],
+      "dtype": "object"
+    },
+    {
+      "path": "bundle.preprocessor.state.transformers_[0][1].state.categories_[1]",
+      "shape": [
+        216
+      ],
+      "dtype": "object"
+    },
+    {
+      "path": "bundle.preprocessor.state.transformers_[0][1].state.categories_[2]",
+      "shape": [
+        216
+      ],
+      "dtype": "object"
+    },
+    {
+      "path": "bundle.preprocessor.state.transformers_[0][1].state.categories_[3]",
+      "shape": [
+        7
+      ],
+      "dtype": "int8"
+    },
+    {
+      "path": "bundle.preprocessor.state.transformers_[0][1].state.categories_[4]",
+      "shape": [
+        1557
+      ],
+      "dtype": "object"
+    },
+    {
+      "path": "bundle.preprocessor.state.transformers_[1][1].state.feature_names_in_",
+      "shape": [
+        10
+      ],
+      "dtype": "object"
+    },
+    {
+      "path": "bundle.calibrator.state.classes_",
+      "shape": [
+        2
+      ],
+      "dtype": "int8"
+    },
+    {
+      "path": "bundle.calibrator.state.n_iter_",
+      "shape": [
+        1
+      ],
+      "dtype": "int32"
+    },
+    {
+      "path": "bundle.calibrator.state.coef_",
+      "shape": [
+        1,
+        1
+      ],
+      "dtype": "float64"
+    },
+    {
+      "path": "bundle.calibrator.state.intercept_",
+      "shape": [
+        1
+      ],
+      "dtype": "float64"
+    }
+  ],
+  "objects": [
+    {
+      "path": "bundle.model",
+      "class": "lightgbm.sklearn.LGBMClassifier",
+      "state_keys": [
+        "boosting_type",
+        "objective",
+        "num_leaves",
+        "max_depth",
+        "learning_rate",
+        "n_estimators",
+        "subsample_for_bin",
+        "min_split_gain",
+        "min_child_weight",
+        "min_child_samples",
+        "subsample",
+        "subsample_freq",
+        "colsample_bytree",
+        "reg_alpha",
+        "reg_lambda",
+        "random_state",
+        "n_jobs",
+        "importance_type",
+        "_Booster",
+        "_evals_result",
+        "_best_score",
+        "_best_iteration",
+        "_other_params",
+        "_objective",
+        "class_weight",
+        "_class_weight",
+        "_class_map",
+        "_n_features",
+        "_n_features_in",
+        "_classes",
+        "_n_classes",
+        "max_bin",
+        "max_cat_threshold",
+        "cat_smooth",
+        "force_col_wise",
+        "verbosity",
+        "_le",
+        "fitted_"
+      ]
+    },
+    {
+      "path": "bundle.model.state._Booster",
+      "class": "lightgbm.basic.Booster",
+      "state_keys": [
+        "_handle",
+        "_network",
+        "_Booster__need_reload_eval_info",
+        "_train_data_name",
+        "_Booster__set_objective_to_none",
+        "best_iteration",
+        "best_score",
+        "name_valid_sets",
+        "_Booster__num_dataset",
+        "_Booster__init_predictor",
+        "_Booster__num_class",
+        "_Booster__inner_predict_buffer",
+        "_Booster__is_predicted_cur_iter",
+        "_Booster__num_inner_eval",
+        "_Booster__name_inner_eval",
+        "_Booster__higher_better_inner_eval",
+        "pandas_categorical",
+        "train_set_version",
+        "params"
+      ]
+    },
+    {
+      "path": "bundle.model.state._le",
+      "class": "sklearn.preprocessing._label.LabelEncoder",
+      "state_keys": [
+        "classes_",
+        "_sklearn_version"
+      ]
+    },
+    {
+      "path": "bundle.preprocessor",
+      "class": "sklearn.compose._column_transformer.ColumnTransformer",
+      "state_keys": [
+        "transformers",
+        "remainder",
+        "sparse_threshold",
+        "n_jobs",
+        "transformer_weights",
+        "verbose",
+        "verbose_feature_names_out",
+        "force_int_remainder_cols",
+        "feature_names_in_",
+        "n_features_in_",
+        "_columns",
+        "_transformer_to_input_indices",
+        "_remainder",
+        "sparse_output_",
+        "transformers_",
+        "output_indices_",
+        "_sklearn_version"
+      ]
+    },
+    {
+      "path": "bundle.preprocessor.state.transformers[0][1]",
+      "class": "sklearn.preprocessing._encoders.OrdinalEncoder",
+      "state_keys": [
+        "categories",
+        "dtype",
+        "handle_unknown",
+        "unknown_value",
+        "encoded_missing_value",
+        "min_frequency",
+        "max_categories",
+        "_sklearn_version"
+      ]
+    },
+    {
+      "path": "bundle.preprocessor.state._remainder[2]",
+      "class": "sklearn.compose._column_transformer._RemainderColsList",
+      "state_keys": [
+        "data",
+        "future_dtype",
+        "warning_was_emitted",
+        "warning_enabled"
+      ]
+    },
+    {
+      "path": "bundle.preprocessor.state.transformers_[0][1]",
+      "class": "sklearn.preprocessing._encoders.OrdinalEncoder",
+      "state_keys": [
+        "categories",
+        "dtype",
+        "handle_unknown",
+        "unknown_value",
+        "encoded_missing_value",
+        "min_frequency",
+        "max_categories",
+        "_infrequent_enabled",
+        "n_features_in_",
+        "feature_names_in_",
+        "categories_",
+        "_missing_indices",
+        "_sklearn_version"
+      ]
+    },
+    {
+      "path": "bundle.preprocessor.state.transformers_[1][1]",
+      "class": "sklearn.preprocessing._function_transformer.FunctionTransformer",
+      "state_keys": [
+        "func",
+        "inverse_func",
+        "validate",
+        "accept_sparse",
+        "check_inverse",
+        "feature_names_out",
+        "kw_args",
+        "inv_kw_args",
+        "_sklearn_output_config",
+        "n_features_in_",
+        "feature_names_in_",
+        "_sklearn_version"
+      ]
+    },
+    {
+      "path": "bundle.calibrator",
+      "class": "sklearn.linear_model._logistic.LogisticRegression",
+      "state_keys": [
+        "penalty",
+        "dual",
+        "tol",
+        "C",
+        "fit_intercept",
+        "intercept_scaling",
+        "class_weight",
+        "random_state",
+        "solver",
+        "max_iter",
+        "multi_class",
+        "verbose",
+        "warm_start",
+        "n_jobs",
+        "l1_ratio",
+        "n_features_in_",
+        "classes_",
+        "n_iter_",
+        "coef_",
+        "intercept_",
+        "_sklearn_version"
+      ]
+    }
+  ],
+  "string_fields": 2063,
+  "large_string_fields": [
+    {
+      "path": "bundle.model.state._Booster.state._handle",
+      "length": 607045,
+      "prefix": "tree\nversion=v4\nnum_class=1\nnum_tree_per_iteration=1\nlabel_index=0\nmax_feature_i"
+    }
+  ],
+  "sensitive_pattern_matches": []
+}
