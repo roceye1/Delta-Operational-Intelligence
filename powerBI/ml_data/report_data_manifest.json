@@ -1,0 +1,21 @@
+{
+  "source_sha256": "d082f53889adc979a331eeda0607e08c6d4631563d37498bd6a484f8b79afbfe",
+  "report_csv_sha256": "0793a225842bcd0bc98280253974edd6c3df929467f3b8dca6c7a932a23bef99",
+  "gzip_sha256": "fb5eaa1cdc9cc13ecf08299a58a44233a3fbe6ea7c8bcb9825ed03ca229b318d",
+  "gzip_git_blob_sha": "075a2f47758b842b803c53ed63f65b5ef251d39d",
+  "rows": 258903,
+  "columns": [
+    "flight_date",
+    "flight_number",
+    "operating_carrier",
+    "origin",
+    "destination",
+    "delay_probability",
+    "predicted_delay",
+    "actual_delay",
+    "risk_level"
+  ],
+  "gzip_bytes": 2846106,
+  "csv_bytes": 12223304,
+  "derivations": "route and confusion indicators are derived from these fields in Power Query. Schedule fields and raw probabilities remain in the original export and are unnecessary for the planned report visuals."
+}
