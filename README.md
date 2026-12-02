@@ -8,7 +8,7 @@ An independent portfolio project analyzing **1.63 million Delta-marketed domesti
 
 The project demonstrates the integration of data preparation, database development, analytical SQL, financial analysis, data modeling, and interactive executive reporting.
 
-> **Project status:** Operational analysis, financial analysis, and three Power BI dashboards completed. Predictive modeling and the formal business improvement case are planned extensions.
+> **Project status:** Operational analysis, financial analysis, and three Power BI pages completed. The retrospective ML notebook and exported results have been verified at export level. The business improvement case is a completed portfolio proposal. The existing fourth Power BI summary page has been checked against the exports and its verification note updated. Flight-level filtering and operational validation remain pending.
 >
 > **Disclaimer:** Independent analysis using publicly available information. This project is not affiliated with or endorsed by Delta Air Lines.
 
@@ -552,39 +552,30 @@ Some documentation and notebooks are being updated as the portfolio is finalized
 
 ---
 
-## 13. Planned Extensions
+## 13. Predictive Intelligence and Business Improvement
 
-### Predictive Flight Delay Intelligence
+The [completed ML notebook](notebooks/02_delay_prediction.ipynb) evaluates schedule-only arrival-delay risk using chronological 2025 partitions. The selected LightGBM model uses 15 schedule-based features. The proposed 60-minute cutoff has not been validated against historical schedule snapshots.
 
-Develop and evaluate a model estimating the probability of a flight arriving at least 15 minutes late using information available before departure.
+| November–December 2025 test metric | Verified exported result |
+|---|---:|
+| Test flights | 258,903 |
+| ROC-AUC / average precision | 0.6373 / 0.3196 |
+| Precision / recall | 34.94% / 27.45% |
+| Alert share | 17.56% |
+| Brier score | 0.1713 |
 
-Planned work includes:
+Verification recomputes probability metrics and reporting aggregates from exported rows. It does not rerun training, serialized-model scoring or SHAP generation. Earlier EDA and validation experiments limit holdout independence. Predicted mean risk (15.81%) is below observed test delay frequency (22.34%); no production-readiness or savings claim is made.
 
-- Feature engineering
-- Chronological training and testing
-- Baseline and machine learning model comparisons
-- Predictive performance evaluation
-- Model explainability
-- Risk segmentation
-- Power BI integration
+- [Four-page Power BI PDF](powerBI/Delta_Operational_Intelligence_Verified.pdf)
+- [Predictive page snapshot](powerBI/screenshots/04-Predictive_Intelligence.png)
+- [Verification scope](docs/ml_verification.md)
+- [Model artifact availability](outputs/model/README.md) — trained bundle, metadata and scoring helper
+- [Model card](outputs/MODEL_CARD.md)
+- [Independent export verification](outputs/results/independent_export_verification.json)
+- [Fourth Power BI page build guide](powerBI/ml_page/BUILD_GUIDE.md) — existing summary page verified; enhanced flight-level authoring assets prepared
+- [Business improvement case](docs/business_analysis_case.md) — completed portfolio proposal; no operational implementation
 
-**Status: Not yet implemented.**
-
-### Business Analysis Improvement Case
-
-Develop a structured business improvement proposal based on validated operational findings.
-
-Planned deliverables include:
-
-- Problem statement
-- Stakeholder analysis
-- Process assessment
-- Business requirements
-- Proposed interventions
-- KPIs and acceptance criteria
-- Implementation considerations
-
-**Status: Not yet implemented.**
+The fourth page must remain labeled retrospective and distinct from the full-year descriptive pages. Flight-level predictions are provided separately for local reporting, consistent with the repository's existing policy of excluding large flight datasets.
 
 ---
 

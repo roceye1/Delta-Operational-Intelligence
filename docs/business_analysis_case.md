@@ -2,7 +2,7 @@
 
 **Author:** Aamir Sohaib  
 **Status:** Completed portfolio proposal; operational implementation and stakeholder validation have not occurred.  
-**Evidence:** 2025 BTS-derived operational reporting, executed EDA notebook, consolidated FY2021–2025 financial reporting, and owner-reported retrospective ML evaluation.  
+**Evidence:** 2025 BTS-derived operational reporting, executed EDA notebook, consolidated FY2021–2025 financial reporting, and independently checked retrospective ML prediction exports.  
 **Independence:** This project is not affiliated with or endorsed by Delta Air Lines.
 
 ## 1. Decision and business problem
@@ -27,17 +27,17 @@ The process problem is a proposed decision-support gap: retrospective reporting 
 | Late departures in recovery analysis | 299,006 | Sum of five distance-band counts in executed EDA output |
 | Recovered late departures | 52,374 | Sum of five distance-band recovered counts |
 | Recovery success rate | 17.52% | 52,374 / 299,006; arrival delay <15 after departure delay ≥15 |
-| Owner-reported eligible ML population | 1,600,744 | Eight short-duration records are flagged in EDA; final exclusion rule awaits ML source inspection |
-| Owner-reported test population | 258,903 | Confusion counts reconcile |
-| True positives / false positives | 15,880 / 29,571 | Owner-reported; arithmetic checked |
-| False negatives / true negatives | 41,964 / 171,488 | Owner-reported; arithmetic checked |
+| Eligible ML population | 1,600,744 | Final notebook requires completed flights with valid arrival delay, valid schedule fields, scheduled duration ≥30 minutes and positive distance |
+| Verified exported test population | 258,903 | November–December 2025; row-level outcomes and confusion indicators reconcile |
+| True positives / false positives | 15,880 / 29,571 | Recomputed from exported prediction rows |
+| False negatives / true negatives | 41,964 / 171,488 | Recomputed from exported prediction rows |
 | Precision / recall | 34.94% / 27.45% | Recomputed from counts |
 | F1 / alert rate | 0.3075 / 17.56% | Recomputed from counts |
 | Actual test delay rate | 22.34% | 57,844 / 258,903 |
 | Missed share of actual test delays | 72.55% | 41,964 / 57,844 |
-| ROC-AUC / average precision | 0.6373 / 0.3196 | Owner-reported; cannot be recomputed without scores |
+| ROC-AUC / average precision | 0.6373 / 0.3196 | Independently recomputed from probabilities rounded to eight decimals; agrees within export precision |
 
-The ML model is **LightGBM Advanced Tuned**, described as a retrospective risk-prioritization prototype. EDA proposes scoring 60 minutes before scheduled departure; actual final feature availability and split dates require verification from the completed ML notebook. Departure-delay and recovery information belongs to retrospective outcome analysis and must not become a pre-departure predictor.
+The ML model is **LightGBM Advanced Tuned**, described as a retrospective risk-prioritization prototype. The proposed cutoff is 60 minutes before scheduled departure; historical schedule snapshots at that time remain unverified. The final notebook uses January–August for training, September for model selection, October 1–15 for calibration, October 16–31 for threshold selection, and November–December for retrospective testing. Earlier full-year EDA and validation experiments limit holdout independence. Departure-delay and recovery information belongs to retrospective outcome analysis and must not become a pre-departure predictor.
 
 Sources: [executed EDA](../notebooks/01_exploration.ipynb), [monthly operations](../powerBI/vw_monthly_operations.csv), [airport-month operations](../powerBI/vw_airport_monthly_operations.csv), [reporting SQL](../sql/04_powerbi_views.sql), and [report identity audit](powerbi_consolidation_audit.md).
 
@@ -115,7 +115,7 @@ The model informs review priority. It does not dispatch aircraft, alter safety d
 | Carrier and Late Aircraft jointly account for 71.66% of attributed minutes | Aircraft rotations or controllable process constraints may matter | Rotation, turnaround, staffing and action logs | Investigate with operations; do not equate attribution with root cause |
 | Recovery depends strongly on initial delay severity | Late intervention may offer less opportunity | Time-stamped decisions and actionability assessments | Test earlier review and record reasons for non-action |
 | Most actual test delays are missed | Current features and ranking have limited discrimination | Score distributions, subgroup recall, drift, feature provenance | Retain normal monitoring and assess missed-delay cohorts |
-| Probability calibration is not yet verified | Raw scores may not match realized frequencies | Calibration bins, Brier score, reliability plot on untouched periods | Display ranking cautiously; validate before probability-based costing |
+| Test probabilities underestimate delay frequency | Mean predicted risk is 15.81% versus 22.34% observed; verified Brier score 0.1713 | Prospective calibration by period and subgroup | Keep probabilities labeled as model estimates; assess future calibration without retuning on the test set |
 | No observed action-cost-benefit linkage | Financial impact cannot be inferred from consolidated expenses | Incremental case-level costs and controlled outcome comparison | Use scenarios only until measured evidence exists |
 
 No verified operational root cause has been established. Weather, congestion, staffing, rotations and scheduling are investigation hypotheses. A Five Whys workshop should begin only after an operations-supported failure case is available; it must not invent interview evidence.
@@ -131,7 +131,7 @@ These are proposed portfolio requirements, not approved Delta requirements.
 | FR-01 Functional | Score only information available at the decision cutoff | Must | Feature allowlist and timestamp audit exclude actual outcomes and future information | DS |
 | FR-02 Functional | Prioritize within approved reviewer capacity | Must | Queue never exceeds agreed K per shift; all overflow and overrides logged | Ops / DS |
 | FR-03 Functional | Record every reviewed case and action decision | Must | Every reviewed row has model version, decision time, reviewer role, action/reason and effort | Ops / BI |
-| FR-04 Functional | Report classification outcomes and model limitations | Must | Exact confusion reconciliation and metric checks; missing score-dependent diagnostics visibly identified | DS / BI |
+| FR-04 Functional | Report classification outcomes and model limitations | Must | Exact confusion reconciliation and metric checks pass from exported scores; remaining reproduction and independence limits are explicit | DS / BI |
 | FR-05 Functional | Separate descriptive, test-summary and scenario filters | Must | Date/airport selections do not misleadingly alter fixed test summaries or global risk-band rates | BI |
 | NFR-01 Reliability | Fail safely on invalid/stale inputs | Must | Missing required fields, unknown schema or failed freshness checks suspend the model queue | BI / DS |
 | NFR-02 Reproducibility | Reproduce scores from frozen inputs and a versioned model | Must | Clean-environment scoring reproduces the recorded row IDs, probabilities and classifications within documented tolerance | DS |
@@ -150,18 +150,18 @@ These are proposed portfolio requirements, not approved Delta requirements.
 | Arrival delay rate | Arrivals ≥15 minutes late / eligible completed arrivals | Network 19.44%; LGA 23.46% in 2025 | Operational outcome; compare aligned cohorts |
 | Cancellation / diversion rates | Cancelled or diverted / all flights; separately measured | 1.36% / 0.24% network | Guardrails against apparent improvement through exclusions |
 | Recovery success | Departures ≥15 minutes late arriving <15 minutes late / eligible departures ≥15 minutes late | 17.52% in EDA | Retrospective resilience; not causal intervention efficacy |
-| Precision / recall | TP/(TP+FP); TP/(TP+FN) | 34.94% / 27.45% owner-reported test counts | Review yield and missed-delay exposure |
-| Alert rate | Flagged flights / scored flights | 17.56% owner-reported test counts | Workload proxy, not approved intervention capacity |
+| Precision / recall | TP/(TP+FP); TP/(TP+FN) | 34.94% / 27.45% verified exported test counts | Review yield and missed-delay exposure |
+| Alert rate | Flagged flights / scored flights | 17.56% verified exported test counts | Workload proxy, not approved intervention capacity |
 | Precision at capacity K | True delayed outcomes among top-K / K | Not established | Evaluate realistic fixed review capacity |
 | Review coverage | Reviewed alerts / alerts offered to reviewers | Not established | Adoption and workload |
 | Actionability | Cases with a feasible authorized action / reviewed cases | Not established | Distinguish a correct prediction from an actionable case |
 | Decision latency | Review completion time minus queue creation time | Not established | Feasibility within operational lead time |
-| Calibration / Brier score | Predicted probabilities vs binary outcomes | Not verified | Probability reliability and seasonal monitoring |
+| Calibration / Brier score | Predicted probabilities vs binary outcomes | Verified exported Brier score 0.1713; test mean risk 15.81% versus 22.34% observed | Probability reliability and seasonal monitoring |
 | Incremental net benefit | Attributable avoided marginal cost less review, action and platform costs | Not measured | Finance-led pilot evaluation |
 
 No untested delay-reduction target is presented as evidence-backed. Before launch, the sponsor must choose the smallest worthwhile effect, maximum acceptable workload, service guardrails and minimum sample size. A statistician should design the measurement around clustering by route/day and seasonal variation.
 
-**Release acceptance:** population lineage, source artifacts, scoring reproduction, DAX reconciliation, accessibility review, and source-status labeling pass. Source-dependent ML checks currently remain open.
+**Release acceptance:** population lineage, source artifacts, scoring reproduction, DAX reconciliation, accessibility review, and source-status labeling pass. Export-level population, probability metrics and aggregate checks pass. Clean-environment model scoring parity, historical schedule availability and prospective validation remain open.
 
 **Pilot launch acceptance:** named operations authority, approved K, training, action log, data-failure fallback and pre-registered evaluation plan are present.
 
@@ -188,7 +188,7 @@ Prefer randomization within operationally feasible units; otherwise document a j
 The consolidated financial statements provide context, not a per-flight cost allocation. The following scenarios are illustrative arithmetic and are not Delta cost estimates, a forecast, or demonstrated savings.
 
 For 1,000 reviewed alerts, let:
-- p = 15,880 / 45,451 = 0.34938725 (historical owner-reported test precision).
+- p = 15,880 / 45,451 = 0.34938725 (historical verified exported test precision).
 - a = assumed fraction of true-positive cases with a feasible intervention.
 - e = assumed effectiveness among actionable true-positive cases.
 - c = assumed avoidable marginal cost per prevented delayed flight.
@@ -214,7 +214,7 @@ The historical precision is not guaranteed for the pilot, LGA, future periods, o
 | Seasonal and future-year distribution shift | High / high | Shadow testing and monthly evaluation; DS |
 | Missed delays create false confidence | High / high | Retain established monitoring; disclose 72.55% missed test delays; Ops |
 | False positives overload reviewers | High / medium | K cap, precision-at-K and workload monitoring; Ops |
-| Score miscalibration | Unknown / high | Reliability plot and Brier assessment before probability-based decisions; DS |
+| Score miscalibration | Observed / high | Test probabilities underestimate delay frequency; validate and monitor future calibration before probability-based decisions; DS |
 | Leakage or unavailable historical schedule features | Medium / high | Timestamp provenance and allowlist audit; DS |
 | Survivor bias from completed-flight eligibility | High / high | Monitor cancellations/diversions separately; BI |
 | Root-cause attribution overreach | Medium / high | Treat associations and SHAP as non-causal; BA |
@@ -231,3 +231,39 @@ The appropriate recommendation is **a gated feasibility pilot**, conditional on 
 ## Supporting documentation
 
 [Project charter](project_charter.md) · [Methodology](methodology.md) · [Data dictionary](data_dictionary.md) · [Validation report](validation_report.md) · [Power BI documentation](../powerBI/POWER_BI_TECHNICAL_DOCUMENTATION.md)
+
+
+## Verified ML evidence update — December 2, 2026
+
+Status: updated portfolio proposal. No operational pilot has been implemented.
+
+The completed notebook and prediction exports are now available. Export verification was rerun successfully across all 258,903 test rows, confusion indicators, five reporting aggregations and risk segments. This does not establish model scoring parity or pristine holdout independence.
+
+### Decision-relevant findings
+
+- Alerts identify 34.94% delayed outcomes compared with 22.34% across the test population: 1.56 times the network test delay frequency. This is retrospective concentration, not intervention effectiveness.
+- The queue misses 41,964 of 57,844 delays (72.55%). Maintain broader operational monitoring.
+- 27 of 61 days exceed the hypothetical 20% daily alert share. The maximum is 28.64% on 2025-12-21. A validation constraint on average alert rate is not a daily capacity guarantee.
+- Mean predicted probability is 15.81% versus 22.34% observed, a 6.54 percentage-point shortfall. Do not translate probabilities directly into expected savings.
+- The Critical tier has a 40.73% observed delay rate; High 33.39%, Medium 25.70%, Low 15.27%. Labels are validation-derived model bands, not independently approved operating categories.
+
+### Monthly monitoring
+
+| Test month | Flights | Observed delay rate | Mean predicted risk | Alert rate | Precision | Recall |
+|---|---:|---:|---:|---:|---:|---:|
+| 2025-11 | 128,565 | 17.78% | 15.32% | 17.00% | 29.02% | 27.75% |
+| 2025-12 | 130,338 | 26.84% | 16.29% | 18.10% | 40.43% | 27.26% |
+
+### LGA proposal boundary
+
+The existing LGA pilot proposal remains an investigation priority from descriptive analysis. The separate `outputs/results/phase3/lga_destination_monitoring.csv` reports the destination-LGA retrospective test cohort. Network-wide precision must not be presented as LGA precision. No pilot location has operational approval.
+
+### Next acceptance evidence
+
+1. Reproduce serialized-model scoring in a compatible environment using frozen raw schedules. The current review did not load the model binary.
+2. Audit input availability at the proposed cutoff and validate on an independent future-year period.
+3. Define an actual K-per-shift queue, deterministic tie handling, overflow logging and prospective evaluation before capacity claims.
+4. Enhance the existing fourth Power BI summary page with flight-level data and validate slicer behavior against the supplied cohort baselines. The existing summary metrics reconcile and its verification note has been saved.
+5. Keep all financial assumptions and operational stakeholder commitments explicitly hypothetical until independently established.
+
+Source files: [verification](../outputs/results/independent_export_verification.json), [model metadata](../outputs/model/model_metadata.json), [monthly monitoring](../outputs/results/phase3/monthly_monitoring.csv), [daily workload](../outputs/results/phase3/daily_workload.csv), and [Power BI build guide](../powerBI/ml_page/BUILD_GUIDE.md).

@@ -906,12 +906,7 @@ the underlying causes of each disruption.
 
 ## Predictive Modeling
 
-The predictive flight-delay model has not yet
-been developed.
-
-Predictive analytics is a planned extension and
-is not represented as a completed capability
-of these three dashboards.
+The retrospective predictive model has been developed and its exported prediction metrics and reporting aggregates independently checked. Model scoring parity and prospective validation remain pending. The existing three pages remain descriptive; the existing fourth predictive summary page has been inspected and reconciled against the exported metrics. Its source-verification note was updated and saved. Full flight-level import and the enhanced layout remain pending. See [Page 4 build guide](ml_page/BUILD_GUIDE.md).
 
 ---
 
@@ -955,10 +950,7 @@ independent Power BI reproducibility:
   where supported
 - Detailed measures-to-visuals mapping
 
-The reporting workbook and Power BI service model
-were used during development but are not currently
-published as a complete reusable Power BI project
-artifact in this repository.
+The repository includes a reporting workbook and a three-page PBIX snapshot. They do not constitute a verified reproduction of the complete live analytical report or the pending fourth predictive page. See the [report identity audit](../docs/powerbi_consolidation_audit.md) for snapshot scope.
 
 This distinction is important when assessing what
 a third party can reproduce directly from GitHub.
@@ -1012,3 +1004,7 @@ Financial Analyst, and FP&A Analyst roles.
 
 **Author:** Aamir Sohaib  
 **LinkedIn:** https://www.linkedin.com/in/aamir-sohaib-706889104/
+
+## Predictive page handoff — December 2, 2026
+
+The [build guide](ml_page/BUILD_GUIDE.md), [DAX definitions](ml_page/MEASURES.dax) and [local Power Query import](ml_page/MLPredictions.pq) are prepared. They have not been executed in Power BI. The original model had no flight-level ML table at its last audit; confirm current lineage and permissions before adding the data. The page uses the November–December 2025 test population, independently from full-year descriptive tables. Current live inspection found 12 model tables, including static ML evaluation, confusion and risk-segment tables plus EDA recovery. No flight-level prediction table was present.

@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "test_flights": 258903,
+  "actual_delays": 57844,
+  "flagged_flights": 45451,
+  "confusion": {
+    "TP": 15880,
+    "FP": 29571,
+    "FN": 41964,
+    "TN": 171488
+  },
+  "metrics_from_rounded_export": {
+    "Accuracy": 0.723699609506263,
+    "Balanced Accuracy": 0.5637276335791336,
+    "Precision": 0.349387252205672,
+    "Recall": 0.2745314985132425,
+    "F1 Score": 0.30746889975313424,
+    "ROC-AUC": 0.6372651334814685,
+    "Average Precision": 0.31959256238454214,
+    "Brier Score": 0.17133425201864239
+  },
+  "absolute_difference_from_full_precision_export": {
+    "Accuracy": 0.0,
+    "Balanced Accuracy": 0.0,
+    "Precision": 0.0,
+    "Recall": 0.0,
+    "F1 Score": 5.551115123125783e-17,
+    "ROC-AUC": 8.598410872195927e-11,
+    "Average Precision": 1.584694775402795e-08,
+    "Brier Score": 2.614908289899631e-12
+  },
+  "threshold_rounding_boundary_mismatches": 0,
+  "mean_predicted_probability": 0.1580633275112301,
+  "actual_delay_rate": 0.223419581851118,
+  "aggregates_verified": {
+    "daily_risk.csv": 61,
+    "origin_airport_risk.csv": 211,
+    "destination_airport_risk.csv": 211,
+    "route_risk.csv": 1502,
+    "carrier_risk.csv": 4
+  },
+  "risk_segments": [
+    {
+      "risk_level": "Critical",
+      "total_flights": 9602,
+      "actual_delays": 3911,
+      "observed_delay_rate": 0.4073109768798167,
+      "mean_predicted_risk": 0.3335585452259946,
+      "alerts": 9602,
+      "identified_delays": 3911,
+      "population_share": 0.037087248892442345,
+      "risk_lift": 1.8230764443523129
+    },
+    {
+      "risk_level": "High",
+      "total_flights": 35849,
+      "actual_delays": 11969,
+      "observed_delay_rate": 0.33387263243047227,
+      "mean_predicted_risk": 0.2420140992923094,
+      "alerts": 35849,
+      "identified_delays": 11969,
+      "population_share": 0.13846498495575563,
+      "risk_lift": 1.4943749767330503
+    },
+    {
+      "risk_level": "Low",
+      "total_flights": 123632,
+      "actual_delays": 18883,
+      "observed_delay_rate": 0.15273553772486087,
+      "mean_predicted_risk": 0.10695463227756569,
+      "alerts": 0,
+      "identified_delays": 0,
+      "population_share": 0.4775224698052939,
+      "risk_lift": 0.6836264595045234
+    },
+    {
+      "risk_level": "Medium",
+      "total_flights": 89820,
+      "actual_delays": 23081,
+      "observed_delay_rate": 0.25696949454464485,
+      "mean_predicted_risk": 0.17614408804397685,
+      "alerts": 0,
+      "identified_delays": 0,
+      "population_share": 0.34692529634650815,
+      "risk_lift": 1.1501654976504423
+    }
+  ],
+  "shap_feature_list_verified": true,
+  "limitations": [
+    "No retraining performed",
+    "Model scoring parity not independently rerun in the original package environment",
+    "SHAP aggregate export inspected; contributions not independently regenerated",
+    "Prior full-year EDA and validation exploration limit holdout independence"
+  ]
+}
