@@ -1,0 +1,160 @@
+createOrReplace
+
+	ref table MLPredictions
+
+		measure 'MLP Alert Rate' = DIVIDE ( [MLP Flagged Flights], [MLP Flights] )
+			formatString: 0.00%
+			displayFolder: Predictive Intelligence
+
+		measure 'MLP Confusion Flights' = SUMX('ML_Confusion',VAR A=IF('ML_Confusion'[Actual]="Delayed",1,0) VAR P=IF('ML_Confusion'[Predicted]="Flagged",1,0) RETURN CALCULATE([MLP Flights],'MLPredictions'[actual_delay]=A,'MLPredictions'[predicted_delay]=P))
+			formatString: #,0
+			displayFolder: Predictive Intelligence
+
+		measure 'MLP F1' = DIVIDE (
+			    2 * [MLP Identified Delays],
+			    2 * [MLP Identified Delays] + [MLP False Alarms] + [MLP Missed Delays]
+			)
+			formatString: 0.0000
+			displayFolder: Predictive Intelligence
+
+		measure 'MLP Observed Delay Rate' = DIVIDE ( [MLP Actual Delays], [MLP Flights] )
+			formatString: 0.00%
+			displayFolder: Predictive Intelligence
+
+		measure 'MLP Precision' = DIVIDE ( [MLP Identified Delays], [MLP Flagged Flights] )
+			formatString: 0.00%
+			displayFolder: Predictive Intelligence
+
+		measure 'MLP Recall' = DIVIDE ( [MLP Identified Delays], [MLP Actual Delays] )
+			formatString: 0.00%
+			displayFolder: Predictive Intelligence
+
+	ref table tblAirportMonthlyOperations
+
+		measure 'Airport Cancellation Rate %' = DIVIDE ( [Airport Cancelled Flights], [Airport Total Flights] )
+			formatString: 0.00%
+			displayFolder: 02 Airport Performance
+
+		measure 'Airport Delay Rate %' = DIVIDE ( [Airport Delayed Arrivals], [Airport Eligible Arrivals] )
+			formatString: 0.00%
+			displayFolder: 02 Airport Performance
+
+	ref table tblCarrierMonthlyOperations
+
+		measure 'Carrier Cancellation Rate %' = DIVIDE ( SUM ( tblCarrierMonthlyOperations[cancelled_flights] ), [Carrier Total Flights] )
+			formatString: 0.00%
+			displayFolder: 04 Carrier Performance
+
+		measure 'Carrier Delay Rate %' = DIVIDE ( [Carrier Delayed Arrivals], [Carrier Eligible Arrivals] )
+			formatString: 0.00%
+			displayFolder: 04 Carrier Performance
+
+		measure 'Carrier Late-Aircraft Minutes per Eligible Arrival' = DIVIDE ( [Carrier Late-Aircraft Delay Minutes], [Carrier Eligible Arrivals] )
+			formatString: #,##0.00
+			displayFolder: 04 Carrier Performance
+
+	ref table tblFinancialPerformance
+
+		measure 'Fuel Expenses (USD B)' = DIVIDE ( [Fuel Expenses], 1000 )
+			formatString: $0.00"B";($0.00"B");$0.00"B"
+			displayFolder: 06 Financial Intelligence
+
+		measure 'Fuel Share of Operating Expenses %' = DIVIDE ( [Fuel Expenses], [Total Operating Expenses] )
+			formatString: 0.00%
+			displayFolder: 06 Financial Intelligence
+
+		measure 'Operating Expenses (USD B)' = DIVIDE ( [Total Operating Expenses], 1000 )
+			formatString: $0.00"B";($0.00"B");$0.00"B"
+			displayFolder: 06 Financial Intelligence
+
+		measure 'Operating Income (USD B)' = DIVIDE ( [Operating Income], 1000 )
+			formatString: $0.00"B";($0.00"B");$0.00"B"
+			displayFolder: 06 Financial Intelligence
+
+		measure 'Operating Margin %' = DIVIDE ( [Operating Income], [Total Operating Revenue] )
+			formatString: 0.00%
+			displayFolder: 06 Financial Intelligence
+
+		measure 'Operating Revenue (USD B)' = DIVIDE ( [Total Operating Revenue], 1000 )
+			formatString: $0.00"B";($0.00"B");$0.00"B"
+			displayFolder: 06 Financial Intelligence
+
+		measure 'Other Non-Fuel Operating Expenses (USD B)' = DIVIDE ( [Other Non-Fuel Operating Expenses], 1000 )
+			formatString: $0.00"B";($0.00"B");$0.00"B"
+			displayFolder: 06 Financial Intelligence
+
+		measure 'Revenue Growth YoY %' = VAR SelectedYear = SELECTEDVALUE ( tblFinancialPerformance[fiscal_year] )
+			VAR CurrentValue = [Total Operating Revenue]
+			VAR PreviousValue = IF ( NOT ISBLANK ( SelectedYear ), CALCULATE ( [Total Operating Revenue], REMOVEFILTERS ( tblFinancialPerformance ), REMOVEFILTERS ( tblFuelEconomics ), TREATAS ( { SelectedYear - 1 }, tblFinancialPerformance[fiscal_year] ) ) )
+			RETURN IF ( NOT ISBLANK ( SelectedYear ) && NOT ISBLANK ( PreviousValue ), DIVIDE ( CurrentValue - PreviousValue, PreviousValue ) )
+			formatString: 0.00%
+			displayFolder: 06 Financial Intelligence
+
+		measure 'Salaries and Related Costs (USD B)' = DIVIDE ( [Salaries and Related Costs], 1000 )
+			formatString: $0.00"B";($0.00"B");$0.00"B"
+			displayFolder: 06 Financial Intelligence
+
+	ref table tblFuelEconomics
+
+		measure 'Delta Fuel Price Change YoY %' = VAR SelectedYear = SELECTEDVALUE ( tblFuelEconomics[fiscal_year] )
+			VAR CurrentValue = [Delta Average Fuel Price per Gallon]
+			VAR PreviousValue = IF ( NOT ISBLANK ( SelectedYear ), CALCULATE ( [Delta Average Fuel Price per Gallon], REMOVEFILTERS ( tblFinancialPerformance ), REMOVEFILTERS ( tblFuelEconomics ), TREATAS ( { SelectedYear - 1 }, tblFuelEconomics[fiscal_year] ) ) )
+			RETURN IF ( NOT ISBLANK ( SelectedYear ) && NOT ISBLANK ( PreviousValue ), DIVIDE ( CurrentValue - PreviousValue, PreviousValue ) )
+			formatString: 0.00%
+			displayFolder: 07 Fuel Economics
+
+		measure 'Fuel Consumption (Billion Gallons)' = DIVIDE ( [Total Fuel Consumption (Million Gallons)], 1000 )
+			formatString: 0.00"B gallons"
+			displayFolder: 07 Fuel Economics
+
+		measure 'Fuel Consumption Growth YoY %' = VAR SelectedYear = SELECTEDVALUE ( tblFuelEconomics[fiscal_year] )
+			VAR CurrentValue = [Total Fuel Consumption (Million Gallons)]
+			VAR PreviousValue = IF ( NOT ISBLANK ( SelectedYear ), CALCULATE ( [Total Fuel Consumption (Million Gallons)], REMOVEFILTERS ( tblFinancialPerformance ), REMOVEFILTERS ( tblFuelEconomics ), TREATAS ( { SelectedYear - 1 }, tblFuelEconomics[fiscal_year] ) ) )
+			RETURN IF ( NOT ISBLANK ( SelectedYear ) && NOT ISBLANK ( PreviousValue ), DIVIDE ( CurrentValue - PreviousValue, PreviousValue ) )
+			formatString: 0.00%
+			displayFolder: 07 Fuel Economics
+
+		measure 'Fuel Expense Change YoY %' = VAR SelectedYear = SELECTEDVALUE ( tblFuelEconomics[fiscal_year] )
+			VAR CurrentValue = [Total Fuel Expenses]
+			VAR PreviousValue = IF ( NOT ISBLANK ( SelectedYear ), CALCULATE ( [Total Fuel Expenses], REMOVEFILTERS ( tblFinancialPerformance ), REMOVEFILTERS ( tblFuelEconomics ), TREATAS ( { SelectedYear - 1 }, tblFuelEconomics[fiscal_year] ) ) )
+			RETURN IF ( NOT ISBLANK ( SelectedYear ) && NOT ISBLANK ( PreviousValue ), DIVIDE ( CurrentValue - PreviousValue, PreviousValue ) )
+			formatString: 0.00%
+			displayFolder: 07 Fuel Economics
+
+	ref table tblMonthlyDelayCauses
+
+		measure 'Delay Cause Share %' = DIVIDE ( [Total Attributed Delay Minutes], CALCULATE ( [Total Attributed Delay Minutes], REMOVEFILTERS ( tblMonthlyDelayCauses[delay_cause] ) ) )
+			formatString: 0.00%
+			displayFolder: 05 Delay Causes
+
+		measure 'Total Attributed Delay Hours' = DIVIDE ( [Total Attributed Delay Minutes], 60 )
+			formatString: #,##0.00
+			displayFolder: 05 Delay Causes
+
+	ref table tblMonthlyOperations
+
+		measure 'Arrival Delay Rate %' = DIVIDE ( [Delayed Arrivals], [Eligible Arrivals] )
+			formatString: 0.00%
+			displayFolder: 01 Executive KPIs
+
+		measure 'Cancellation Rate %' = DIVIDE ( [Cancelled Flights], [Total Flights] )
+			formatString: 0.00%
+			displayFolder: 01 Executive KPIs
+
+		measure 'Diversion Rate %' = DIVIDE ( [Diverted Flights], [Total Flights] )
+			formatString: 0.00%
+			displayFolder: 01 Executive KPIs
+
+		measure 'On-Time Arrivals' = [Eligible Arrivals] - [Delayed Arrivals]
+			formatString: #,##0
+			displayFolder: 01 Executive KPIs
+
+	ref table tblRouteMonthlyOperations
+
+		measure 'Route Cancellation Rate %' = DIVIDE ( [Route Cancelled Flights], [Route Total Flights] )
+			formatString: 0.00%
+			displayFolder: 03 Route Performance
+
+		measure 'Route Delay Rate %' = DIVIDE ( [Route Delayed Arrivals], [Route Eligible Arrivals] )
+			formatString: 0.00%
+			displayFolder: 03 Route Performance

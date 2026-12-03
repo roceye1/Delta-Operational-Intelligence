@@ -88,7 +88,7 @@
   "shap_feature_list_verified": true,
   "limitations": [
     "No retraining performed",
-    "Model scoring parity not independently rerun in the original package environment",
+    "This export checker does not score the model; see the separate model_scoring_parity.json",
     "SHAP aggregate export inspected; contributions not independently regenerated",
     "Prior full-year EDA and validation exploration limit holdout independence"
   ]

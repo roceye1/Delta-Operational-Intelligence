@@ -1,0 +1,695 @@
+[
+  {
+    "table": "EDA_Recovery",
+    "name": "EDA Recovery Rate",
+    "expression": "DIVIDE(SUM(EDA_Recovery[Recovered_Flights]),SUM(EDA_Recovery[Late_Departures]))",
+    "format_string": "0.00",
+    "display_folder": ""
+  },
+  {
+    "table": "MLPredictions",
+    "name": "MLP Actual Delays",
+    "expression": "SUM ( 'MLPredictions'[actual_delay] )",
+    "format_string": "#,0",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "MLPredictions",
+    "name": "MLP Alert Rate",
+    "expression": "DIVIDE ( [MLP Flagged Flights], [MLP Flights] )",
+    "format_string": "0.00%",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "MLPredictions",
+    "name": "MLP Alert Yield Lift",
+    "expression": "DIVIDE ( [MLP Precision], [MLP Observed Delay Rate] )",
+    "format_string": "0.00",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "MLPredictions",
+    "name": "MLP Brier Score",
+    "expression": "AVERAGEX (\n    'MLPredictions',\n    POWER ( 'MLPredictions'[delay_probability] - 'MLPredictions'[actual_delay], 2 )\n)",
+    "format_string": "0.0000",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "MLPredictions",
+    "name": "MLP Calibration Gap pp",
+    "expression": "100 * ( [MLP Observed Delay Rate] - [MLP Mean Predicted Risk] )",
+    "format_string": "0.00",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "MLPredictions",
+    "name": "MLP Cohort Delay Rate Without Risk Band",
+    "expression": "CALCULATE (\n    [MLP Observed Delay Rate],\n    REMOVEFILTERS ( 'MLPredictions'[risk_level], 'MLPredictions'[risk_sort] )\n)",
+    "format_string": "0.00%",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "MLPredictions",
+    "name": "MLP Confusion Flights",
+    "expression": "SUMX('ML_Confusion',VAR A=IF('ML_Confusion'[Actual]=\"Delayed\",1,0) VAR P=IF('ML_Confusion'[Predicted]=\"Flagged\",1,0) RETURN CALCULATE([MLP Flights],'MLPredictions'[actual_delay]=A,'MLPredictions'[predicted_delay]=P))",
+    "format_string": "#,0",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "MLPredictions",
+    "name": "MLP Days Above Hypothetical Share",
+    "expression": "COUNTROWS (\n    FILTER (\n        VALUES ( 'MLPredictions'[flight_date] ),\n        CALCULATE ( [MLP Alert Rate] ) > [MLP Hypothetical Alert Share]\n    )\n)",
+    "format_string": "#,0",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "MLPredictions",
+    "name": "MLP F1",
+    "expression": "DIVIDE (\n    2 * [MLP Identified Delays],\n    2 * [MLP Identified Delays] + [MLP False Alarms] + [MLP Missed Delays]\n)",
+    "format_string": "0.0000",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "MLPredictions",
+    "name": "MLP False Alarms",
+    "expression": "SUM ( 'MLPredictions'[false_positive] )",
+    "format_string": "#,0",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "MLPredictions",
+    "name": "MLP Flagged Flights",
+    "expression": "SUM ( 'MLPredictions'[predicted_delay] )",
+    "format_string": "#,0",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "MLPredictions",
+    "name": "MLP Flights",
+    "expression": "COUNTROWS ( 'MLPredictions' )",
+    "format_string": "#,0",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "MLPredictions",
+    "name": "MLP Hypothetical Alert Share",
+    "expression": "0.20",
+    "format_string": "0.00%",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "MLPredictions",
+    "name": "MLP Identified Delays",
+    "expression": "SUM ( 'MLPredictions'[true_positive] )",
+    "format_string": "#,0",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "MLPredictions",
+    "name": "MLP Mean Predicted Risk",
+    "expression": "AVERAGE ( 'MLPredictions'[delay_probability] )",
+    "format_string": "0.00%",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "MLPredictions",
+    "name": "MLP Missed Delays",
+    "expression": "SUM ( 'MLPredictions'[false_negative] )",
+    "format_string": "#,0",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "MLPredictions",
+    "name": "MLP Observed Delay Rate",
+    "expression": "DIVIDE ( [MLP Actual Delays], [MLP Flights] )",
+    "format_string": "0.00%",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "MLPredictions",
+    "name": "MLP Peak Daily Alert Rate",
+    "expression": "MAXX (\n    VALUES ( 'MLPredictions'[flight_date] ), CALCULATE ( [MLP Alert Rate] )\n)",
+    "format_string": "0.00%",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "MLPredictions",
+    "name": "MLP Precision",
+    "expression": "DIVIDE ( [MLP Identified Delays], [MLP Flagged Flights] )",
+    "format_string": "0.00%",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "MLPredictions",
+    "name": "MLP Recall",
+    "expression": "DIVIDE ( [MLP Identified Delays], [MLP Actual Delays] )",
+    "format_string": "0.00%",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "MLPredictions",
+    "name": "MLP Risk Band Lift",
+    "expression": "DIVIDE (\n    [MLP Observed Delay Rate], [MLP Cohort Delay Rate Without Risk Band]\n)",
+    "format_string": "0.00",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "MLPredictions",
+    "name": "MLP True Negatives",
+    "expression": "SUM ( 'MLPredictions'[true_negative] )",
+    "format_string": "#,0",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "ML_Evaluation",
+    "name": "ML Actual Delay Rate",
+    "expression": "DIVIDE ( ((SUM ( ML_Evaluation[TP] )) + (SUM ( ML_Evaluation[FN] ))), (SUM ( ML_Evaluation[Test_Flights] )) )",
+    "format_string": "0.00%",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "ML_Evaluation",
+    "name": "ML Actual Delays",
+    "expression": "(SUM ( ML_Evaluation[TP] )) + (SUM ( ML_Evaluation[FN] ))",
+    "format_string": "#,0",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "ML_Evaluation",
+    "name": "ML Alert Rate",
+    "expression": "DIVIDE ( ((SUM ( ML_Evaluation[TP] )) + (SUM ( ML_Evaluation[FP] ))), (SUM ( ML_Evaluation[Test_Flights] )) )",
+    "format_string": "0.00%",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "ML_Evaluation",
+    "name": "ML Average Precision Reported",
+    "expression": "MAX ( ML_Evaluation[Average_Precision] )",
+    "format_string": "0.0000",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "ML_Evaluation",
+    "name": "ML F1 Score",
+    "expression": "DIVIDE ( 2 * (SUM ( ML_Evaluation[TP] )), 2 * (SUM ( ML_Evaluation[TP] )) + (SUM ( ML_Evaluation[FP] )) + (SUM ( ML_Evaluation[FN] )) )",
+    "format_string": "0.0000",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "ML_Evaluation",
+    "name": "ML False Negatives",
+    "expression": "SUM ( ML_Evaluation[FN] )",
+    "format_string": "#,0",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "ML_Evaluation",
+    "name": "ML False Positives",
+    "expression": "SUM ( ML_Evaluation[FP] )",
+    "format_string": "#,0",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "ML_Evaluation",
+    "name": "ML Flagged Flights",
+    "expression": "(SUM ( ML_Evaluation[TP] )) + (SUM ( ML_Evaluation[FP] ))",
+    "format_string": "#,0",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "ML_Evaluation",
+    "name": "ML Missed Delay Rate",
+    "expression": "DIVIDE ( (SUM ( ML_Evaluation[FN] )), ((SUM ( ML_Evaluation[TP] )) + (SUM ( ML_Evaluation[FN] ))) )",
+    "format_string": "0.00%",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "ML_Evaluation",
+    "name": "ML Precision",
+    "expression": "DIVIDE ( (SUM ( ML_Evaluation[TP] )), ((SUM ( ML_Evaluation[TP] )) + (SUM ( ML_Evaluation[FP] ))) )",
+    "format_string": "0.00%",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "ML_Evaluation",
+    "name": "ML Precision Lift",
+    "expression": "DIVIDE ( (DIVIDE ( (SUM ( ML_Evaluation[TP] )), ((SUM ( ML_Evaluation[TP] )) + (SUM ( ML_Evaluation[FP] ))) )), (DIVIDE ( ((SUM ( ML_Evaluation[TP] )) + (SUM ( ML_Evaluation[FN] ))), (SUM ( ML_Evaluation[Test_Flights] )) )) )",
+    "format_string": "0.00x",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "ML_Evaluation",
+    "name": "ML ROC AUC Reported",
+    "expression": "MAX ( ML_Evaluation[ROC_AUC] )",
+    "format_string": "0.0000",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "ML_Evaluation",
+    "name": "ML Recall",
+    "expression": "DIVIDE ( (SUM ( ML_Evaluation[TP] )), ((SUM ( ML_Evaluation[TP] )) + (SUM ( ML_Evaluation[FN] ))) )",
+    "format_string": "0.00%",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "ML_Evaluation",
+    "name": "ML Test Flights",
+    "expression": "SUM ( ML_Evaluation[Test_Flights] )",
+    "format_string": "#,0",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "ML_Evaluation",
+    "name": "ML Threshold Reported",
+    "expression": "MAX ( ML_Evaluation[Threshold] )",
+    "format_string": "0.0000%",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "ML_Evaluation",
+    "name": "ML True Negatives",
+    "expression": "SUM ( ML_Evaluation[TN] )",
+    "format_string": "#,0",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "ML_Evaluation",
+    "name": "ML True Positives",
+    "expression": "SUM ( ML_Evaluation[TP] )",
+    "format_string": "#,0",
+    "display_folder": "Predictive Intelligence"
+  },
+  {
+    "table": "tblAirportMonthlyOperations",
+    "name": "Airport Cancellation Rate %",
+    "expression": "DIVIDE ( [Airport Cancelled Flights], [Airport Total Flights] )",
+    "format_string": "0.00%",
+    "display_folder": "02 Airport Performance"
+  },
+  {
+    "table": "tblAirportMonthlyOperations",
+    "name": "Airport Cancelled Flights",
+    "expression": "SUM ( tblAirportMonthlyOperations[cancelled_flights] )",
+    "format_string": "#,##0",
+    "display_folder": "02 Airport Performance"
+  },
+  {
+    "table": "tblAirportMonthlyOperations",
+    "name": "Airport Delay Rate %",
+    "expression": "DIVIDE ( [Airport Delayed Arrivals], [Airport Eligible Arrivals] )",
+    "format_string": "0.00%",
+    "display_folder": "02 Airport Performance"
+  },
+  {
+    "table": "tblAirportMonthlyOperations",
+    "name": "Airport Delayed Arrivals",
+    "expression": "SUM ( tblAirportMonthlyOperations[delayed_arrivals] )",
+    "format_string": "#,##0",
+    "display_folder": "02 Airport Performance"
+  },
+  {
+    "table": "tblAirportMonthlyOperations",
+    "name": "Airport Eligible Arrivals",
+    "expression": "SUM ( tblAirportMonthlyOperations[eligible_arrivals] )",
+    "format_string": "#,##0",
+    "display_folder": "02 Airport Performance"
+  },
+  {
+    "table": "tblAirportMonthlyOperations",
+    "name": "Airport Total Flights",
+    "expression": "SUM ( tblAirportMonthlyOperations[total_flights] )",
+    "format_string": "#,##0",
+    "display_folder": "02 Airport Performance"
+  },
+  {
+    "table": "tblAirportMonthlyOperations",
+    "name": "Total Flights",
+    "expression": "SUM ( tblMonthlyOperations[total_flights] )",
+    "format_string": "#,##0",
+    "display_folder": "01 Executive KPIs"
+  },
+  {
+    "table": "tblCarrierMonthlyOperations",
+    "name": "Carrier Cancellation Rate %",
+    "expression": "DIVIDE ( SUM ( tblCarrierMonthlyOperations[cancelled_flights] ), [Carrier Total Flights] )",
+    "format_string": "0.00%",
+    "display_folder": "04 Carrier Performance"
+  },
+  {
+    "table": "tblCarrierMonthlyOperations",
+    "name": "Carrier Delay Rate %",
+    "expression": "DIVIDE ( [Carrier Delayed Arrivals], [Carrier Eligible Arrivals] )",
+    "format_string": "0.00%",
+    "display_folder": "04 Carrier Performance"
+  },
+  {
+    "table": "tblCarrierMonthlyOperations",
+    "name": "Carrier Delayed Arrivals",
+    "expression": "SUM ( tblCarrierMonthlyOperations[delayed_arrivals] )",
+    "format_string": "#,##0",
+    "display_folder": "04 Carrier Performance"
+  },
+  {
+    "table": "tblCarrierMonthlyOperations",
+    "name": "Carrier Eligible Arrivals",
+    "expression": "SUM ( tblCarrierMonthlyOperations[eligible_arrivals] )",
+    "format_string": "#,##0",
+    "display_folder": "04 Carrier Performance"
+  },
+  {
+    "table": "tblCarrierMonthlyOperations",
+    "name": "Carrier Late-Aircraft Delay Minutes",
+    "expression": "SUM ( tblCarrierMonthlyOperations[late_aircraft_delay_minutes] )",
+    "format_string": "#,##0",
+    "display_folder": "04 Carrier Performance"
+  },
+  {
+    "table": "tblCarrierMonthlyOperations",
+    "name": "Carrier Late-Aircraft Minutes per Eligible Arrival",
+    "expression": "DIVIDE ( [Carrier Late-Aircraft Delay Minutes], [Carrier Eligible Arrivals] )",
+    "format_string": "#,##0.00",
+    "display_folder": "04 Carrier Performance"
+  },
+  {
+    "table": "tblCarrierMonthlyOperations",
+    "name": "Carrier Total Flights",
+    "expression": "SUM ( tblCarrierMonthlyOperations[total_flights] )",
+    "format_string": "#,##0",
+    "display_folder": "04 Carrier Performance"
+  },
+  {
+    "table": "tblFinancialPerformance",
+    "name": "Fuel Expenses",
+    "expression": "SUM ( tblFinancialPerformance[fuel_expenses_millions] )",
+    "format_string": "$#,##0\" million\";($#,##0\" million\");$0\" million\"",
+    "display_folder": "06 Financial Intelligence"
+  },
+  {
+    "table": "tblFinancialPerformance",
+    "name": "Fuel Expenses (USD B)",
+    "expression": "DIVIDE ( [Fuel Expenses], 1000 )",
+    "format_string": "$0.00\"B\";($0.00\"B\");$0.00\"B\"",
+    "display_folder": "06 Financial Intelligence"
+  },
+  {
+    "table": "tblFinancialPerformance",
+    "name": "Fuel Share of Operating Expenses %",
+    "expression": "DIVIDE ( [Fuel Expenses], [Total Operating Expenses] )",
+    "format_string": "0.00%",
+    "display_folder": "06 Financial Intelligence"
+  },
+  {
+    "table": "tblFinancialPerformance",
+    "name": "Net Income",
+    "expression": "SUM ( tblFinancialPerformance[net_income_millions] )",
+    "format_string": "$#,##0\" million\";($#,##0\" million\");$0\" million\"",
+    "display_folder": "06 Financial Intelligence"
+  },
+  {
+    "table": "tblFinancialPerformance",
+    "name": "Non-Fuel Operating Expenses",
+    "expression": "SUM ( tblFinancialPerformance[non_fuel_expenses_millions] )",
+    "format_string": "$#,##0\" million\";($#,##0\" million\");$0\" million\"",
+    "display_folder": "06 Financial Intelligence"
+  },
+  {
+    "table": "tblFinancialPerformance",
+    "name": "Operating Cash Flow",
+    "expression": "SUM ( tblFinancialPerformance[operating_cash_flow_millions] )",
+    "format_string": "$#,##0\" million\";($#,##0\" million\");$0\" million\"",
+    "display_folder": "06 Financial Intelligence"
+  },
+  {
+    "table": "tblFinancialPerformance",
+    "name": "Operating Expenses (USD B)",
+    "expression": "DIVIDE ( [Total Operating Expenses], 1000 )",
+    "format_string": "$0.00\"B\";($0.00\"B\");$0.00\"B\"",
+    "display_folder": "06 Financial Intelligence"
+  },
+  {
+    "table": "tblFinancialPerformance",
+    "name": "Operating Income",
+    "expression": "SUM ( tblFinancialPerformance[operating_income_millions] )",
+    "format_string": "$#,##0\" million\";($#,##0\" million\");$0\" million\"",
+    "display_folder": "06 Financial Intelligence"
+  },
+  {
+    "table": "tblFinancialPerformance",
+    "name": "Operating Income (USD B)",
+    "expression": "DIVIDE ( [Operating Income], 1000 )",
+    "format_string": "$0.00\"B\";($0.00\"B\");$0.00\"B\"",
+    "display_folder": "06 Financial Intelligence"
+  },
+  {
+    "table": "tblFinancialPerformance",
+    "name": "Operating Margin %",
+    "expression": "DIVIDE ( [Operating Income], [Total Operating Revenue] )",
+    "format_string": "0.00%",
+    "display_folder": "06 Financial Intelligence"
+  },
+  {
+    "table": "tblFinancialPerformance",
+    "name": "Operating Revenue (USD B)",
+    "expression": "DIVIDE ( [Total Operating Revenue], 1000 )",
+    "format_string": "$0.00\"B\";($0.00\"B\");$0.00\"B\"",
+    "display_folder": "06 Financial Intelligence"
+  },
+  {
+    "table": "tblFinancialPerformance",
+    "name": "Other Non-Fuel Operating Expenses",
+    "expression": "SUM ( tblFinancialPerformance[other_non_fuel_expenses_millions] )",
+    "format_string": "$#,##0\" million\";($#,##0\" million\");$0\" million\"",
+    "display_folder": "06 Financial Intelligence"
+  },
+  {
+    "table": "tblFinancialPerformance",
+    "name": "Other Non-Fuel Operating Expenses (USD B)",
+    "expression": "DIVIDE ( [Other Non-Fuel Operating Expenses], 1000 )",
+    "format_string": "$0.00\"B\";($0.00\"B\");$0.00\"B\"",
+    "display_folder": "06 Financial Intelligence"
+  },
+  {
+    "table": "tblFinancialPerformance",
+    "name": "Revenue Growth YoY %",
+    "expression": "VAR SelectedYear = SELECTEDVALUE ( tblFinancialPerformance[fiscal_year] )\nVAR CurrentValue = [Total Operating Revenue]\nVAR PreviousValue = IF ( NOT ISBLANK ( SelectedYear ), CALCULATE ( [Total Operating Revenue], REMOVEFILTERS ( tblFinancialPerformance ), REMOVEFILTERS ( tblFuelEconomics ), TREATAS ( { SelectedYear - 1 }, tblFinancialPerformance[fiscal_year] ) ) )\nRETURN IF ( NOT ISBLANK ( SelectedYear ) && NOT ISBLANK ( PreviousValue ), DIVIDE ( CurrentValue - PreviousValue, PreviousValue ) )",
+    "format_string": "0.00%",
+    "display_folder": "06 Financial Intelligence"
+  },
+  {
+    "table": "tblFinancialPerformance",
+    "name": "Salaries and Related Costs",
+    "expression": "SUM ( tblFinancialPerformance[salary_expenses_millions] )",
+    "format_string": "$#,##0\" million\";($#,##0\" million\");$0\" million\"",
+    "display_folder": "06 Financial Intelligence"
+  },
+  {
+    "table": "tblFinancialPerformance",
+    "name": "Salaries and Related Costs (USD B)",
+    "expression": "DIVIDE ( [Salaries and Related Costs], 1000 )",
+    "format_string": "$0.00\"B\";($0.00\"B\");$0.00\"B\"",
+    "display_folder": "06 Financial Intelligence"
+  },
+  {
+    "table": "tblFinancialPerformance",
+    "name": "Total Operating Expenses",
+    "expression": "SUM ( tblFinancialPerformance[operating_expenses_millions] )",
+    "format_string": "$#,##0\" million\";($#,##0\" million\");$0\" million\"",
+    "display_folder": "06 Financial Intelligence"
+  },
+  {
+    "table": "tblFinancialPerformance",
+    "name": "Total Operating Revenue",
+    "expression": "SUM ( tblFinancialPerformance[revenue_millions] )",
+    "format_string": "$#,##0\" million\";($#,##0\" million\");$0\" million\"",
+    "display_folder": "06 Financial Intelligence"
+  },
+  {
+    "table": "tblFuelEconomics",
+    "name": "Delta Average Fuel Price per Gallon",
+    "expression": "VAR ValidRows = FILTER ( tblFuelEconomics, NOT ISBLANK ( tblFuelEconomics[delta_avg_fuel_price] ) && tblFuelEconomics[gallons_consumed_millions] > 0 )\nRETURN DIVIDE ( SUMX ( ValidRows, tblFuelEconomics[delta_avg_fuel_price] * tblFuelEconomics[gallons_consumed_millions] ), SUMX ( ValidRows, tblFuelEconomics[gallons_consumed_millions] ) )",
+    "format_string": "$0.00\" / gallon\"",
+    "display_folder": "07 Fuel Economics"
+  },
+  {
+    "table": "tblFuelEconomics",
+    "name": "Delta Fuel Price Change YoY %",
+    "expression": "VAR SelectedYear = SELECTEDVALUE ( tblFuelEconomics[fiscal_year] )\nVAR CurrentValue = [Delta Average Fuel Price per Gallon]\nVAR PreviousValue = IF ( NOT ISBLANK ( SelectedYear ), CALCULATE ( [Delta Average Fuel Price per Gallon], REMOVEFILTERS ( tblFinancialPerformance ), REMOVEFILTERS ( tblFuelEconomics ), TREATAS ( { SelectedYear - 1 }, tblFuelEconomics[fiscal_year] ) ) )\nRETURN IF ( NOT ISBLANK ( SelectedYear ) && NOT ISBLANK ( PreviousValue ), DIVIDE ( CurrentValue - PreviousValue, PreviousValue ) )",
+    "format_string": "0.00%",
+    "display_folder": "07 Fuel Economics"
+  },
+  {
+    "table": "tblFuelEconomics",
+    "name": "EIA Average Jet Fuel Spot Price per Gallon",
+    "expression": "VAR ValidRows = FILTER ( tblFuelEconomics, NOT ISBLANK ( tblFuelEconomics[eia_avg_spot_price] ) && tblFuelEconomics[months_available] > 0 )\nRETURN DIVIDE ( SUMX ( ValidRows, tblFuelEconomics[eia_avg_spot_price] * tblFuelEconomics[months_available] ), SUMX ( ValidRows, tblFuelEconomics[months_available] ) )",
+    "format_string": "$0.00\" / gallon\"",
+    "display_folder": "07 Fuel Economics"
+  },
+  {
+    "table": "tblFuelEconomics",
+    "name": "Fuel Consumption (Billion Gallons)",
+    "expression": "DIVIDE ( [Total Fuel Consumption (Million Gallons)], 1000 )",
+    "format_string": "0.00\"B gallons\"",
+    "display_folder": "07 Fuel Economics"
+  },
+  {
+    "table": "tblFuelEconomics",
+    "name": "Fuel Consumption Growth YoY %",
+    "expression": "VAR SelectedYear = SELECTEDVALUE ( tblFuelEconomics[fiscal_year] )\nVAR CurrentValue = [Total Fuel Consumption (Million Gallons)]\nVAR PreviousValue = IF ( NOT ISBLANK ( SelectedYear ), CALCULATE ( [Total Fuel Consumption (Million Gallons)], REMOVEFILTERS ( tblFinancialPerformance ), REMOVEFILTERS ( tblFuelEconomics ), TREATAS ( { SelectedYear - 1 }, tblFuelEconomics[fiscal_year] ) ) )\nRETURN IF ( NOT ISBLANK ( SelectedYear ) && NOT ISBLANK ( PreviousValue ), DIVIDE ( CurrentValue - PreviousValue, PreviousValue ) )",
+    "format_string": "0.00%",
+    "display_folder": "07 Fuel Economics"
+  },
+  {
+    "table": "tblFuelEconomics",
+    "name": "Fuel Expense Change YoY %",
+    "expression": "VAR SelectedYear = SELECTEDVALUE ( tblFuelEconomics[fiscal_year] )\nVAR CurrentValue = [Total Fuel Expenses]\nVAR PreviousValue = IF ( NOT ISBLANK ( SelectedYear ), CALCULATE ( [Total Fuel Expenses], REMOVEFILTERS ( tblFinancialPerformance ), REMOVEFILTERS ( tblFuelEconomics ), TREATAS ( { SelectedYear - 1 }, tblFuelEconomics[fiscal_year] ) ) )\nRETURN IF ( NOT ISBLANK ( SelectedYear ) && NOT ISBLANK ( PreviousValue ), DIVIDE ( CurrentValue - PreviousValue, PreviousValue ) )",
+    "format_string": "0.00%",
+    "display_folder": "07 Fuel Economics"
+  },
+  {
+    "table": "tblFuelEconomics",
+    "name": "Total Fuel Consumption (Million Gallons)",
+    "expression": "SUM ( tblFuelEconomics[gallons_consumed_millions] )",
+    "format_string": "#,##0\" million gallons\"",
+    "display_folder": "07 Fuel Economics"
+  },
+  {
+    "table": "tblFuelEconomics",
+    "name": "Total Fuel Expenses",
+    "expression": "SUM ( tblFuelEconomics[fuel_expense_millions] )",
+    "format_string": "$#,##0\" million\";($#,##0\" million\");$0\" million\"",
+    "display_folder": "07 Fuel Economics"
+  },
+  {
+    "table": "tblMonthlyDelayCauses",
+    "name": "Delay Cause Share %",
+    "expression": "DIVIDE ( [Total Attributed Delay Minutes], CALCULATE ( [Total Attributed Delay Minutes], REMOVEFILTERS ( tblMonthlyDelayCauses[delay_cause] ) ) )",
+    "format_string": "0.00%",
+    "display_folder": "05 Delay Causes"
+  },
+  {
+    "table": "tblMonthlyDelayCauses",
+    "name": "Flights With Reported Cause",
+    "expression": "IF ( HASONEVALUE ( tblMonthlyDelayCauses[delay_cause] ), SUM ( tblMonthlyDelayCauses[flights_with_reported_cause] ) )",
+    "format_string": "#,##0",
+    "display_folder": "05 Delay Causes"
+  },
+  {
+    "table": "tblMonthlyDelayCauses",
+    "name": "Total Attributed Delay Hours",
+    "expression": "DIVIDE ( [Total Attributed Delay Minutes], 60 )",
+    "format_string": "#,##0.00",
+    "display_folder": "05 Delay Causes"
+  },
+  {
+    "table": "tblMonthlyDelayCauses",
+    "name": "Total Attributed Delay Minutes",
+    "expression": "SUM ( tblMonthlyDelayCauses[attributed_delay_minutes] )",
+    "format_string": "#,##0",
+    "display_folder": "05 Delay Causes"
+  },
+  {
+    "table": "tblMonthlyOperations",
+    "name": "Arrival Delay Rate %",
+    "expression": "DIVIDE ( [Delayed Arrivals], [Eligible Arrivals] )",
+    "format_string": "0.00%",
+    "display_folder": "01 Executive KPIs"
+  },
+  {
+    "table": "tblMonthlyOperations",
+    "name": "Cancellation Rate %",
+    "expression": "DIVIDE ( [Cancelled Flights], [Total Flights] )",
+    "format_string": "0.00%",
+    "display_folder": "01 Executive KPIs"
+  },
+  {
+    "table": "tblMonthlyOperations",
+    "name": "Cancelled Flights",
+    "expression": "SUM ( tblMonthlyOperations[cancelled_flights] )",
+    "format_string": "#,##0",
+    "display_folder": "01 Executive KPIs"
+  },
+  {
+    "table": "tblMonthlyOperations",
+    "name": "Delayed Arrivals",
+    "expression": "SUM ( tblMonthlyOperations[delayed_arrivals] )",
+    "format_string": "#,##0",
+    "display_folder": "01 Executive KPIs"
+  },
+  {
+    "table": "tblMonthlyOperations",
+    "name": "Diversion Rate %",
+    "expression": "DIVIDE ( [Diverted Flights], [Total Flights] )",
+    "format_string": "0.00%",
+    "display_folder": "01 Executive KPIs"
+  },
+  {
+    "table": "tblMonthlyOperations",
+    "name": "Diverted Flights",
+    "expression": "SUM ( tblMonthlyOperations[diverted_flights] )",
+    "format_string": "#,##0",
+    "display_folder": "01 Executive KPIs"
+  },
+  {
+    "table": "tblMonthlyOperations",
+    "name": "Eligible Arrivals",
+    "expression": "SUM ( tblMonthlyOperations[eligible_arrivals] )",
+    "format_string": "#,##0",
+    "display_folder": "01 Executive KPIs"
+  },
+  {
+    "table": "tblMonthlyOperations",
+    "name": "On-Time Arrival Rate %",
+    "expression": "DIVIDE ( [On-Time Arrivals], [Eligible Arrivals] )",
+    "format_string": "0.00%",
+    "display_folder": "01 Executive KPIs"
+  },
+  {
+    "table": "tblMonthlyOperations",
+    "name": "On-Time Arrivals",
+    "expression": "[Eligible Arrivals] - [Delayed Arrivals]",
+    "format_string": "#,##0",
+    "display_folder": "01 Executive KPIs"
+  },
+  {
+    "table": "tblRouteMonthlyOperations",
+    "name": "Route Cancellation Rate %",
+    "expression": "DIVIDE ( [Route Cancelled Flights], [Route Total Flights] )",
+    "format_string": "0.00%",
+    "display_folder": "03 Route Performance"
+  },
+  {
+    "table": "tblRouteMonthlyOperations",
+    "name": "Route Cancelled Flights",
+    "expression": "SUM ( tblRouteMonthlyOperations[cancelled_flights] )",
+    "format_string": "#,##0",
+    "display_folder": "03 Route Performance"
+  },
+  {
+    "table": "tblRouteMonthlyOperations",
+    "name": "Route Delay Rate %",
+    "expression": "DIVIDE ( [Route Delayed Arrivals], [Route Eligible Arrivals] )",
+    "format_string": "0.00%",
+    "display_folder": "03 Route Performance"
+  },
+  {
+    "table": "tblRouteMonthlyOperations",
+    "name": "Route Delayed Arrivals",
+    "expression": "SUM ( tblRouteMonthlyOperations[delayed_arrivals] )",
+    "format_string": "#,##0",
+    "display_folder": "03 Route Performance"
+  },
+  {
+    "table": "tblRouteMonthlyOperations",
+    "name": "Route Eligible Arrivals",
+    "expression": "SUM ( tblRouteMonthlyOperations[eligible_arrivals] )",
+    "format_string": "#,##0",
+    "display_folder": "03 Route Performance"
+  },
+  {
+    "table": "tblRouteMonthlyOperations",
+    "name": "Route Total Flights",
+    "expression": "SUM ( tblRouteMonthlyOperations[total_flights] )",
+    "format_string": "#,##0",
+    "display_folder": "03 Route Performance"
+  }
+]

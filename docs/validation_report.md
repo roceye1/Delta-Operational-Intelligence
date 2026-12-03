@@ -3,7 +3,7 @@
 **Project:** Operational & Financial Intelligence  
 **Analysis Period:** 2025 Flight Operations | 2021–2025 Financial & Fuel Data  
 **Technologies:** Python, Pandas, PostgreSQL, SQL, Power BI, DAX  
-**Status:** Descriptive analysis validated with documented exceptions
+**Status:** Descriptive and retrospective predictive portfolio artifacts verified; limits documented
 
 ---
 
@@ -355,16 +355,16 @@ database without understanding the destructive effects.
 
 ## 7. Power BI Reporting Validation
 
-The Power BI solution contains three report pages:
+The canonical Power BI report contains four pages:
 
 1. Executive Overview
 2. Operational Intelligence
 3. Financial Intelligence
+4. Predictive Intelligence — filterable November–December 2025 test flights
 
 ### Semantic Model
 
-The reporting model uses seven imported reporting tables
-and a dedicated month dimension.
+The visible model contains seven descriptive reporting tables, DimMonth, EDA_Recovery, three legacy ML summary tables and the new 18-column MLPredictions fact: 13 visible tables. All 99 measure definitions and the relationship map were inspected. The new fact is not joined to the descriptive aggregates. Automatic date tables are listed separately in the model map.
 
 The model includes active relationships supporting
 monthly operational analysis and financial-year comparisons.
@@ -474,7 +474,7 @@ underlying analysis was never performed.
 7. The dashboards provide historical analysis and
    are not real-time operational monitoring tools.
 
-8. Predictive modeling has not yet been completed.
+8. Predictive modeling is complete as a retrospective prototype. Historical cutoff availability, pristine holdout independence, future-year generalization and intervention benefit are not proven.
 
 ---
 
@@ -494,8 +494,7 @@ Further archived execution evidence would improve
 third-party reproducibility and the strength of a
 formal end-to-end validation sign-off.
 
-**Overall status: Suitable for portfolio presentation
-with documented limitations and remaining evidence tasks.**
+**Overall status: Suitable for portfolio presentation with documented scientific, operational and reproduction boundaries.** See the final verification report for current completed checks and the prior PR #2 rebuild record.
 
 ---
 

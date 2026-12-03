@@ -327,8 +327,7 @@ with seven additional financial display-oriented measures.
 These measures support KPI cards, charts, financial analysis,
 filter-aware calculations, and report presentation.
 
-The complete source-level DAX measure inventory has not yet
-been exported to this repository. The definitions below
+The complete source-level inventory of 99 live measures is now available in `model/measure_inventory.json` and dependency-ordered TMDL batches. The definitions below
 document business logic rather than reproducing the exact
 measure source.
 
@@ -906,7 +905,7 @@ the underlying causes of each disruption.
 
 ## Predictive Modeling
 
-The retrospective predictive model has been developed and its exported prediction metrics and reporting aggregates independently checked. Model scoring parity and prospective validation remain pending. The existing three pages remain descriptive; the existing fourth predictive summary page has been inspected and reconciled against the exported metrics. Its source-verification note was updated and saved. Full flight-level import and the enhanced layout remain pending. See [Page 4 build guide](ml_page/BUILD_GUIDE.md).
+The retrospective model and all 258,903 saved scores have been independently replayed. Page 4 is implemented with an 18-column flight-level fact and 22 persisted MLP measures, local cohort controls, daily calibration/workload charts, top-ten route table, dynamic confusion matrix and explicit limitations. All four pages were rechecked and the final PDF rendered. Historical cutoff availability and prospective validation remain scientific limitations. See the [implemented field guide](ml_page/BUILD_GUIDE.md) and [model source package](model/README.md).
 
 ---
 
@@ -935,25 +934,13 @@ The retrospective predictive model has been developed and its exported predictio
 - [Operational Intelligence](screenshots/02-Operational_Intelligence.png)
 - [Financial Intelligence](screenshots/03-Financial_Intelligence.png)
 
-## Additional Reproducibility Work
+## Current model and report evidence
 
-The current repository includes the upstream Python
-and SQL implementation and report screenshots.
+The [source package](model/README.md) contains all 99 live measure definitions, dependency-ordered TMDL, calculated-table expressions, the recorded relationship map and the new commit-pinned Web fact query. The visible model has 13 tables; INFO.VIEW reports ten active relationship rows, including seven business relationship records and three generated date-table links. Two reciprocal financial relationship records are preserved as observed. The new fact has no business link to descriptive aggregate tables.
 
-The following items would further strengthen
-independent Power BI reproducibility:
+The refreshed four-page PDF and predictive PNG represent the current saved report. The original PBIX is a three-page historical snapshot and has not been relabeled as a current four-page artifact. Model source files support reconstruction but do not encode all report-formatting properties or account connections. The field guide supplies actual predictive visual bindings and coordinates.
 
-- Exported DAX measure definitions
-- Semantic-model metadata
-- A documented report deployment procedure
-- An accessible report or exportable Power BI file,
-  where supported
-- Detailed measures-to-visuals mapping
-
-The repository includes a reporting workbook and a three-page PBIX snapshot. They do not constitute a verified reproduction of the complete live analytical report or the pending fourth predictive page. See the [report identity audit](../docs/powerbi_consolidation_audit.md) for snapshot scope.
-
-This distinction is important when assessing what
-a third party can reproduce directly from GitHub.
+Prior end-to-end source restoration/rebuild evidence is recorded in merged PR #2; the current verification separately rechecks seven reporting CSVs, the fitted model and live report interactions. See `docs/final_verification_report.md` for the exact boundaries.
 
 ---
 
@@ -966,7 +953,7 @@ a third party can reproduce directly from GitHub.
 | SQL | Aggregation, joins, window functions, reporting views |
 | Data Modeling | Semantic model and shared date dimension |
 | DAX | KPI calculations and financial measures |
-| Power BI | Three interactive executive dashboards |
+| Power BI | Four report pages with retrospective flight-level filtering |
 | Data Validation | SQL/Python checks and metric reconciliations |
 | Financial Analysis | Revenue, income, margin, expense trends |
 | FP&A | Cost variance, profitability, management reporting |
@@ -1005,6 +992,6 @@ Financial Analyst, and FP&A Analyst roles.
 **Author:** Aamir Sohaib  
 **LinkedIn:** https://www.linkedin.com/in/aamir-sohaib-706889104/
 
-## Predictive page handoff — December 2, 2026
+## Predictive page completion — December 2, 2026
 
-The [build guide](ml_page/BUILD_GUIDE.md), [DAX definitions](ml_page/MEASURES.dax) and [local Power Query import](ml_page/MLPredictions.pq) are prepared. They have not been executed in Power BI. The original model had no flight-level ML table at its last audit; confirm current lineage and permissions before adding the data. The page uses the November–December 2025 test population, independently from full-year descriptive tables. Current live inspection found 12 model tables, including static ML evaluation, confusion and risk-segment tables plus EDA recovery. No flight-level prediction table was present.
+The flight-level fact, measures and report visuals have been implemented and verified in Power BI. The model has 13 visible tables and 99 measures. The final source query, dependency-ordered measure definitions, bindings, cohort results and four-page PDF are linked in the model README and final verification report. The old local-file query remains an alternative, not the live service connection.

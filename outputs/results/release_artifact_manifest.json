@@ -1,0 +1,277 @@
+{
+  "scope": "Final documentation, scoring and live Power BI evidence release",
+  "verification_date": "2026-12-02 America/New_York",
+  "prior_source_commit": "ea0611b644e3ff2ee754ef44d1cab8d2ce5de787",
+  "checks": {
+    "all_258903_model_scores_replayed": true,
+    "export_metric_reconciliation": true,
+    "seven_reporting_csv_rechecks": true,
+    "live_powerbi_cohort_and_regression_checks": true,
+    "four_page_pdf_rendered_and_checked": true,
+    "all_99_measure_records_match_live_inventory_after_whitespace_normalization": true,
+    "markdown_links_resolve_against_repository": true,
+    "python_scripts_and_model_notebook_cells_parse": true
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size": 22103,
+      "git_sha": "2c321951fc0a46e6f37c21260aa4884ebf83cd7e",
+      "sha256": "059ef2d5c983ad00192752ffe50f387fdab63b2621ee6b0df96f6a26d1991dae",
+      "binary": false
+    },
+    {
+      "path": "docs/business_analysis_case.md",
+      "size": 24906,
+      "git_sha": "3b03dc7a407454bd0b52dea7f3ac37c258046b46",
+      "sha256": "70ce8bca9cc0368ecbdd6724f6cbd9c03e6d424e3179805279fbafc2fd2f01a2",
+      "binary": false
+    },
+    {
+      "path": "docs/data_dictionary.md",
+      "size": 26058,
+      "git_sha": "9729f6885f90c1ab5b969ca6a142e7d3d81fc0c2",
+      "sha256": "5a3893a1fa4135be201ff38f96b3082658af34fe3a11f80a090aa90f68aa749f",
+      "binary": false
+    },
+    {
+      "path": "docs/final_verification_report.md",
+      "size": 5719,
+      "git_sha": "b21daebece5328ae8b4520c53e6564bea1d40a5e",
+      "sha256": "29c151198f68144524829b1be51240d1f2d66b6659da7b1997c43dd9da8ec658",
+      "binary": false
+    },
+    {
+      "path": "docs/methodology.md",
+      "size": 29992,
+      "git_sha": "6593fbb134adc4704e4d8c54ce8e4ee9df84973f",
+      "sha256": "c961831cc437a496e0c2c7ce39c6b1a16a9819bd9e1cfb7f8f09eba78bdad4af",
+      "binary": false
+    },
+    {
+      "path": "docs/ml_verification.md",
+      "size": 2881,
+      "git_sha": "e87ea8310a6b07495f9219d43b4ea3926f2a2c12",
+      "sha256": "7949cb4c367aeb08fa2cbb07d500e20aa27739d53ab2ccc1558b2199c5b30ef6",
+      "binary": false
+    },
+    {
+      "path": "docs/project_charter.md",
+      "size": 19126,
+      "git_sha": "f218765dfd93588331c012b7f0be3a75536268a1",
+      "sha256": "ca1190d98a7307d50e9a607145401bbb16ccf81785485d3cefeed6f6ef0b69c7",
+      "binary": false
+    },
+    {
+      "path": "docs/project_completion_checklist.md",
+      "size": 4528,
+      "git_sha": "2aaebbdb11ec72084f09a52aebcc2acc08e6382c",
+      "sha256": "8f5f3f798dea73b02d467bf82f38a5b2a5a8b7bfce7e01df7f11c4cb1e90a4e7",
+      "binary": false
+    },
+    {
+      "path": "docs/validation_report.md",
+      "size": 14825,
+      "git_sha": "57e204618e31b7e39ed43aa809dcf5d8c5b10c78",
+      "sha256": "e5744bcfa4764bfb780dfec4a7a3159a1a94ee65acb09164971b07368bc1250f",
+      "binary": false
+    },
+    {
+      "path": "outputs/MODEL_CARD.md",
+      "size": 2299,
+      "git_sha": "cda1be8c69dccd57f827f1c6bd0240dfbb613f4b",
+      "sha256": "c3323d8f61cd25ca2c894f2644416f4e49d0288b390b07e8151b18fee058c14f",
+      "binary": false
+    },
+    {
+      "path": "outputs/model/README.md",
+      "size": 1152,
+      "git_sha": "9e68380b2898ad17747b800d9457cab27d50f499",
+      "sha256": "030097c13788e23507dc0765764c96931410a3dc6292c106ec6feb039160d68c",
+      "binary": false
+    },
+    {
+      "path": "outputs/predictions/README.md",
+      "size": 906,
+      "git_sha": "564909b075c2eec5e1ba2cf694cffe9825b5df36",
+      "sha256": "db2d2a05cde706c8f2a2c3abb97acbdb52ee52d273ce90728f27f953fa6e82c8",
+      "binary": false
+    },
+    {
+      "path": "outputs/results/independent_export_verification.json",
+      "size": 2921,
+      "git_sha": "f6fe20e56fc0f19788e146f72be2c6c5cdf203f9",
+      "sha256": "1baa13890b1b26cfdd8c5a09837e8b3c73d4ec98077486e436f2841809035436",
+      "binary": false
+    },
+    {
+      "path": "outputs/results/model_scoring_parity.json",
+      "size": 2723,
+      "git_sha": "3e74dc7b2a4e4254a02e2d49630affe1975b7c86",
+      "sha256": "f4358f3afdc4ada1f8e155aebe0a1b6f22ed5e01e5a30477fd470eee627872f6",
+      "binary": false
+    },
+    {
+      "path": "outputs/results/powerbi_model_checks.json",
+      "size": 1810,
+      "git_sha": "af5e69d976375f2ef4366e4c373ab6f80a60799c",
+      "sha256": "fa2f74ccd6831d79e84e17d7a84af2da5cc7f210f58611593606ddeaf2ff0bea",
+      "binary": false
+    },
+    {
+      "path": "outputs/results/reporting_exports_reverification.json",
+      "size": 2395,
+      "git_sha": "0feda76da7d0f34c8a8e844d07ef5925080423df",
+      "sha256": "3dc4f6de71bf64081708c09d50a32ab96c76d2d5981480bb2b1491effd0cbea2",
+      "binary": false
+    },
+    {
+      "path": "outputs/verify_exports.py",
+      "size": 6656,
+      "git_sha": "4c03f72ee9eec7d9cc1891ac9d63f3730579b446",
+      "sha256": "33ececafb33bba786431c1745ce54e5d1c34347135d1c021b5f50bb43a810a62",
+      "binary": false
+    },
+    {
+      "path": "outputs/verify_model_scores.py",
+      "size": 4441,
+      "git_sha": "fb3828c4617d03672f245883e2b1c5d3b09b2bdf",
+      "sha256": "acaac73d77001d1022d53cd004a6be18c05952c6fd616155664d7332cae73c80",
+      "binary": false
+    },
+    {
+      "path": "powerBI/Delta_Operational_Intelligence_Verified.pdf",
+      "size": 252816,
+      "git_sha": "3b296798be2fe8718a5d59895c48c3ec8a919ab0",
+      "sha256": "87fdb1a9b88cb386c5cec759f079f77668c5124db9abeb117b285afe92aeb5d5",
+      "binary": true
+    },
+    {
+      "path": "powerBI/POWER_BI_TECHNICAL_DOCUMENTATION.md",
+      "size": 25490,
+      "git_sha": "158d919a5e9dc94337a9967ba800fe8b159668a0",
+      "sha256": "a9dba974547c73709ea934f52576b4982e4aca0d95ad5d5441786276ea9082d7",
+      "binary": false
+    },
+    {
+      "path": "powerBI/ml_data/report_data_manifest.json",
+      "size": 820,
+      "git_sha": "27554d08e87a088e236c68c8c4cddf341bd7565e",
+      "sha256": "1add1c7108fb3151c92b79dca7ccc8e0da9254a987c5d8464216c654a9a26535",
+      "binary": false
+    },
+    {
+      "path": "powerBI/ml_page/BUILD_GUIDE.md",
+      "size": 4860,
+      "git_sha": "c1525e54067586d2c66dc962267a14d28de1fe1a",
+      "sha256": "80278561ca3389b9d0e8d0fe21bb1044d27384e4dbfee18198a437c0cc8fde69",
+      "binary": false
+    },
+    {
+      "path": "powerBI/ml_page/MEASURES.dax",
+      "size": 2714,
+      "git_sha": "ec53c35411565523d18b7c76d392a65ebc16f70c",
+      "sha256": "e9609543e6b4351e5b1de78b2462eefb72eae15b5073a34a105900703d80c3c0",
+      "binary": false
+    },
+    {
+      "path": "powerBI/ml_page/MLPredictions_Web.pq",
+      "size": 1996,
+      "git_sha": "f34b60604d321a7124b0d886a75ee517aa9ba77f",
+      "sha256": "8a128e422e087bad9ce50e9ba3a99e2fccf1e98b8dee459b1c23afc6423c6f1c",
+      "binary": false
+    },
+    {
+      "path": "powerBI/model/README.md",
+      "size": 3218,
+      "git_sha": "83f22e022452402e28bbc3628d47445cdd8017c4",
+      "sha256": "7df41560ec1ac668f13ebf78b36f8d31eedc56a0011728423853fafb9aeca397",
+      "binary": false
+    },
+    {
+      "path": "powerBI/model/calculated_tables.json",
+      "size": 1573,
+      "git_sha": "2aea02594850b6a5fbe161f93a847bf688b26241",
+      "sha256": "c25c89b23b78356fb9eebf856c4d08701a8f1d2e45ac088653c7103e233860f5",
+      "binary": false
+    },
+    {
+      "path": "powerBI/model/measure_batches/01_measures.tmdl",
+      "size": 10880,
+      "git_sha": "7e7d5a46b567f6242cd2f0b1cf228144dd675a1d",
+      "sha256": "7957f63a38734fa716cad096f446ddf724b349b63fd2a2933a0cc766c73edbe9",
+      "binary": false
+    },
+    {
+      "path": "powerBI/model/measure_batches/02_measures.tmdl",
+      "size": 7623,
+      "git_sha": "9001abafddc35353ec684343256d1b4b0f9d720b",
+      "sha256": "13ea79a86ba145831d9fc9f492072b030f22e3e68851a4ea1b36f65f32a95547",
+      "binary": false
+    },
+    {
+      "path": "powerBI/model/measure_batches/03_measures.tmdl",
+      "size": 1273,
+      "git_sha": "deca1df98ef2920d0d10c513b9273af9a44f7013",
+      "sha256": "144be7239e6d2fd0b56f501ec6154a3ccf49faeed9055545b8e46709613797b3",
+      "binary": false
+    },
+    {
+      "path": "powerBI/model/measure_batches/04_measures.tmdl",
+      "size": 230,
+      "git_sha": "d5b838374c666128305e9f101a8263dd94813da1",
+      "sha256": "d696529a95868a07032df6191b965a7c19f8f20a5f3e18a66914f4ee20c3935f",
+      "binary": false
+    },
+    {
+      "path": "powerBI/model/measure_expression_fingerprints.json",
+      "size": 3958,
+      "git_sha": "8972e92f4509c01a0285d4fdfbec88f318bed5a5",
+      "sha256": "6355228ba256b1cecd6e6d184149dfc4e13675173e40c48ddad050a272ef9624",
+      "binary": false
+    },
+    {
+      "path": "powerBI/model/measure_inventory.json",
+      "size": 27113,
+      "git_sha": "828d9a533393f8e37bae567ee71e2d4ea01b60f9",
+      "sha256": "6945c09ec77041178f274a0e167e35f269974e9b61f6e8e24a9c960674af5226",
+      "binary": false
+    },
+    {
+      "path": "powerBI/model/measures.tmdl",
+      "size": 19597,
+      "git_sha": "740c8ac039007470409d1c92e3e906a6b15f0615",
+      "sha256": "17d1bb6f31d9b1a9f655aeea42dcae8e717952e6eea3e860284166f0e8dc59ae",
+      "binary": false
+    },
+    {
+      "path": "powerBI/model/relationships.json",
+      "size": 2497,
+      "git_sha": "7ea90f4d8e786e3f64f9a426802fc93b07150880",
+      "sha256": "295ad5748104d6e6c3917c77af8a1ae9f8156fb466bbe7aace1237f0a84f4521",
+      "binary": false
+    },
+    {
+      "path": "powerBI/model/verify_model.dax",
+      "size": 1946,
+      "git_sha": "3bd676ecc4c2cb420c7fa1f6b2c3ead4d023e6b4",
+      "sha256": "44f184617f3224721c35da4c9c852e4db777178f3e5af3ff9dc284712aea3836",
+      "binary": false
+    },
+    {
+      "path": "powerBI/screenshots/04-Predictive_Intelligence.png",
+      "size": 297716,
+      "git_sha": "8041c5a35fa6dbfedb417ab4be51b04732a46e66",
+      "sha256": "465baf319a83b37c16a9883297fca8fe6cd4c422ba93c9885adc3b5932e03a40",
+      "binary": true
+    },
+    {
+      "path": "requirements-ml-verification.txt",
+      "size": 241,
+      "git_sha": "f34d953cb580a70d4259a97ea650d800e3a2038e",
+      "sha256": "fffe25140aa2df577b4aa94e902ab1375f40e1dea153f1392d1685d2a4444681",
+      "binary": false
+    }
+  ],
+  "note": "This manifest excludes itself. Byte hashes identify reviewed artifacts; final Git commit/tree verification is recorded separately."
+}

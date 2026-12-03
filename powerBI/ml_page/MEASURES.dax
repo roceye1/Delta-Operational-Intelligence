@@ -65,3 +65,12 @@ MLP Days Above Hypothetical Share = COUNTROWS (
 MLP Peak Daily Alert Rate = MAXX (
     VALUES ( 'MLPredictions'[flight_date] ), CALCULATE ( [MLP Alert Rate] )
 )
+
+
+// Uses the four label combinations in the existing ML_Confusion table.
+MLP Confusion Flights = SUMX (
+    'ML_Confusion',
+    VAR A = IF ( 'ML_Confusion'[Actual] = "Delayed", 1, 0 )
+    VAR P = IF ( 'ML_Confusion'[Predicted] = "Flagged", 1, 0 )
+    RETURN CALCULATE ( [MLP Flights], 'MLPredictions'[actual_delay] = A, 'MLPredictions'[predicted_delay] = P )
+)

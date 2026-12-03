@@ -12,7 +12,7 @@
 
 **Financial Analysis:** Fiscal Years 2021–2025
 
-**Status:** Completed descriptive analytics and business intelligence phase
+**Status:** Completed descriptive, retrospective predictive, BI and business-proposal portfolio phases
 
 > Independent portfolio project using publicly available data.
 > Not affiliated with or endorsed by Delta Air Lines.
@@ -41,7 +41,7 @@ The completed project includes:
 - Fuel economics analysis
 - Power BI semantic modeling
 - DAX KPI development
-- Three interactive executive dashboards
+- Three descriptive pages and the fourth Predictive Intelligence page
 - Analytical findings and documented limitations
 
 The project analyzes:
@@ -755,8 +755,7 @@ DAX measures support:
 - Expense comparisons
 - Financial value formatting
 
-The full measure-definition export is
-not yet published in this repository.
+The full inventory of 99 live measure definitions is published in the model source package.
 
 Detailed implementation information
 is available in:
@@ -767,7 +766,7 @@ is available in:
 
 # 12. Power BI Dashboard Development
 
-Three interactive report pages were developed.
+Three descriptive report pages were developed, followed by the completed fourth Predictive Intelligence page described in Section 18.
 
 ## 12.1 Executive Overview
 
@@ -1051,10 +1050,7 @@ real-time operational systems.
 Principal analytical results were
 reconciled during development.
 
-However, complete execution logs,
-the exported DAX inventory, and a
-fully reusable Power BI project
-artifact have not yet been published.
+The current DAX/model source inventory and verification evidence are published. The original PBIX remains a historical three-page snapshot; a pixel-identical current four-page PBIX is not supplied. Prior pipeline rebuild evidence is recorded in merged PR #2.
 
 ---
 
@@ -1087,8 +1083,7 @@ Python and SQL implementation.
 
 ## Reproduction Considerations
 
-The original large BTS flight datasets
-are not included in the GitHub repository.
+The original extracted BTS monthly files and processed flight dataset are tracked through Git LFS, with source hashes in the manifest. Retrieve LFS content rather than treating pointer files as CSV data.
 
 The Power BI reporting workbook is available
 in the repository at:
@@ -1098,65 +1093,32 @@ powerBI/Delta_Operational_Intelligence_PowerBI_Data.xlsx
 It contains the seven reporting datasets
 used to develop the Power BI dashboards.
 
-However, the complete Power BI semantic model,
-including exported DAX measure definitions,
-has not yet been published as a reusable artifact.
+The live model source package now includes all 99 measures, calculated-table expressions, relationships and the new fact query. A current four-page PBIX was not exported; the historical PBIX and complete live report are distinguished in the model README.
 
-This limits independent reproduction of the
-complete interactive Power BI reports.
-
-A complete automated rebuild from
-an empty environment has not yet
-been demonstrated.
+Merged PR #2 records a prior isolated pipeline rebuild and source hash verification. The present verification rechecks the published reporting exports and live model; it does not claim a new raw-source pipeline rerun.
 
 These limitations should be
 considered when reproducing the project.
 
 ---
 
-# 18. Future Development
+# 18. Completed Predictive and Business Analysis Extensions
 
-The following phases are planned
-and are not part of the completed
-descriptive reporting solution.
+## 18.1 Retrospective predictive modeling
 
-## 18.1 Predictive Flight Delay Modeling
+The completed EDA and modeling notebooks investigate 2025 Delta-marketed domestic flights. The target is arrival delay of at least 15 minutes among eligible completed flights. The ML population is 1,600,744, versus 1,600,753 eligible descriptive arrivals; ML additionally requires valid positive distance and scheduled elapsed time of at least 30 minutes.
 
-Develop a model estimating whether
-an eligible flight is likely to
-arrive at least 15 minutes late.
+The selected LightGBM Advanced Tuned model uses 15 schedule-based predictors. January–August supplies training; September model selection; October 1–15 calibration; October 16–31 threshold selection; November–December testing. Actual departure/arrival outcomes are evaluation labels and are excluded from scoring inputs. Earlier full-year EDA and experiments prevent a claim of pristine holdout independence.
 
-The proposed approach includes:
+The independent verification first recomputed probability/classification metrics and reporting aggregates. It then replayed the supplied fitted model from eight raw schedule fields for all 258,903 test rows. Raw and calibrated probabilities matched eight-decimal exports within 5.1e-9; flags and risk bands had zero mismatches. The newer verification environment uses a narrowly scoped compatibility adapter for the removed sklearn warning-only `_RemainderColsList` class. This is neither retraining nor a recreation of the original pinned environment. See `outputs/verify_model_scores.py` and the scoring parity JSON.
 
-- Pre-departure feature selection
-- Data leakage prevention
-- Chronological data splitting
-- Baseline model development
-- Machine learning model comparison
-- Predictive performance evaluation
-- Model explainability
-- Operational risk segmentation
+## 18.2 Live Power BI evaluation
 
-**Status: Planned**
+A commit-pinned public gzip CSV supplies nine reporting fields, expanded to 18 fields in Power Query. The fact is independent of descriptive aggregates and uses its own date/carrier/origin/destination slicers. Twenty-two `MLP` measures implement counts, rates, calibration, workload and a filterable confusion matrix. Full-test ROC-AUC and AP are explicitly fixed reference values. Live DAX, cohort filters, original page regression and saved-report reloads were checked. The final PDF was rendered and visually inspected.
 
-## 18.2 Business Analysis Improvement Case
+## 18.3 Structured improvement proposal
 
-Develop a structured operational
-improvement proposal based on
-validated analytical findings.
-
-Potential deliverables include:
-
-- Problem statement
-- Stakeholder assessment
-- Root-cause investigation
-- AS-IS and TO-BE process analysis
-- Business requirements
-- Proposed actions
-- Performance measures
-- Acceptance criteria
-
-**Status: Planned**
+The completed business case links the LGA pilot hypothesis to evidence, stakeholders, process maps, requirements, acceptance gates, risks and scenario economics. Root causes, capacity, costs and intervention effectiveness remain hypotheses or assumptions. Prospective airline deployment is outside this portfolio release.
 
 ---
 

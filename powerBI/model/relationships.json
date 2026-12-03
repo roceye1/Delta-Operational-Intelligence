@@ -1,0 +1,92 @@
+[
+  {
+    "from_table": "tblMonthlyOperations",
+    "from_column": "month_start",
+    "to_table": "DimMonth",
+    "to_column": "month_start",
+    "cardinality": "many-to-one",
+    "active": true,
+    "cross_filter": "one direction"
+  },
+  {
+    "from_table": "tblAirportMonthlyOperations",
+    "from_column": "month_start",
+    "to_table": "DimMonth",
+    "to_column": "month_start",
+    "cardinality": "many-to-one",
+    "active": true,
+    "cross_filter": "one direction"
+  },
+  {
+    "from_table": "tblRouteMonthlyOperations",
+    "from_column": "month_start",
+    "to_table": "DimMonth",
+    "to_column": "month_start",
+    "cardinality": "many-to-one",
+    "active": true,
+    "cross_filter": "one direction"
+  },
+  {
+    "from_table": "tblMonthlyDelayCauses",
+    "from_column": "month_start",
+    "to_table": "DimMonth",
+    "to_column": "month_start",
+    "cardinality": "many-to-one",
+    "active": true,
+    "cross_filter": "one direction"
+  },
+  {
+    "from_table": "tblCarrierMonthlyOperations",
+    "from_column": "month_start",
+    "to_table": "DimMonth",
+    "to_column": "month_start",
+    "cardinality": "many-to-one",
+    "active": true,
+    "cross_filter": "one direction"
+  },
+  {
+    "from_table": "tblFinancialPerformance",
+    "from_column": "fiscal_year",
+    "to_table": "tblFuelEconomics",
+    "to_column": "fiscal_year",
+    "cardinality": "one-to-one",
+    "active": true,
+    "cross_filter": "both directions"
+  },
+  {
+    "from_table": "tblFuelEconomics",
+    "from_column": "fiscal_year",
+    "to_table": "tblFinancialPerformance",
+    "to_column": "fiscal_year",
+    "cardinality": "one-to-one",
+    "active": true,
+    "cross_filter": "both directions"
+  },
+  {
+    "from_table": "DimMonth",
+    "from_column": "month_start",
+    "to_table": "Automatic local date table (generated identifier omitted)",
+    "to_column": "Date",
+    "cardinality": "many-to-one",
+    "active": true,
+    "cross_filter": "one direction"
+  },
+  {
+    "from_table": "MLPredictions",
+    "from_column": "flight_date",
+    "to_table": "Automatic local date table (generated identifier omitted)",
+    "to_column": "Date",
+    "cardinality": "many-to-one",
+    "active": true,
+    "cross_filter": "one direction"
+  },
+  {
+    "from_table": "MLPredictions",
+    "from_column": "month_start",
+    "to_table": "Automatic local date table (generated identifier omitted)",
+    "to_column": "Date",
+    "cardinality": "many-to-one",
+    "active": true,
+    "cross_filter": "one direction"
+  }
+]

@@ -161,7 +161,7 @@ These are proposed portfolio requirements, not approved Delta requirements.
 
 No untested delay-reduction target is presented as evidence-backed. Before launch, the sponsor must choose the smallest worthwhile effect, maximum acceptable workload, service guardrails and minimum sample size. A statistician should design the measurement around clustering by route/day and seasonal variation.
 
-**Release acceptance:** population lineage, source artifacts, scoring reproduction, DAX reconciliation, accessibility review, and source-status labeling pass. Export-level population, probability metrics and aggregate checks pass. Clean-environment model scoring parity, historical schedule availability and prospective validation remain open.
+**Release acceptance:** population lineage, source artifacts, scoring reproduction, DAX reconciliation, accessibility review, and source-status labeling pass. Export-level population, probability metrics and aggregate checks pass. Full fitted-model replay now passes for all 258,903 rows in a documented modern environment with a legacy warning-class adapter; the original environment was not recreated. Historical schedule availability and prospective validation remain open.
 
 **Pilot launch acceptance:** named operations authority, approved K, training, action log, data-failure fallback and pre-registered evaluation plan are present.
 
@@ -237,7 +237,7 @@ The appropriate recommendation is **a gated feasibility pilot**, conditional on 
 
 Status: updated portfolio proposal. No operational pilot has been implemented.
 
-The completed notebook and prediction exports are now available. Export verification was rerun successfully across all 258,903 test rows, confusion indicators, five reporting aggregations and risk segments. This does not establish model scoring parity or pristine holdout independence.
+The completed notebook and prediction exports are now available. Export verification was rerun successfully across all 258,903 test rows, confusion indicators, five reporting aggregations and risk segments. A separate full fitted-model replay now establishes saved-score parity within 5.1e-9, with zero flag/risk-band mismatches. It does not establish pristine holdout independence.
 
 ### Decision-relevant findings
 

@@ -1,109 +1,45 @@
-# Page 4 — Predictive Flight Delay Intelligence
+# Page 4 — implemented field and reconstruction guide
 
-**State:** the existing summary page was inspected and its verification note updated and saved. The flight-level authoring package below is an enhancement; it has not been executed in Power BI.
+The fourth page of “Delta Operational Intelligence - Storytelling Redesign” is implemented, saved, reopened and verified. It is a retrospective evaluation page, separate from the full-year and consolidated-financial pages. The model is not approved for live operational decisions.
 
-## 1. Destination and scope
+## Fact and measures
 
-Use the existing fourth page in the canonical executive suite, after confirming the signed-in account, workspace, report identity and semantic model permissions. The report is named “Delta Operational Intelligence - Storytelling Redesign.” Confirm current lineage before editing.
+Create `MLPredictions` with [MLPredictions_Web.pq](MLPredictions_Web.pq). The query uses the public gzip CSV pinned to commit `ea0611b644e3ff2ee754ef44d1cab8d2ce5de787`, verifies 258,903 rows, applies explicit types and derives nine additional fields. Use an Anonymous public Web connection. No local path, gateway or private financial workbook is needed for this fact. The old local CSV query remains an alternative for the original full export and is not the live service source.
 
-Live inspection on December 2, 2026 found an existing four-page report and summary MLP tables. The verification note was updated and saved. Full flight-level import and the enhanced filterable layout below remain pending. Preserve the existing summary page until replacement visuals reconcile.
+Use [the model package](../model/README.md) for all 99 measures, dependency-ordered TMDL batches, calculated tables and the recorded relationship map. The 22 MLP measures respond to the fact's own filters. Counts use `#,0`, rates `0.00%`, F1/Brier `0.0000` and gap/lift `0.00`. Precision is blank with no alerts; ratios remain blank with zero denominators. Days above the benchmark is blank when no day qualifies. The report caption for this measure is “Days above 20%”.
 
-Title: **Predictive Flight Delay Intelligence**
+The new fact has no business relationship to DimMonth or the descriptive aggregates. The service creates local automatic date tables for its date columns. Preserve the existing descriptive relationships; use date/carrier/origin/destination fields from MLPredictions as local slicers with no cross-page sync.
 
-Subtitle: **Retrospective test · November–December 2025 · Completed flights · Schedule-only model**
+## Actual page bindings
 
-Keep this test population separate from the full-year descriptive pages. All outcomes on this page are retrospective evaluation fields. The model has not been independently validated for live operational deployment.
+Canvas: 1920 × 1800. Coordinates describe the Power BI canvas, not browser pixels.
 
-## 2. Import the flight-level fact table
+| Visual | Fields and measures | Scope / placement |
+|---|---|---|
+| Six-card KPI row | Flights, Flagged Flights, Alert Rate, Precision, Alert Yield Lift, Recall | MLP measures, x32/y130, 1800×200 |
+| Four slicers | operating_carrier, origin, destination, flight_date | Fact fields; three dropdowns plus date picker; y345 |
+| Risk bar | risk_level; MLP Observed Delay Rate | x32/y450, 880×300; highest observed risk first |
+| Daily calibration line | flight_date (plain date); MLP Observed Delay Rate, MLP Mean Predicted Risk | x960/y450, 872×300 |
+| Daily workload line | flight_date (plain date); MLP Alert Rate, MLP Hypothetical Alert Share | x32/y780, 880×300; 20% is hypothetical |
+| Diagnostic cards | MLP Missed Delays, Calibration Gap pp, Days Above Hypothetical Share, Peak Daily Alert Rate | x960/y780, 872×300; current filtered cohort |
+| Top-ten route table | route; MLP Flights, Flagged Flights, Precision, Recall, Alert Yield Lift | x32/y1120, 880×420; Top N by flagged flights, presentation order alphabetical; table totals cover only those routes |
+| Confusion matrix | ML_Confusion Actual/Predicted labels; MLP Confusion Flights | x960/y1120, 872×320; values recalculate from the filtered fact, not the legacy Flights column |
+| Fixed provenance/limitations note | Model, test dates, full-test ROC-AUC/AP, replay and scientific caveats | x32/y1560, 1800×200 |
 
-Use `local_powerbi_data/test_predictions_2025.csv` from the enclosing handoff package. It has 258,903 rows and 21 columns. Do not use the summary CSVs as substitutes for a filterable flight-level fact table.
+Ranking routes by flagged volume implements the review-workload question. It is not a queue optimized for identified delays or a minimum-volume intervention rule. The full route exposure CSV remains available for analysis. Selecting any chart segment changes the selected cohort; the 20% diagnostic is a cohort share, not a network-wide staffing-capacity claim. Clear selections before reconciling full-test figures.
 
-For Desktop authoring, `MLPredictions.pq` provides a prepared import query. Create a text query named `MLDataFolder` pointing to the extracted `local_powerbi_data` folder, then create the `MLPredictions` query. This is a Desktop/local-file route; it does not itself configure a Power BI service refresh. A Mac-only setup needs an authorized Power BI service ingestion route or access to Windows Desktop.
+## Verified acceptance values
 
-For service authoring, first add the supplied data through an available authorized ingestion route to the intended semantic model. A local file path pasted into the browser is not a service data source. If adding data or measures is unavailable, resolve the model editing route before creating report visuals. Do not create a disconnected replacement report and describe it as the fourth page of the existing suite.
+| Cohort | Flights | Flagged | Identified delays |
+|---|---:|---:|---:|
+| Full test | 258,903 | 45,451 | 15,880 |
+| November | 128,565 | 21,860 | 6,343 |
+| December | 130,338 | 23,591 | 9,537 |
+| Carrier DL | 165,490 | 31,717 | 10,784 |
+| Destination LGA (DAX) | 12,544 | 2,826 | See cohort CSV |
 
-Use the types defined in the query. Keep flight numbers and HHMM schedule fields as text. Sort `risk_level` by `risk_sort` (Low=1, Medium=2, High=3, Critical=4). Set probability and indicator columns to Do not summarize for casual drag-and-drop use; use the explicit measures below.
+Full-test precision 34.9387252206%, recall 27.4531498513%, Brier 0.171334252019, gap 6.535625433989 pp, alert-yield lift 1.563816606006, days above 20% = 27, peak share 28.6420334196%. Full confusion TP/FP/FN/TN = 15,880/29,571/41,964/171,488.
 
-Initially leave `MLPredictions` unrelated to the seven descriptive aggregates and DimMonth. Use only slicers from this fact table on Page 4, with no cross-page sync. This avoids silently applying an existing full-year or fiscal-year filter to a two-month test sample. Inspect report-level filters too. A shared dimension can be added later only after its keys, grain and cross-filter behavior are verified.
+The date picker was exercised with November 1–30 and December 1–31. Carrier DL and origin ABE were checked in the report; ABE has 166 flights and no alerts, so precision/lift are blank. An impossible origin was checked in DAX for blank precision. Original executive September results, operational charts and financial 2024/2025 slicers passed regression checks. The final saved view has all four fact slicers cleared. The PDF was checked for four pages, all ten route rows, the full note and the corrected workload caption.
 
-## 3. Measures
-
-Create each definition in `MEASURES.dax` separately. The MLP prefix keeps these flight-level measures distinct from the existing ML summary measures. These are source definitions, not an automatically installable model. Counts use `#,0`; rates use `0.00%`; calibration gap uses `0.00` with title “Observed minus predicted (pp)”; lift uses `0.00"x"`; Brier uses `0.0000`.
-
-Precision is blank when no flights are flagged; recall is blank when there are no actual delays. Preserve blanks instead of displaying a misleading 0%. Ratios use summed numerators and denominators, not averages of airport or route rates.
-
-Do not display fixed network ROC-AUC or average precision as though they recalculate under slicers. If shown, label them explicitly “Full test only: ROC-AUC 0.6373 · AP 0.3196.” Native measures for these score-ranking metrics are not supplied here.
-
-## 4. Layout and exact field mapping
-
-Use the existing report's visual style after inspecting it. Suggested canvas: 1600 × 1000, navy headings, white/light-gray panels, teal accents and orange for workload warnings. Color supplements text labels.
-
-| Area | Visual | Fields / measures | Behavior |
-|---|---|---|---|
-| Header | Title + subtitle | Text above | Always show test dates and retrospective scope |
-| Filter row | Slicers | MLPredictions flight_date, operating_carrier, origin, destination | No sync with Pages 1–3; route can be a searchable optional slicer |
-| KPI row | Six cards | MLP Flights; MLP Flagged Flights; MLP Alert Rate; MLP Precision; MLP Recall; MLP Alert Yield Lift | Respond to page slicers |
-| Middle left | Line chart, common percentage axis | flight_date; MLP Observed Delay Rate; MLP Mean Predicted Risk | Title: “Observed delays exceed average model estimates” in unfiltered view; use neutral title when filtered |
-| Middle right | Clustered column chart | risk_level; MLP Observed Delay Rate; MLP Mean Predicted Risk | Order Low→Critical; tooltips: MLP Flights, MLP Actual Delays, MLP Risk Band Lift |
-| Bottom left | Line chart | flight_date; MLP Alert Rate; MLP Hypothetical Alert Share | Title: “Daily alert workload”; benchmark labeled hypothetical 20% |
-| Bottom right | Route table, Top 10 | route; MLP Flights; MLP Flagged Flights; MLP Identified Delays; MLP False Alarms; MLP Precision; MLP Recall | Top N by MLP Identified Delays; sort descending; minimum MLP Flights ≥100 within selected cohort, presentation rule only |
-| Footer | Dynamic cards + note | MLP Days Above Hypothetical Share; MLP Calibration Gap pp; MLP Missed Delays | Workload cards refer to selected cohort; keep label explicit |
-
-Risk-tier chart selection should not cross-filter the workload visual or other cards; disable those interactions so a click on Critical does not turn every workload rate into 100%. Keep slicer→visual interactions enabled. Do not add a risk-tier slicer to the default page.
-
-Default footer wording: “Retrospective evaluation; proposed 60-minute cutoff unverified. Alerts prioritize review; benefits and operational readiness are unproven.” Add a separate fixed note that earlier EDA/validation exploration limits test independence.
-
-SHAP can be shown on a separate tooltip/detail page using the supplied `shap_feature_importance.csv`, with no relationships to MLPredictions: “Global feature importance — mean absolute SHAP, underlying model raw log-odds; full exported explanation sample; fixed under page filters.” Do not describe a global aggregate as flight-specific reasoning or a causal driver. SHAP values were not independently regenerated.
-
-The calibration-bin CSV is also a fixed full-test reference. Do not let page slicers appear to change its bins. The dynamic daily chart above derives directly from the fact table.
-
-## 5. Unfiltered reconciliation
-
-Clear page, report and visual filters before reconciling these values:
-
-| Measure | Expected |
-|---|---:|
-| MLP Flights | 258,903 |
-| MLP Actual Delays | 57,844 |
-| MLP Flagged Flights | 45,451 |
-| MLP Identified Delays | 15,880 |
-| MLP False Alarms | 29,571 |
-| MLP Missed Delays | 41,964 |
-| MLP True Negatives | 171,488 |
-| MLP Alert Rate | 17.56% |
-| MLP Precision | 34.94% |
-| MLP Recall | 27.45% |
-| MLP Alert Yield Lift | 1.56x |
-| MLP Mean Predicted Risk | 15.81% |
-| MLP Observed Delay Rate | 22.34% |
-| MLP Calibration Gap pp | 6.54 |
-| MLP Brier Score | 0.1713 |
-| MLP Days Above Hypothetical Share | 27 |
-| MLP Peak Daily Alert Rate | 28.64% |
-
-Identity checks: TP+FP=flagged; TP+FN=actual delayed; TP+FP+FN+TN=flights.
-
-## 6. Filter acceptance checks
-
-Use `outputs/results/phase3/monthly_monitoring.csv`, `carrier_monitoring.csv` and `lga_destination_monitoring.csv` as expected filtered results. Use `daily_workload.csv` for each date and `route_review_exposure.csv` for route comparisons.
-
-1. November: 128,565 flights, 21,860 alerts, 6,343 identified delays.
-2. December: 130,338 flights, 23,591 alerts, 9,537 identified delays.
-3. Carrier DL: 165,490 flights, 31,717 alerts, 10,784 identified delays.
-4. Destination LGA: reconcile with the supplied LGA cohort CSV; do not reuse network precision.
-5. Peak day December 21: alert rate 28.64%; verify chart tooltip from the daily export.
-6. Empty combination: blank ratios and a clear no-data state; no stale fixed network cards.
-7. Confirm Pages 1–3 retain their existing results and slicer behavior. Recheck report-level filters and saved bookmarks.
-8. Save once, reopen the exact report, verify the fourth page and filter results, then refresh screenshots and PDF. Record the page identifier and save time in the identity audit.
-
-## 7. Status and references
-
-Python arithmetic and exported-source reconciliation pass. DAX and M have not been executed in a Power BI engine; visual rendering, permissions, relationships and interaction acceptance remain pending.
-
-Official authoring references:
-
-- https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-tutorial-create-measures
-- https://learn.microsoft.com/power-query/connectors/text-csv
-- https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-calculations-options
-
-These describe authoring mechanics, not proof that this tenant exposes the necessary editing features.
+ROC-AUC and AP in the footer describe the full retrospective test only. Global SHAP aggregates are available as fixed research artifacts and were not regenerated or presented as individual-flight explanations.

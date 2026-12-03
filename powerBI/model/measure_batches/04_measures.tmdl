@@ -1,0 +1,9 @@
+createOrReplace
+
+	ref table MLPredictions
+
+		measure 'MLP Risk Band Lift' = DIVIDE (
+			    [MLP Observed Delay Rate], [MLP Cohort Delay Rate Without Risk Band]
+			)
+			formatString: 0.00
+			displayFolder: Predictive Intelligence

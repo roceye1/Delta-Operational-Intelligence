@@ -1,0 +1,24 @@
+EVALUATE
+UNION(
+ROW("Check","MLP Flights","Value",FORMAT([MLP Flights],"0.000000000000")),
+ROW("Check","MLP Actual Delays","Value",FORMAT([MLP Actual Delays],"0.000000000000")),
+ROW("Check","MLP Flagged Flights","Value",FORMAT([MLP Flagged Flights],"0.000000000000")),
+ROW("Check","MLP Identified Delays","Value",FORMAT([MLP Identified Delays],"0.000000000000")),
+ROW("Check","MLP False Alarms","Value",FORMAT([MLP False Alarms],"0.000000000000")),
+ROW("Check","MLP Missed Delays","Value",FORMAT([MLP Missed Delays],"0.000000000000")),
+ROW("Check","MLP True Negatives","Value",FORMAT([MLP True Negatives],"0.000000000000")),
+ROW("Check","MLP Observed Delay Rate","Value",FORMAT([MLP Observed Delay Rate],"0.000000000000")),
+ROW("Check","MLP Alert Rate","Value",FORMAT([MLP Alert Rate],"0.000000000000")),
+ROW("Check","MLP Precision","Value",FORMAT([MLP Precision],"0.000000000000")),
+ROW("Check","MLP Recall","Value",FORMAT([MLP Recall],"0.000000000000")),
+ROW("Check","MLP F1","Value",FORMAT([MLP F1],"0.000000000000")),
+ROW("Check","MLP Mean Predicted Risk","Value",FORMAT([MLP Mean Predicted Risk],"0.000000000000")),
+ROW("Check","MLP Calibration Gap pp","Value",FORMAT([MLP Calibration Gap pp],"0.000000000000")),
+ROW("Check","MLP Brier Score","Value",FORMAT([MLP Brier Score],"0.000000000000")),
+ROW("Check","MLP Alert Yield Lift","Value",FORMAT([MLP Alert Yield Lift],"0.000000000000")),
+ROW("Check","MLP Cohort Delay Rate Without Risk Band","Value",FORMAT([MLP Cohort Delay Rate Without Risk Band],"0.000000000000")),
+ROW("Check","MLP Risk Band Lift","Value",FORMAT([MLP Risk Band Lift],"0.000000000000")),
+ROW("Check","MLP Hypothetical Alert Share","Value",FORMAT([MLP Hypothetical Alert Share],"0.000000000000")),
+ROW("Check","MLP Days Above Hypothetical Share","Value",FORMAT([MLP Days Above Hypothetical Share],"0.000000000000")),
+ROW("Check","MLP Peak Daily Alert Rate","Value",FORMAT([MLP Peak Daily Alert Rate],"0.000000000000"))
+)

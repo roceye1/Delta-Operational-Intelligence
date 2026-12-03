@@ -55,3 +55,6 @@ using compatible package versions. Load only trusted joblib files.
 - Month effects extrapolate to months not observed during training.
 - Risk tiers may be empty; tier boundaries were selected on validation.
 - Limited hyperparameter search, not exhaustive optimization.
+
+## Independent scoring verification
+All 258,903 supplied test rows were replayed from raw schedule inputs. Raw/calibrated probabilities match eight-decimal exports within 5.1e-9, with zero classification/risk-band mismatches. See `results/model_scoring_parity.json` and `verify_model_scores.py`. Verification used a newer Python/sklearn environment and a narrow adapter for a removed warning-only sklearn class; original training versions are preserved in metadata. This check does not constitute retraining, pristine holdout validation or demonstrated cutoff availability.
