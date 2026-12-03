@@ -1,0 +1,39 @@
+createOrReplace
+
+	ref table MLPredictions
+
+		measure 'MLP Alert Yield Lift' = DIVIDE ( [MLP Precision], [MLP Observed Delay Rate] )
+			formatString: 0.00
+			displayFolder: Predictive Intelligence
+
+		measure 'MLP Calibration Gap pp' = 100 * ( [MLP Observed Delay Rate] - [MLP Mean Predicted Risk] )
+			formatString: 0.00
+			displayFolder: Predictive Intelligence
+
+		measure 'MLP Cohort Delay Rate Without Risk Band' = CALCULATE (
+			    [MLP Observed Delay Rate],
+			    REMOVEFILTERS ( 'MLPredictions'[risk_level], 'MLPredictions'[risk_sort] )
+			)
+			formatString: 0.00%
+			displayFolder: Predictive Intelligence
+
+		measure 'MLP Days Above Hypothetical Share' = COUNTROWS (
+			    FILTER (
+			        VALUES ( 'MLPredictions'[flight_date] ),
+			        CALCULATE ( [MLP Alert Rate] ) > [MLP Hypothetical Alert Share]
+			    )
+			)
+			formatString: #,0
+			displayFolder: Predictive Intelligence
+
+		measure 'MLP Peak Daily Alert Rate' = MAXX (
+			    VALUES ( 'MLPredictions'[flight_date] ), CALCULATE ( [MLP Alert Rate] )
+			)
+			formatString: 0.00%
+			displayFolder: Predictive Intelligence
+
+	ref table tblMonthlyOperations
+
+		measure 'On-Time Arrival Rate %' = DIVIDE ( [On-Time Arrivals], [Eligible Arrivals] )
+			formatString: 0.00%
+			displayFolder: 01 Executive KPIs

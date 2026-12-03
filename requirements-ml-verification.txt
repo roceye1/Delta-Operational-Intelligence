@@ -1,0 +1,7 @@
+# Tested full replay environment. Original training requirements remain separate.
+# Python 3.14.8; installed LightGBM 4.6.0 official macOS ARM64 wheel plus libomp.
+lightgbm==4.6.0
+scikit-learn==1.9.1
+pandas==3.0.6
+numpy==2.5.3
+joblib==1.6.0

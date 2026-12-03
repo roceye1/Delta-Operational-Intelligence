@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "rows_scored": 258903,
+  "raw_schedule_columns_only": [
+    "flight_date",
+    "operating_carrier",
+    "origin",
+    "destination",
+    "scheduled_departure",
+    "scheduled_arrival",
+    "scheduled_elapsed_time",
+    "distance_miles"
+  ],
+  "retraining_performed": false,
+  "model_sha256": "50aaae41d0d9284f36da9b17cdf2cb214ce1a4f2adb748ab79af4f7094b06859",
+  "source_prediction_file_sha256": "d082f53889adc979a331eeda0607e08c6d4631563d37498bd6a484f8b79afbfe",
+  "raw_probability_max_absolute_error": 4.999979097419782e-09,
+  "calibrated_probability_max_absolute_error": 4.999911096259524e-09,
+  "absolute_probability_tolerance": 5.1e-09,
+  "classification_mismatches": 0,
+  "risk_band_mismatches": 0,
+  "tested_versions": {
+    "python": "3.14.8",
+    "lightgbm": "4.6.0",
+    "sklearn": "1.9.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.3",
+    "joblib": "1.6.0"
+  },
+  "compatibility_adapter": "sklearn 1.6 _RemainderColsList restored as UserList; warning-only subclass removed in newer sklearn",
+  "warnings": [
+    "Trying to unpickle estimator ColumnTransformer from version 1.6.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+    "Trying to unpickle estimator FunctionTransformer from version 1.6.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+    "Trying to unpickle estimator LabelEncoder from version 1.6.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+    "Trying to unpickle estimator LogisticRegression from version 1.6.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+    "Trying to unpickle estimator OrdinalEncoder from version 1.6.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+    "X does not have valid feature names, but LGBMClassifier was fitted with feature names"
+  ],
+  "scope": "Replay of the supplied model, not a retraining or pristine future-year evaluation."
+}

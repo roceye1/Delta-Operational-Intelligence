@@ -1,6 +1,7 @@
 """Verify exported predictions and aggregates without retraining or unpickling."""
 from pathlib import Path
 import json
+import argparse
 import numpy as np
 import pandas as pd
 from sklearn import metrics
@@ -8,8 +9,8 @@ from sklearn import metrics
 ROOT = Path(__file__).resolve().parent
 
 
-def verify():
-    data = pd.read_csv(ROOT / 'predictions/test_predictions_2025.csv', parse_dates=['flight_date'])
+def verify(predictions=None):
+    data = pd.read_csv(predictions or ROOT / 'predictions/test_predictions_2025.csv', parse_dates=['flight_date'])
     meta = json.loads((ROOT / 'model/model_metadata.json').read_text())
     y = data.actual_delay.to_numpy()
     p = data.delay_probability.to_numpy()
@@ -59,7 +60,7 @@ def verify():
             missed_delays=('false_negative', 'sum'), mean_predicted_risk=('delay_probability', 'mean'),
             observed_delay_rate=('actual_delay', 'mean'))
         actual['alert_rate'] = actual.flagged_flights / actual.total_flights
-        saved = pd.read_csv(ROOT / 'power_bi' / filename, parse_dates=[key] if key == 'flight_date' else None).set_index(key).sort_index()
+        saved = pd.read_csv(ROOT.parent / 'powerBI' / 'ml_data' / filename, parse_dates=[key] if key == 'flight_date' else None).set_index(key).sort_index()
         actual = actual.sort_index()
         assert actual.index.equals(saved.index), filename
         assert np.allclose(actual[saved.columns], saved, rtol=0, atol=5.1e-9), filename
@@ -70,7 +71,7 @@ def verify():
         identified_delays=('true_positive', 'sum'))
     risk['population_share'] = risk.total_flights / len(data)
     risk['risk_lift'] = risk.observed_delay_rate / y.mean()
-    saved_risk = pd.read_csv(ROOT / 'power_bi/risk_summary.csv').set_index('risk_level').sort_index()
+    saved_risk = pd.read_csv(ROOT.parent / 'powerBI/ml_data/risk_summary.csv').set_index('risk_level').sort_index()
     assert np.allclose(risk.sort_index()[saved_risk.columns], saved_risk, rtol=0, atol=5.1e-9)
     shap = pd.read_csv(ROOT / 'results/shap_feature_importance.csv')
     assert len(shap) == 15 and set(shap.Feature) == set(meta['features'])
@@ -85,7 +86,7 @@ def verify():
         'mean_predicted_probability': float(p.mean()), 'actual_delay_rate': float(y.mean()),
         'aggregates_verified': checks, 'risk_segments': risk.reset_index().to_dict('records'),
         'shap_feature_list_verified': True,
-        'limitations': ['No retraining performed', 'Model scoring parity not independently rerun in the original package environment',
+        'limitations': ['No retraining performed', 'This export checker does not score the model; see the separate model_scoring_parity.json',
                        'SHAP aggregate export inspected; contributions not independently regenerated',
                        'Prior full-year EDA and validation exploration limit holdout independence']}
     bins = pd.qcut(data.delay_probability, 10, duplicates='drop')
@@ -99,4 +100,7 @@ def verify():
 
 
 if __name__ == '__main__':
-    print(json.dumps(verify(), indent=2))
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--predictions', type=Path)
+    args = parser.parse_args()
+    print(json.dumps(verify(args.predictions), indent=2))

@@ -12,7 +12,7 @@
 
 **Financial Period:** Fiscal Years 2021–2025
 
-**Project Status:** Phased Development — Descriptive Analytics & BI Completed
+**Project Status:** Portfolio phases 1–3 completed with documented retrospective-validation limits
 
 ---
 
@@ -66,8 +66,7 @@ Can information available before departure
 help estimate the probability of a flight
 arriving at least 15 minutes late?
 
-The predictive question will be addressed
-in a future project phase.
+The predictive question is addressed by the completed retrospective model and fourth report page. Historical availability of the schedule inputs at the proposed cutoff remains unproven.
 
 ---
 
@@ -114,11 +113,12 @@ Develop a reporting solution that translates
 analytical findings into executive-level
 visualizations.
 
-Deliver three interactive dashboards:
+Deliver the three descriptive pages and the predictive extension:
 
 1. Executive Overview
 2. Operational Intelligence
 3. Financial Intelligence
+4. Predictive Intelligence — retrospective flight-level evaluation
 
 **Status: Completed**
 
@@ -127,17 +127,16 @@ Deliver three interactive dashboards:
 Develop and evaluate a machine learning model
 to estimate pre-departure flight-delay risk.
 
-The model will use only features available
-before the prediction decision point.
+The fitted model uses 15 schedule-based features. The input allowlist excludes actual flight outcomes; availability of historical schedule snapshots at the proposed decision point has not been established.
 
-**Status: Planned**
+**Status: Completed as a portfolio artifact; see verification boundaries below**
 
 ### Objective 5 — Business Analysis Improvement Case
 
 Select an evidence-backed operational problem
 and develop a structured business improvement case.
 
-**Status: Planned**
+**Status: Completed as a portfolio artifact; see verification boundaries below**
 
 ---
 
@@ -257,144 +256,35 @@ The completed work includes:
 | Validation report | Completed |
 | Power BI technical documentation | Completed |
 
-#### Phase 1 Reproducibility Follow-Up
+#### Phase 1 Reproducibility Evidence
 
-The principal analytical scripts and documentation
-are available in the project repository.
+Merged [PR #2](https://github.com/roceye1/Delta-Operational-Intelligence/pull/2) records fresh-clone/LFS hash verification, byte-identical reconstruction of three processed CSVs, an isolated PostgreSQL load, and reconciliation of seven reporting views. This is prior recorded verification, not a new raw-data rerun in the present session. Private financial workbook originals remain private.
 
-However, a complete automated rebuild from an
-empty environment has not yet been demonstrated.
-
-The full exported DAX measure definitions
-and reusable Power BI model artifact are
-also not yet published.
-
-These are documentation and reproducibility
-improvements rather than completed deliverables.
+The current verification rechecks all seven public reporting CSVs and the live report. All 99 DAX definitions, calculated-table expressions, a relationship map and the flight-level Web query are now supplied in [the model package](../powerBI/model/README.md). The original PBIX remains a three-page historical snapshot; the current report is represented by its four-page PDF and source/model package.
 
 ---
 
 ### Phase 2 — Exploratory & Predictive Analytics
 
-**Status: Planned**
+**Status: Completed for retrospective portfolio evaluation.**
 
-This phase will extend the existing
-historical analysis into predictive modeling.
+| Planned deliverable | Evidence |
+|---|---|
+| EDA, distributions, missing values, temporal/airport/route patterns and business interpretation | `notebooks/01_exploration.ipynb`: 26 executed code cells, no saved error outputs |
+| Target, timing and feature engineering | `notebooks/02_delay_prediction.ipynb`, model metadata and model card |
+| Baseline and candidate classifiers | Validation comparison, model selection and threshold CSVs under `outputs/results/` |
+| Chronological evaluation and class imbalance | January–August training, September selection, split October calibration/thresholding, November–December testing |
+| Classification errors, calibration and risk segmentation | Independently recomputed export metrics and full model replay for 258,903 flights |
+| Explainability and limitations | Exported global SHAP table/chart inspected; SHAP not independently regenerated |
+| Predictive findings in BI | Filterable fourth page, saved and reopened, with four-page PDF evidence |
 
-#### Part A — Exploratory Data Analysis
-
-Develop:
-
-`notebooks/01_exploration.ipynb`
-
-Planned analysis includes:
-
-- Data distributions
-- Missing-value assessment
-- Outlier investigation
-- Arrival-delay distributions
-- Temporal patterns
-- Airport and route comparisons
-- Departure-time relationships
-- Statistical associations
-- Feature exploration
-- Data visualization
-- Business interpretation
-
-The objective is to identify patterns
-and assess data suitability before
-training predictive models.
-
-#### Part B — Flight Delay Prediction
-
-Develop:
-
-`notebooks/02_delay_prediction.ipynb`
-
-The modeling objective is to estimate
-the probability that an eligible flight
-will arrive at least 15 minutes late.
-
-The model must use features reasonably
-available before departure.
-
-Planned tasks include:
-
-1. Define prediction timing and target population.
-2. Select leakage-safe predictors.
-3. Establish a baseline model.
-4. Create chronological training and test partitions.
-5. Train candidate classification algorithms.
-6. Compare model performance.
-7. Evaluate class imbalance.
-8. Analyze false positives and false negatives.
-9. Assess feature importance and explainability.
-10. Interpret potential operational applications.
-
-#### Model Evaluation
-
-Model performance should be assessed using
-appropriate classification metrics, potentially
-including:
-
-- Precision
-- Recall
-- F1-score
-- ROC-AUC
-- PR-AUC
-- Confusion matrix
-- Probability calibration
-
-The evaluation must account for the
-business consequences of prediction errors.
-
-A model will not be described as successful
-without appropriate out-of-time evaluation.
-
-#### Phase 2 Deliverables
-
-- Completed EDA notebook
-- Documented feature engineering
-- Trained baseline and candidate models
-- Chronological holdout evaluation
-- Model comparison
-- Explainability analysis
-- Predictive findings and limitations
-
-No model performance results are claimed
-at this stage.
-
----
+Precision is 34.94%, recall 27.45%, ROC-AUC 0.6373, average precision 0.3196 and Brier score 0.1713. These results support a historical prototype. Earlier EDA/experiments limit holdout independence; historical cutoff availability and future-year generalization are not proven. Full replay verifies the saved model, not independent retraining.
 
 ### Phase 3 — Business Analyst Improvement Case
 
-**Status: Planned**
+**Status: Completed as a structured proposal.**
 
-This phase will translate an evidence-backed
-analytical finding into a structured
-business improvement proposal.
-
-The specific problem will be selected
-after further investigation.
-
-Potential deliverables include:
-
-- Business problem statement
-- Stakeholder analysis
-- Current-state (AS-IS) process
-- Root-cause investigation
-- Proposed future-state (TO-BE) process
-- Business requirements
-- Functional requirements
-- Non-functional requirements
-- Process improvement recommendations
-- KPIs and acceptance criteria
-- Implementation considerations
-- Risks and assumptions
-
-Financial benefits will be quantified
-only when a defensible methodology
-and sufficient evidence are available.
+[The business improvement case](business_analysis_case.md) contains the LGA pilot hypothesis, evidence, stakeholder/RACI map, AS-IS and TO-BE process, root-cause hypotheses, MoSCoW functional and non-functional requirements, KPIs, acceptance gates, implementation/change considerations, risks and hypothetical financial scenarios. No actual airline pilot, approved capacity, cost estimate, causal root cause, intervention outcome or realized savings is claimed. Live dispatch integration remains outside the charter.
 
 ---
 
@@ -592,13 +482,11 @@ because:
 - Principal analytical findings have been documented.
 - Report-level validation has been performed.
 
-Independent end-to-end rebuild evidence
-and selected reusable Power BI artifacts
-remain follow-up improvements.
+Prior pipeline rebuild evidence is recorded in merged PR #2. Current reporting-source/model rechecks and reusable DAX/query artifacts are linked in the completion checklist.
 
 ### Phase 2 — Predictive Analytics
 
-Phase 2 will be considered complete when:
+Phase 2 completion criteria, mapped to evidence in the completion checklist:
 
 - EDA has been performed and documented.
 - The prediction target has been defined.
@@ -611,7 +499,7 @@ Phase 2 will be considered complete when:
 
 ### Phase 3 — Business Analysis
 
-Phase 3 will be considered complete when:
+Phase 3 completion criteria, mapped to the completed improvement case:
 
 - A specific business problem is selected.
 - Evidence supporting the problem is documented.
@@ -634,7 +522,7 @@ technical evidence and business context.
 - SQL database definitions
 - SQL analytical queries
 - SQL reporting views
-- Jupyter notebooks for future modeling
+- Completed EDA and retrospective modeling notebooks
 
 ### Business Intelligence
 
@@ -655,7 +543,7 @@ technical evidence and business context.
 
 ## 14. Portfolio Objectives
 
-The completed and planned work is designed
+The completed portfolio work is designed
 to demonstrate capabilities relevant to
 multiple analytical career paths.
 
@@ -702,9 +590,7 @@ multiple analytical career paths.
 - Classification
 - Predictive risk analysis
 
-Predictive modeling and the structured
-Business Analyst case remain planned
-until completed and validated.
+Predictive modeling and the structured Business Analyst proposal are complete at portfolio scope. Their scientific and operational limitations remain explicit; see the [completion checklist](project_completion_checklist.md).
 
 ---
 

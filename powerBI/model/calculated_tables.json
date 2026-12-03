@@ -1,0 +1,7 @@
+{
+  "DimMonth": "DISTINCT ( tblMonthlyOperations[month_start] )",
+  "EDA_Recovery": "ADDCOLUMNS(DATATABLE(\"Distance_Band\", STRING, \"Distance_Order\", INTEGER, \"Late_Departures\", INTEGER, \"Recovered_Flights\", INTEGER, {{\"<500 miles\",1,113449,17058},{\"500-999 miles\",2,109309,19056},{\"1,000-1,499 miles\",3,38779,7145},{\"1,500-2,499 miles\",4,32844,7870},{\"2,500+ miles\",5,4625,1245}}), \"Recovery_Rate\", DIVIDE([Recovered_Flights],[Late_Departures]))",
+  "ML_Confusion": "DATATABLE(\"Actual\", STRING, \"Predicted\", STRING, \"Flights\", INTEGER, {{\"Delayed\",\"Flagged\",15880},{\"On time\",\"Flagged\",29571},{\"Delayed\",\"Not flagged\",41964},{\"On time\",\"Not flagged\",171488}})",
+  "ML_Evaluation": "DATATABLE(\"Model\", STRING, \"Source_Status\", STRING, \"Test_Flights\", INTEGER, \"TP\", INTEGER, \"FP\", INTEGER, \"FN\", INTEGER, \"TN\", INTEGER, \"ROC_AUC\", DOUBLE, \"Average_Precision\", DOUBLE, \"Threshold\", DOUBLE, {{\"LightGBM Advanced Tuned\", \"Owner-reported summary; counts reconciled; source archive QA pending\", 258903, 15880, 29571, 41964, 171488, 0.6373, 0.3196, 0.212607}})",
+  "ML_RiskSegments": "DATATABLE(\"Risk_Category\", STRING, \"Risk_Order\", INTEGER, \"Observed_Delay_Rate\", DOUBLE, \"Source_Status\", STRING, {{\"Low\",1,0.1527,\"Owner-reported; bin boundaries and counts pending\"},{\"Medium\",2,0.2570,\"Owner-reported; bin boundaries and counts pending\"},{\"High\",3,0.3339,\"Owner-reported; bin boundaries and counts pending\"},{\"Critical\",4,0.4073,\"Owner-reported; bin boundaries and counts pending\"}})"
+}

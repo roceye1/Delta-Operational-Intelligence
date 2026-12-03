@@ -1,0 +1,80 @@
+{
+  "source": "Current public GitHub reporting CSVs; rechecked against the live Power BI model and recorded Phase 1 totals",
+  "checked": "2026-12-02 America/New_York",
+  "checks": [
+    {
+      "file": "powerBI/vw_monthly_operations.csv",
+      "rows": 12,
+      "total_flights": 1626898,
+      "eligible_arrivals": 1600753,
+      "delayed_arrivals": 311211,
+      "passed": true
+    },
+    {
+      "file": "powerBI/vw_airport_monthly_operations.csv",
+      "rows": 2520,
+      "total_flights": 1626898,
+      "eligible_arrivals": 1600753,
+      "delayed_arrivals": 311211,
+      "passed": true
+    },
+    {
+      "file": "powerBI/vw_route_monthly_operations.csv",
+      "rows": 17143,
+      "total_flights": 1626898,
+      "eligible_arrivals": 1600753,
+      "delayed_arrivals": 311211,
+      "passed": true
+    },
+    {
+      "file": "powerBI/vw_carrier_monthly_operations.csv",
+      "rows": 48,
+      "total_flights": 1626898,
+      "eligible_arrivals": 1600753,
+      "delayed_arrivals": 311211,
+      "passed": true
+    },
+    {
+      "file": "powerBI/vw_monthly_delay_causes.csv",
+      "rows": 60,
+      "attributed_delay_minutes": 23717749,
+      "passed": true
+    },
+    {
+      "file": "powerBI/vw_financial_performance.csv",
+      "rows": 5,
+      "FY2025": {
+        "fiscal_year": "2025",
+        "revenue_millions": "63364.0",
+        "operating_expenses_millions": "57542.0",
+        "operating_income_millions": "5822.0",
+        "net_income_millions": "5005.0",
+        "operating_margin_pct": "9.19",
+        "fuel_expenses_millions": "9819.0",
+        "salary_expenses_millions": "17520.0",
+        "non_fuel_expenses_millions": "47723.0",
+        "other_non_fuel_expenses_millions": "30203.0",
+        "operating_cash_flow_millions": "8342.0",
+        "fuel_share_of_expenses_pct": "17.06",
+        "revenue_growth_yoy_pct": "2.79"
+      },
+      "passed": true
+    },
+    {
+      "file": "powerBI/vw_fuel_economics.csv",
+      "rows": 5,
+      "FY2025": {
+        "fiscal_year": "2025",
+        "months_available": "12",
+        "gallons_consumed_millions": "4269.0",
+        "delta_avg_fuel_price": "2.3",
+        "eia_avg_spot_price": "2.118",
+        "fuel_expense_millions": "9819.0",
+        "consumption_growth_yoy_pct": "3.77",
+        "fuel_price_change_yoy_pct": "-10.51",
+        "fuel_expense_change_yoy_pct": "-7.07"
+      },
+      "passed": true
+    }
+  ]
+}

@@ -8,7 +8,7 @@ An independent portfolio project analyzing **1.63 million Delta-marketed domesti
 
 The project demonstrates the integration of data preparation, database development, analytical SQL, financial analysis, data modeling, and interactive executive reporting.
 
-> **Project status:** Operational analysis, financial analysis, and three Power BI pages completed. The retrospective ML notebook and exported results have been verified at export level. The business improvement case is a completed portfolio proposal. The existing fourth Power BI summary page has been checked against the exports and its verification note updated. Flight-level filtering and operational validation remain pending.
+> **Project status:** Operational and financial analysis, retrospective predictive modeling, the business improvement proposal, and the four-page Power BI report are complete for portfolio presentation. Independent replay passed for all 258,903 test flights. Live Power BI measures, cohort filters and report reloads were checked; the refreshed four-page PDF is included. This is a historical prototype, with no claim of production readiness or proven intervention savings.
 >
 > **Disclaimer:** Independent analysis using publicly available information. This project is not affiliated with or endorsed by Delta Air Lines.
 
@@ -495,7 +495,7 @@ EIA jet-fuel spot prices are external market benchmarks and should not be treate
 
 **Historical analysis**
 
-The dashboards describe historical performance. They do not establish causal relationships or predict future flight disruptions.
+The dashboards describe historical performance and retrospective model estimates. They do not establish causal relationships or guarantee future operational performance.
 
 ---
 
@@ -564,7 +564,7 @@ The [completed ML notebook](notebooks/02_delay_prediction.ipynb) evaluates sched
 | Alert share | 17.56% |
 | Brier score | 0.1713 |
 
-Verification recomputes probability metrics and reporting aggregates from exported rows. It does not rerun training, serialized-model scoring or SHAP generation. Earlier EDA and validation experiments limit holdout independence. Predicted mean risk (15.81%) is below observed test delay frequency (22.34%); no production-readiness or savings claim is made.
+Verification recomputes exported metrics and independently replays the supplied serialized model on all 258,903 test flights, with zero classification or risk-band mismatches. Training and SHAP were not rerun. Earlier EDA and validation experiments limit holdout independence. Predicted mean risk (15.81%) is below observed test delay frequency (22.34%); no production-readiness or savings claim is made.
 
 - [Four-page Power BI PDF](powerBI/Delta_Operational_Intelligence_Verified.pdf)
 - [Predictive page snapshot](powerBI/screenshots/04-Predictive_Intelligence.png)
@@ -572,7 +572,7 @@ Verification recomputes probability metrics and reporting aggregates from export
 - [Model artifact availability](outputs/model/README.md) — trained bundle, metadata and scoring helper
 - [Model card](outputs/MODEL_CARD.md)
 - [Independent export verification](outputs/results/independent_export_verification.json)
-- [Fourth Power BI page build guide](powerBI/ml_page/BUILD_GUIDE.md) — existing summary page verified; enhanced flight-level authoring assets prepared
+- [Fourth Power BI page build guide](powerBI/ml_page/BUILD_GUIDE.md) — implemented live, saved, reopened, and verified
 - [Business improvement case](docs/business_analysis_case.md) — completed portfolio proposal; no operational implementation
 
 The fourth page must remain labeled retrospective and distinct from the full-year descriptive pages. Flight-level predictions are provided separately for local reporting, consistent with the repository's existing policy of excluding large flight datasets.
@@ -612,3 +612,16 @@ ACCA Affiliate | MS in Business Analytics Candidate, Kent State University
 ---
 
 *Independent portfolio case study. All company names and financial figures are used for educational and analytical purposes. No affiliation with Delta Air Lines is implied.*
+
+## Completion and verification
+
+Operational and financial analysis, retrospective predictive modeling, the business improvement proposal, and the four-page Power BI report are complete for portfolio presentation. Independent replay passed for all 258,903 test flights. Live Power BI measures, cohort filters and report reloads were checked; the refreshed four-page PDF is included. This is a historical prototype, with no claim of production readiness or proven intervention savings.
+
+- [Plan-to-evidence completion checklist](docs/project_completion_checklist.md)
+- [Final verification report](docs/final_verification_report.md)
+- [Full model scoring replay](outputs/results/model_scoring_parity.json)
+- [All 99 live DAX definitions](powerBI/model/measure_inventory.json)
+- [Model reconstruction and relationship map](powerBI/model/README.md)
+- [Verified four-page PDF](powerBI/Delta_Operational_Intelligence_Verified.pdf)
+
+The original three-page PBIX remains a historical snapshot. The current four-page live report is evidenced by the refreshed PDF, source queries, model definitions and interaction checks.

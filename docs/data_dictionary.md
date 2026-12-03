@@ -975,3 +975,32 @@ This database and data dictionary demonstrate:
 **Disclaimer:** Independent analysis using publicly
 available information. Not affiliated with or endorsed
 by Delta Air Lines.
+
+## Predictive flight-level fact and lineage
+
+The full source contains 1,626,898 Delta-marketed domestic flights. Descriptive eligible arrivals are 1,600,753. ML eligibility excludes cancelled/diverted/unknown-target flights, requires scheduled elapsed time ≥30 minutes and positive distance, leaving 1,600,744. These populations must not share denominators indiscriminately. The retrospective test covers November–December 2025, with 258,903 rows.
+
+The live `MLPredictions` query reads nine reporting fields and derives nine more. Outcome fields are evaluation-only and are not inputs to the raw schedule scorer.
+
+| Field | Type | Meaning |
+|---|---|---|
+| flight_date | Date | Scheduled flight date; local retrospective cohort control |
+| flight_number | Text | Flight identifier component; not unique alone |
+| operating_carrier | Text | Actual operator; includes Delta regional partners |
+| origin / destination | Text | Directional airport codes |
+| delay_probability | Decimal | Saved calibrated delay estimate, not observed frequency |
+| predicted_delay | Integer 0/1 | Saved threshold-based alert; threshold 0.21260683033246058 |
+| actual_delay | Integer 0/1 | Arrival delay ≥15 minutes; evaluation label |
+| risk_level | Text | Saved validation-derived risk tier; not a causal explanation |
+| route | Text | origin + '-' + destination |
+| true_positive / false_positive / false_negative / true_negative | Integer 0/1 | Per-flight confusion contributions |
+| correct_prediction | Integer 0/1 | Predicted indicator equals actual label |
+| risk_sort | Integer | Low=1, Medium=2, High=3, Critical=4; chart currently ordered by observed rate |
+| month_start | Date | First day of flight month |
+| report_row_id | Integer | Stable sequence within the frozen reporting projection; not a universal flight key |
+
+The fitted model's 15 predictors are operating_carrier, origin, destination, day_of_week_number, route, scheduled_elapsed_time, distance_miles, departure_sin, departure_cos, arrival_sin, arrival_cos, scheduled_departure_minutes, scheduled_arrival_minutes, month_sin and month_cos. Eight raw schedule inputs reconstruct these features. Historical schedule snapshots at the proposed cutoff are not verified.
+
+Precision = TP/(TP+FP); recall = TP/(TP+FN); alert share = (TP+FP)/flights; observed delay rate = (TP+FN)/flights; Brier = mean((probability-label)^2); calibration gap = 100×(observed rate-mean probability) in percentage points; alert-yield lift = precision/observed rate. DAX ratios aggregate numerators/denominators and preserve blank results for zero denominators. Daily workload uses each selected day's cohort; the 20% comparison is hypothetical. Full-test ranking metrics are fixed references.
+
+The live model contains 13 visible tables and 99 measures. Its added fact is independent of the descriptive aggregates; automatic local date tables are generated separately. All definitions and exact relationships are recorded in `powerBI/model/`. The public reporting projection cannot replace the full schedule export for raw-input scoring replay.
