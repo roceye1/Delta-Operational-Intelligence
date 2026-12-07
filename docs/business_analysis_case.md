@@ -1,4 +1,4 @@
-# GFAM | Delta Business Analysis Improvement Case
+# Delta Business Analysis Improvement Case
 
 **Author:** Aamir Sohaib  
 **Status:** Completed portfolio proposal; operational implementation and stakeholder validation have not occurred.  

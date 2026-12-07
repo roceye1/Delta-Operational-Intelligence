@@ -9,7 +9,7 @@ This checklist reconciles the charter's three phases, the GitHub restoration his
 | Python cleaning and validation, database tables/dimensions | Complete, prior recorded execution | `src/`, `sql/01*`, PR #2 isolated rebuild |
 | SQL quality, operations, finance, expense and fuel analysis | Complete | `sql/02*`, `sql/03*`, methodology/validation documents |
 | Seven SQL reporting views | Complete and current exports rechecked | `sql/04*`, seven `powerBI/vw_*.csv`, reporting recheck JSON |
-| Executive, Operational and Financial Power BI pages | Complete and regression checked | Live report, original screenshots, refreshed PDF |
+| Executive, Operational and Financial Power BI pages | Complete and regression checked | Live report, current four-page screenshots, portfolio PDF |
 | Full DAX inventory and model documentation follow-up | Complete | 99 measures, ordered TMDL batches, calculated tables, relationship map and model README |
 | EDA notebook and business interpretation | Complete; saved execution inspected | `notebooks/01_exploration.ipynb`: 26 executed cells, zero saved errors |
 | Target, timing, leakage controls and engineered predictors | Complete with cutoff limitation | Modeling notebook, metadata, model card, independent raw-input scorer |
@@ -21,7 +21,7 @@ This checklist reconciles the charter's three phases, the GitHub restoration his
 | Flight-level Power BI ingestion and explicit DAX | Complete, live engine tested | Pinned public gzip, 18-column fact, 22 persisted MLP measures |
 | Predictive cards, risk/calibration/workload visuals and controls | Complete | Implemented field guide, live cohort checks and final screenshot |
 | Top-ten route exposure and filterable confusion matrix | Complete | Top N by flagged volume; selected-route totals explicitly labeled; dynamic confusion measure |
-| Save, reload, PDF and final visual checks | Complete | Final four-page PDF with all ten rows, full note and corrected workload label |
+| Save, reload, PDF and final visual checks | Complete | Current page screenshots with all ten rows, full note and corrected workload label; see the December 7 release update |
 | Specific operational problem and evidence | Complete as proposal | Business case and LGA/route/carrier/day monitoring exports |
 | Stakeholders, RACI, AS-IS/TO-BE, root-cause hypotheses | Complete as proposal | Business case |
 | MoSCoW business/functional/non-functional requirements | Complete | Business case requirement matrix |
@@ -34,3 +34,6 @@ This checklist reconciles the charter's three phases, the GitHub restoration his
 Independent future-year evaluation, historical cutoff timestamp evidence, stakeholder sign-off, a real airline intervention and demonstrated savings require information beyond this portfolio. They are not silently marked passed. A current four-page PBIX was not exported; the historical PBIX is preserved and current report/model evidence is supplied separately. Raw pipeline rebuild evidence is the prior merged PR record, while current export/model/report checks are newly performed.
 
 GitHub issue/pull-request history was checked: PR #1's initial backup limitations were superseded by merged PR #2's source restoration/rebuild record. No open standalone issue tasks were returned by the repository issues listing. This release adds the model/report evidence and reconciles the stale charter status.
+
+
+**December 7, 2026:** presentation and privacy release completed. See the release update in the final verification report.

@@ -35,3 +35,15 @@ The current report is a historical prototype, with a proposed 60-minute decision
 Mean predicted probability is 15.81% versus 22.34% observed delay frequency. The threshold yields 34.94% precision and 27.45% recall; 41,964 delays are missed. The hypothetical 20% share is exceeded on 27/61 days. Cohort/chart selections change the denominator; a filtered share is not network-wide staffing capacity. Full-test ROC-AUC/AP are fixed references; top-ten table totals apply only to its ranked routes.
 
 Future-year validation, timestamped feature audits, stakeholder-approved capacity/costs, prospective pilots and real savings require new evidence and remain outside this completed portfolio release. No claim of production acceptance, causal root-cause proof, exhaustive hyperparameter search, automated accessibility certification or pixel-identical four-page PBIX reconstruction is made. The original three-page PBIX remains historical; current evidence is the live saved report, final PDF and model/query source package.
+
+## Release update — December 7, 2026
+
+This update changes presentation and repository hygiene only. No data, model, measure definition or reported figure changed.
+
+| Change | Detail |
+|---|---|
+| PBIX removed | The three-page PBIX embedded a private cloud-storage data-source connection. It was deleted and removed from all branch histories. The report is documented by screenshots, the DAX inventory and the reconstruction guide. |
+| Report labels | Page 4 title corrected (an unrelated project prefix removed). Internal "MLP" measure prefixes and raw field names replaced with readable per-visual display names; underlying measure names are unchanged, so `measure_inventory.json` still matches the live model. |
+| Visual fixes | Original teal/navy/brown palette restored to the report theme; heatmap shows all twelve months; airport scatter uses a log scale; financial year axes run 2021–2025 in order; confusion matrix titled. |
+| Exports | Superseded PDFs (the earlier seven-page summary, which still described prediction as unfinished, and the four-page export with the old page 4 title) were replaced by current screenshots of all four pages and `powerBI/Delta_Portfolio_Carousel.pdf`. |
+| Figure recheck | All README headline figures, financial results and model metrics were recomputed again from the public CSV exports and the 258,903-row prediction extract; all matched. FY2025 revenue, operating income and margin also match Delta's published full-year 2025 results. |

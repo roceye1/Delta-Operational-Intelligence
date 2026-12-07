@@ -1,6 +1,6 @@
 # Power BI report identity and consolidation audit
 
-Audit date: 2026-11-30 (America/New_York). Independent GFAM portfolio project.
+Audit date: 2026-11-30 (America/New_York). Independent portfolio project.
 
 ## Canonical deliverables
 

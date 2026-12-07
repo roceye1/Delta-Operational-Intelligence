@@ -1,5 +1,5 @@
 // Create a blank query named MLDataFolder containing the quoted folder path.
-// Example: "C:\GFAM\local_powerbi_data"
+// Example: "C:\Data\local_powerbi_data"
 // Create another blank query named MLPredictions and paste this query.
 let
     Source = Csv.Document(

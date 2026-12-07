@@ -8,7 +8,7 @@ An independent portfolio project analyzing **1.63 million Delta-marketed domesti
 
 The project demonstrates the integration of data preparation, database development, analytical SQL, financial analysis, data modeling, and interactive executive reporting.
 
-> **Project status:** Operational and financial analysis, retrospective predictive modeling, the business improvement proposal, and the four-page Power BI report are complete for portfolio presentation. Independent replay passed for all 258,903 test flights. Live Power BI measures, cohort filters and report reloads were checked; the refreshed four-page PDF is included. This is a historical prototype, with no claim of production readiness or proven intervention savings.
+> **Project status:** Operational and financial analysis, retrospective predictive modeling, the business improvement proposal, and the four-page Power BI report are complete for portfolio presentation. Independent replay passed for all 258,903 test flights. Live Power BI measures, cohort filters and report reloads were checked; current screenshots of all four pages and a portfolio PDF are included. This is a historical prototype, with no claim of production readiness or proven intervention savings.
 >
 > **Disclaimer:** Independent analysis using publicly available information. This project is not affiliated with or endorsed by Delta Air Lines.
 
@@ -251,11 +251,12 @@ POWER BI SEMANTIC MODEL
         |-- Interactive Filters
         |
         v
-THREE EXECUTIVE DASHBOARDS
+FOUR-PAGE POWER BI REPORT
         |
         |-- Executive Overview
         |-- Operational Intelligence
         |-- Financial Intelligence
+        |-- Predictive Intelligence (LightGBM, retrospective test)
 ```
 
 ---
@@ -283,7 +284,7 @@ Python was used to process and standardize the project datasets before database 
 - [Fuel Data Cleaning](src/clean_fuel.py)
 - [Data Validation](src/validate_data.py)
 
-Large source datasets are intentionally excluded from version control.
+Large BTS flight files and the processed flight dataset are versioned with Git LFS, so a fresh clone can rebuild the pipeline (`git lfs pull`).
 
 ---
 
@@ -360,7 +361,7 @@ The model contains:
 - Financial-year relationships
 - DAX calculations for operational and financial KPIs
 
-More than 50 DAX measures were developed or configured across the semantic model, with additional display-oriented measures supporting financial reporting.
+The semantic model holds 99 documented DAX measures, including 22 flight-level measures for the predictive page. All definitions are exported in [`powerBI/model/measure_inventory.json`](powerBI/model/measure_inventory.json).
 
 ### Dashboard Pages
 
@@ -375,6 +376,10 @@ Airport, route, carrier, and delay-cause analysis.
 **Page 3 — Financial Intelligence**
 
 Financial trends, expense composition, operating margins, and cost variance analysis.
+
+**Page 4 — Predictive Intelligence**
+
+Retrospective delay-risk results: risk bands, calibration, daily alert workload, top-route exposure and a filterable confusion matrix (see section 13).
 
 ### Dashboard Validation
 
@@ -533,22 +538,26 @@ Delta-Operational-Intelligence/
 |   |   |-- 01-Executive_Overview.png
 |   |   |-- 02-Operational_Intelligence.png
 |   |   |-- 03-Financial_Intelligence.png
+|   |   |-- 04-Predictive_Intelligence.png
 |   |
-|   |-- Reporting CSV exports
-|   |-- Power BI reporting data workbook
+|   |-- Delta_Portfolio_Carousel.pdf   # 9-slide portfolio summary
+|   |-- model/                         # 99 DAX measures, relationships, calculated tables
+|   |-- ml_page/                       # Predictive page queries, measures, build guide
+|   |-- ml_data/                       # Public prediction extract and aggregates
+|   |-- Reporting CSV exports and Excel workbook
 |
 |-- data/
-|   |-- raw/          # Source datasets stored locally
+|   |-- raw/          # BTS, financial and EIA sources (large files via Git LFS)
 |   |-- processed/    # Analysis-ready datasets
 |
-|-- notebooks/
+|-- notebooks/        # 01 exploration, 02 delay prediction (both executed)
 |
-|-- outputs/
+|-- outputs/          # Model bundle, model card, results, verification scripts
 |
 |-- .gitignore
 ```
 
-Some documentation and notebooks are being updated as the portfolio is finalized. Large flight-level datasets are not included in the public repository.
+The editable Power BI file is not published: it embedded a private cloud-storage data-source connection. The report is documented through the screenshots, the portfolio PDF, the full DAX inventory and the model reconstruction guide.
 
 ---
 
@@ -566,8 +575,9 @@ The [completed ML notebook](notebooks/02_delay_prediction.ipynb) evaluates sched
 
 Verification recomputes exported metrics and independently replays the supplied serialized model on all 258,903 test flights, with zero classification or risk-band mismatches. Training and SHAP were not rerun. Earlier EDA and validation experiments limit holdout independence. Predicted mean risk (15.81%) is below observed test delay frequency (22.34%); no production-readiness or savings claim is made.
 
-- [Four-page Power BI PDF](powerBI/Delta_Operational_Intelligence_Verified.pdf)
-- [Predictive page snapshot](powerBI/screenshots/04-Predictive_Intelligence.png)
+![Delta Predictive Intelligence](powerBI/screenshots/04-Predictive_Intelligence.png)
+
+- [Portfolio summary PDF (9 slides)](powerBI/Delta_Portfolio_Carousel.pdf)
 - [Verification scope](docs/ml_verification.md)
 - [Model artifact availability](outputs/model/README.md) — trained bundle, metadata and scoring helper
 - [Model card](outputs/MODEL_CARD.md)
@@ -615,13 +625,13 @@ ACCA Affiliate | MS in Business Analytics Candidate, Kent State University
 
 ## Completion and verification
 
-Operational and financial analysis, retrospective predictive modeling, the business improvement proposal, and the four-page Power BI report are complete for portfolio presentation. Independent replay passed for all 258,903 test flights. Live Power BI measures, cohort filters and report reloads were checked; the refreshed four-page PDF is included. This is a historical prototype, with no claim of production readiness or proven intervention savings.
+Operational and financial analysis, retrospective predictive modeling, the business improvement proposal, and the four-page Power BI report are complete for portfolio presentation. Independent replay passed for all 258,903 test flights. Live Power BI measures, cohort filters and report reloads were checked; current screenshots of all four pages and a portfolio PDF are included. This is a historical prototype, with no claim of production readiness or proven intervention savings.
 
 - [Plan-to-evidence completion checklist](docs/project_completion_checklist.md)
 - [Final verification report](docs/final_verification_report.md)
 - [Full model scoring replay](outputs/results/model_scoring_parity.json)
 - [All 99 live DAX definitions](powerBI/model/measure_inventory.json)
 - [Model reconstruction and relationship map](powerBI/model/README.md)
-- [Verified four-page PDF](powerBI/Delta_Operational_Intelligence_Verified.pdf)
+- [Portfolio summary PDF](powerBI/Delta_Portfolio_Carousel.pdf)
 
-The original three-page PBIX remains a historical snapshot. The current four-page live report is evidenced by the refreshed PDF, source queries, model definitions and interaction checks.
+The PBIX file was removed on December 7, 2026 because it embedded a private data-source connection. The four-page report is evidenced by the current screenshots, the portfolio PDF, source queries, model definitions and interaction checks.
