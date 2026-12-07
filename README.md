@@ -634,4 +634,4 @@ Operational and financial analysis, retrospective predictive modeling, the busin
 - [Model reconstruction and relationship map](powerBI/model/README.md)
 - [Portfolio summary PDF](powerBI/Delta_Portfolio_Carousel.pdf)
 
-The PBIX file was removed on December 7, 2026 because it embedded a private data-source connection. The four-page report is evidenced by the current screenshots, the portfolio PDF, source queries, model definitions and interaction checks.
+The current four-page Power BI file, [`powerBI/Delta Operational Intelligence - Storytelling Redesign.pbix`](powerBI/Delta%20Operational%20Intelligence%20-%20Storytelling%20Redesign.pbix), was exported from the saved online report on December 7, 2026 (Executive, Operational, Financial and Predictive pages, with data). It replaces the earlier three-page snapshot. The page screenshots, portfolio PDF, source queries and model definitions document the same report.

@@ -938,7 +938,7 @@ The retrospective model and all 258,903 saved scores have been independently rep
 
 The [source package](model/README.md) contains all 99 live measure definitions, dependency-ordered TMDL, calculated-table expressions, the recorded relationship map and the new commit-pinned Web fact query. The visible model has 13 tables; INFO.VIEW reports ten active relationship rows, including seven business relationship records and three generated date-table links. Two reciprocal financial relationship records are preserved as observed. The new fact has no business link to descriptive aggregate tables.
 
-The current screenshots of all four pages (`powerBI/screenshots/`) and the portfolio PDF represent the saved report. The PBIX is not published because it embedded a private data-source connection (removed December 7, 2026).
+The current screenshots of all four pages (`powerBI/screenshots/`) and the portfolio PDF represent the saved report. The current four-page PBIX (`powerBI/Delta Operational Intelligence - Storytelling Redesign.pbix`) was exported from the saved online report on December 7, 2026 and replaces the earlier three-page snapshot.
 
 Prior end-to-end source restoration/rebuild evidence is recorded in merged PR #2; the current verification separately rechecks seven reporting CSVs, the fitted model and live report interactions. See `docs/final_verification_report.md` for the exact boundaries.
 

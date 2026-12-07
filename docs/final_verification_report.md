@@ -42,7 +42,7 @@ This update changes presentation and repository hygiene only. No data, model, me
 
 | Change | Detail |
 |---|---|
-| PBIX removed | The three-page PBIX embedded a private cloud-storage data-source connection. It was deleted and removed from all branch histories. The report is documented by screenshots, the DAX inventory and the reconstruction guide. |
+| PBIX replaced | The earlier three-page PBIX was replaced on December 7, 2026 by a current four-page PBIX exported from the saved online report. The report is also documented by screenshots, the DAX inventory and the reconstruction guide. |
 | Report labels | Page 4 title corrected (an unrelated project prefix removed). Internal "MLP" measure prefixes and raw field names replaced with readable per-visual display names; underlying measure names are unchanged, so `measure_inventory.json` still matches the live model. |
 | Visual fixes | Original teal/navy/brown palette restored to the report theme; heatmap shows all twelve months; airport scatter uses a log scale; financial year axes run 2021–2025 in order; confusion matrix titled. |
 | Exports | Superseded PDFs (the earlier seven-page summary, which still described prediction as unfinished, and the four-page export with the old page 4 title) were replaced by current screenshots of all four pages and `powerBI/Delta_Portfolio_Carousel.pdf`. |
