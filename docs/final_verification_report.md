@@ -1,12 +1,11 @@
 # Final verification report
 
-> **Update, December 8, 2026:** the current Power BI deliverable is the 17-page [Full Report](../powerBI/Delta%20Operational%20Intelligence%20-%20Full%20Report.pbix) (dashboards on pages 1-2). Statements below that refer to a four-page report describe the earlier version, now archived in `powerBI/archive/`.
 
 Verified December 2, 2026 (America/New_York). Independent portfolio project; not affiliated with Delta Air Lines.
 
 ## Result and evidence
 
-The three portfolio phases and the four-page Power BI implementation are complete. Verification separates new independent checks from saved notebook output and prior recorded pipeline evidence.
+The three portfolio phases and the Power BI report are complete (the report was rebuilt as a 17-page file on December 8, 2026; see the update section below). Verification separates new independent checks from saved notebook output and prior recorded pipeline evidence.
 
 | Check | Result | Evidence |
 |---|---|---|
@@ -23,7 +22,7 @@ The three portfolio phases and the four-page Power BI implementation are complet
 | Carrier and zero-alert UI cohorts | DL 165,490 flights, 31,717 alerts, TP 10,784; origin ABE 166 flights/zero alerts gives blank precision and lift | Model checks and carrier CSV |
 | LGA and empty cohort | Destination LGA 12,544 flights/2,826 alerts; impossible origin precision BLANK in DAX | Model checks and LGA CSV |
 | Descriptive regression | Executive 1,626,898 flights/81% displayed OTA; September 135,028 flights/16,861 delays/87% displayed OTA; operational charts populated; FY2025 revenue 63,364M/income 5,822M; FY2024 slicer 61.64B/6.00B/9.73% | Live report and reporting-source recheck |
-| Save/reopen/export | Report saved and reopened; final all-cohort view; four-page PDF; all ten route rows, corrected Days above 20% caption, complete limitations note and charts visually checked | PDF and predictive screenshot |
+| Save/reopen/export | Report saved and reopened; final all-cohort view; PDF export; all ten route rows, corrected Days above 20% caption, complete limitations note and charts visually checked | PDF and predictive screenshot |
 | Business proposal | Evidence, RACI, processes, hypotheses, requirements, acceptance gates, change risks and hypothetical scenarios completed | `docs/business_analysis_case.md` |
 
 The source manifest and merged PR history were reviewed. The repository issues listing contained two closed merged pull requests and no open standalone issue tasks at this check. Charter phases, documentation follow-ups and the predictive field guide are mapped in the completion checklist.
@@ -44,8 +43,19 @@ This update changes presentation and repository hygiene only. No data, model, me
 
 | Change | Detail |
 |---|---|
-| PBIX replaced | The earlier three-page PBIX was replaced on December 7, 2026 by a current four-page PBIX exported from the saved online report. The report is also documented by screenshots, the DAX inventory and the reconstruction guide. |
+| PBIX replaced | The earlier PBIX files (three-page, then four-page) were replaced on December 8, 2026 by the 17-page `powerBI/report/Delta Operational Intelligence - Full Report.pbix`. Earlier versions remain available in Git history only. |
 | Report labels | Page 4 title corrected (an unrelated project prefix removed). Internal "MLP" measure prefixes and raw field names replaced with readable per-visual display names; underlying measure names are unchanged, so `measure_inventory.json` still matches the live model. |
 | Visual fixes | Original teal/navy/brown palette restored to the report theme; heatmap shows all twelve months; airport scatter uses a log scale; financial year axes run 2021–2025 in order; confusion matrix titled. |
-| Exports | Superseded PDFs (the earlier seven-page summary, which still described prediction as unfinished, and the four-page export with the old page 4 title) were replaced by current screenshots of all four pages and `powerBI/Delta_Portfolio_Carousel.pdf`. |
+| Exports | All earlier PDFs (seven-page summary, four-page export, nine-slide carousel, verified summary) and the Excel data workbook were removed. They are replaced by `powerBI/report/Delta Operational Intelligence - Full Report.pdf` (17 pages) and 17 page screenshots in `powerBI/screenshots/`. The reporting CSVs remain the data exports. |
 | Figure recheck | All README headline figures, financial results and model metrics were recomputed again from the public CSV exports and the 258,903-row prediction extract; all matched. FY2025 revenue, operating income and margin also match Delta's published full-year 2025 results. |
+
+## December 8, 2026 update: 17-page report
+
+| Item | Detail |
+|---|---|
+| Scope | Presentation rebuild only. No data, model, DAX measure or reported figure changed. |
+| Report | Two dashboard pages first, then overview, descriptive, diagnostic, financial, predictive, prescriptive and verification pages (17 in total). Built on the existing semantic model, so the 99 documented measures are unchanged. |
+| Visual check | The report was imported into Power BI online and every page was viewed after import; layout problems found (scrolling tables, clipped labels, crowded date axis) were fixed and re-imported before release. |
+| PDF | Generated from the repository's reporting CSVs and model exports with the same 17-page layout. It is **not** a Power BI export. Headline figures, the route-table totals row and the confusion matrix were checked against the report. |
+| Not independently re-verified | The PDF and report were not re-reviewed by a second person, and the Power BI data refresh was not re-tested after the final import. |
+

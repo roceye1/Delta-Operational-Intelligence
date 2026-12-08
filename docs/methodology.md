@@ -1,6 +1,5 @@
 # Delta Air Lines | Project Methodology
 
-> **Update, December 8, 2026:** the current Power BI deliverable is the 17-page [Full Report](../powerBI/Delta%20Operational%20Intelligence%20-%20Full%20Report.pbix) (dashboards on pages 1-2). Statements below that refer to a four-page report describe the earlier version, now archived in `powerBI/archive/`.
 
 ## End-to-End Data Analytics, Financial Analysis & Business Intelligence
 
@@ -772,7 +771,7 @@ Three descriptive report pages were developed, followed by the completed fourth 
 
 ## 12.1 Executive Overview
 
-![Executive Overview](../powerBI/screenshots/01-Executive_Overview.png)
+![Executive Overview](../powerBI/screenshots/01-Executive_Dashboard.png)
 
 ### Purpose
 
@@ -799,7 +798,7 @@ executive KPI card.
 
 ## 12.2 Operational Intelligence
 
-![Operational Intelligence](../powerBI/screenshots/02-Operational_Intelligence.png)
+![Operational Intelligence](../powerBI/screenshots/05-Airports.png)
 
 ### Purpose
 
@@ -833,7 +832,7 @@ of those delays.
 
 ## 12.3 Financial Intelligence
 
-![Financial Intelligence](../powerBI/screenshots/03-Financial_Intelligence.png)
+![Financial Intelligence](../powerBI/screenshots/11-Financial_Performance.png)
 
 ### Purpose
 
@@ -1052,7 +1051,7 @@ real-time operational systems.
 Principal analytical results were
 reconciled during development.
 
-The current DAX/model source inventory and verification evidence are published. The original PBIX remains a historical three-page snapshot; a pixel-identical current four-page PBIX is not supplied. Prior pipeline rebuild evidence is recorded in merged PR #2.
+The current DAX/model source inventory and verification evidence are published. The current 17-page PBIX and PDF are in `powerBI/report/`. Prior pipeline rebuild evidence is recorded in merged PR #2.
 
 ---
 
@@ -1087,15 +1086,9 @@ Python and SQL implementation.
 
 The original extracted BTS monthly files and processed flight dataset are tracked through Git LFS, with source hashes in the manifest. Retrieve LFS content rather than treating pointer files as CSV data.
 
-The Power BI reporting workbook is available
-in the repository at:
+The seven reporting datasets used by the Power BI report are published as CSV files in `powerBI/` (`vw_*.csv`).
 
-powerBI/Delta_Operational_Intelligence_PowerBI_Data.xlsx
-
-It contains the seven reporting datasets
-used to develop the Power BI dashboards.
-
-The live model source package now includes all 99 measures, calculated-table expressions, relationships and the new fact query. A current four-page PBIX was not exported; the historical PBIX and complete live report are distinguished in the model README.
+The live model source package now includes all 99 measures, calculated-table expressions, relationships and the new fact query. The current 17-page PBIX is in `powerBI/report/`.
 
 Merged PR #2 records a prior isolated pipeline rebuild and source hash verification. The present verification rechecks the published reporting exports and live model; it does not claim a new raw-source pipeline rerun.
 

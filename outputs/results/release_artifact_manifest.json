@@ -1,13 +1,12 @@
 {
   "scope": "Final documentation, scoring and live Power BI evidence release",
-  "verification_date": "2026-12-02 America/New_York",
+  "verification_date": "2026-12-02 America/New_York (hashes refreshed 2026-12-08 after report rebuild and repository cleanup)",
   "prior_source_commit": "ea0611b644e3ff2ee754ef44d1cab8d2ce5de787",
   "checks": {
     "all_258903_model_scores_replayed": true,
     "export_metric_reconciliation": true,
     "seven_reporting_csv_rechecks": true,
     "live_powerbi_cohort_and_regression_checks": true,
-    "four_page_pdf_rendered_and_checked": true,
     "all_99_measure_records_match_live_inventory_after_whitespace_normalization": true,
     "markdown_links_resolve_against_repository": true,
     "python_scripts_and_model_notebook_cells_parse": true
@@ -15,16 +14,16 @@
   "files": [
     {
       "path": "README.md",
-      "size": 22103,
-      "git_sha": "2c321951fc0a46e6f37c21260aa4884ebf83cd7e",
-      "sha256": "059ef2d5c983ad00192752ffe50f387fdab63b2621ee6b0df96f6a26d1991dae",
+      "size": 24425,
+      "git_sha": "d23ede52e56957c94d442b6a6feba0e910535c8a",
+      "sha256": "63d0e8cc2cf6bf1bc557ff1407ca8a24466b8d98b00ce06c9590a0a9804704ca",
       "binary": false
     },
     {
       "path": "docs/business_analysis_case.md",
-      "size": 24906,
-      "git_sha": "3b03dc7a407454bd0b52dea7f3ac37c258046b46",
-      "sha256": "70ce8bca9cc0368ecbdd6724f6cbd9c03e6d424e3179805279fbafc2fd2f01a2",
+      "size": 24838,
+      "git_sha": "4aff2e131853baed7136710a400944a62e3835a8",
+      "sha256": "46bc296b8d8bf2b9755281f449b18fd6cd67ea274c5d4933cd4c9d4ff3a34631",
       "binary": false
     },
     {
@@ -36,44 +35,44 @@
     },
     {
       "path": "docs/final_verification_report.md",
-      "size": 5719,
-      "git_sha": "b21daebece5328ae8b4520c53e6564bea1d40a5e",
-      "sha256": "29c151198f68144524829b1be51240d1f2d66b6659da7b1997c43dd9da8ec658",
+      "size": 8402,
+      "git_sha": "59f68619d9a9096e5630a498c2a234c8e33714d2",
+      "sha256": "d61c9207cd92364b12222db5f3ebbd6f086eea5dc86afe210353401a3152c60c",
       "binary": false
     },
     {
       "path": "docs/methodology.md",
-      "size": 29992,
-      "git_sha": "6593fbb134adc4704e4d8c54ce8e4ee9df84973f",
-      "sha256": "c961831cc437a496e0c2c7ce39c6b1a16a9819bd9e1cfb7f8f09eba78bdad4af",
+      "size": 29745,
+      "git_sha": "557d6a8babcfb729c7880b6cca4721a52fcc448c",
+      "sha256": "eaec01fe00e673de20dac47b4a700b9555d231c8f7847b0905153ae168fd952b",
       "binary": false
     },
     {
       "path": "docs/ml_verification.md",
-      "size": 2881,
-      "git_sha": "e87ea8310a6b07495f9219d43b4ea3926f2a2c12",
-      "sha256": "7949cb4c367aeb08fa2cbb07d500e20aa27739d53ab2ccc1558b2199c5b30ef6",
+      "size": 2859,
+      "git_sha": "f39367030b6029646aa8b9a95cc005c23511fdaa",
+      "sha256": "e7af50a1c743893dff578d7d34cdfdfa6f5e5371dacaca044e880cf32c58c4c0",
       "binary": false
     },
     {
       "path": "docs/project_charter.md",
-      "size": 19126,
-      "git_sha": "f218765dfd93588331c012b7f0be3a75536268a1",
-      "sha256": "ca1190d98a7307d50e9a607145401bbb16ccf81785485d3cefeed6f6ef0b69c7",
+      "size": 19101,
+      "git_sha": "4325868ed662df442efda2485eddb7ab57994c70",
+      "sha256": "71f2a48eb719277b1a5818f3ea5d4b04d8d207c1b6beb139fcdc9be97022ee08",
       "binary": false
     },
     {
       "path": "docs/project_completion_checklist.md",
-      "size": 4528,
-      "git_sha": "2aaebbdb11ec72084f09a52aebcc2acc08e6382c",
-      "sha256": "8f5f3f798dea73b02d467bf82f38a5b2a5a8b7bfce7e01df7f11c4cb1e90a4e7",
+      "size": 4670,
+      "git_sha": "1e6fcc4812b1204c2510eba0e8ad3ec1f2d0a3e3",
+      "sha256": "a99f7a487468e7ade9bd965a7a24453068dba4de582fd7ce78967cd6b40e93e3",
       "binary": false
     },
     {
       "path": "docs/validation_report.md",
-      "size": 14825,
-      "git_sha": "57e204618e31b7e39ed43aa809dcf5d8c5b10c78",
-      "sha256": "e5744bcfa4764bfb780dfec4a7a3159a1a94ee65acb09164971b07368bc1250f",
+      "size": 15088,
+      "git_sha": "bc49e6027b6289089832fd9904a3d1b7c5342de3",
+      "sha256": "45aecba8e997c2c3a99d127c02386a84c0fb26ceddb5ef339899904bfc7af4c9",
       "binary": false
     },
     {
@@ -140,17 +139,10 @@
       "binary": false
     },
     {
-      "path": "powerBI/Delta_Operational_Intelligence_Verified.pdf",
-      "size": 252816,
-      "git_sha": "3b296798be2fe8718a5d59895c48c3ec8a919ab0",
-      "sha256": "87fdb1a9b88cb386c5cec759f079f77668c5124db9abeb117b285afe92aeb5d5",
-      "binary": true
-    },
-    {
       "path": "powerBI/POWER_BI_TECHNICAL_DOCUMENTATION.md",
-      "size": 25490,
-      "git_sha": "158d919a5e9dc94337a9967ba800fe8b159668a0",
-      "sha256": "a9dba974547c73709ea934f52576b4982e4aca0d95ad5d5441786276ea9082d7",
+      "size": 25297,
+      "git_sha": "b57c33729f425db03fe71bc62e5c79ae7aa0bbaf",
+      "sha256": "39ce8cdf16a155313c3119911cc30eacdfa3d04a8ec02856868d1c9a11540224",
       "binary": false
     },
     {
@@ -162,9 +154,9 @@
     },
     {
       "path": "powerBI/ml_page/BUILD_GUIDE.md",
-      "size": 4860,
-      "git_sha": "c1525e54067586d2c66dc962267a14d28de1fe1a",
-      "sha256": "80278561ca3389b9d0e8d0fe21bb1044d27384e4dbfee18198a437c0cc8fde69",
+      "size": 4864,
+      "git_sha": "76f43adc07de458328f7d51201f2919e6f965897",
+      "sha256": "6f8a3a62157d70783d7437ed1c59bf0d6365961b5045eb29c5f3b8509600a176",
       "binary": false
     },
     {
@@ -183,9 +175,9 @@
     },
     {
       "path": "powerBI/model/README.md",
-      "size": 3218,
-      "git_sha": "83f22e022452402e28bbc3628d47445cdd8017c4",
-      "sha256": "7df41560ec1ac668f13ebf78b36f8d31eedc56a0011728423853fafb9aeca397",
+      "size": 3177,
+      "git_sha": "ba4ded7983c4be41f20adb74f4d4304961d8a5b1",
+      "sha256": "82bcc53f146e2603d2fbc4b8cdfeca44faf51b42dc1b0d8d7ba898a65ff3c501",
       "binary": false
     },
     {
@@ -259,13 +251,6 @@
       "binary": false
     },
     {
-      "path": "powerBI/screenshots/04-Predictive_Intelligence.png",
-      "size": 297716,
-      "git_sha": "8041c5a35fa6dbfedb417ab4be51b04732a46e66",
-      "sha256": "465baf319a83b37c16a9883297fca8fe6cd4c422ba93c9885adc3b5932e03a40",
-      "binary": true
-    },
-    {
       "path": "requirements-ml-verification.txt",
       "size": 241,
       "git_sha": "f34d953cb580a70d4259a97ea650d800e3a2038e",
@@ -273,5 +258,5 @@
       "binary": false
     }
   ],
-  "note": "This manifest excludes itself. Byte hashes identify reviewed artifacts; final Git commit/tree verification is recorded separately."
+  "note": "This manifest excludes itself. Byte hashes identify the reviewed artifacts as of the December 8, 2026 cleanup; the earlier four-page PDF and screenshots it listed were removed. Final Git commit/tree verification is recorded separately."
 }

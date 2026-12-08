@@ -1,6 +1,6 @@
 # Page 4 — implemented field and reconstruction guide
 
-The fourth page of “Delta Operational Intelligence - Storytelling Redesign” is implemented, saved, reopened and verified. It is a retrospective evaluation page, separate from the full-year and consolidated-financial pages. The model is not approved for live operational decisions.
+The predictive pages (13-15) of “Delta Operational Intelligence - Full Report” are implemented, saved, reopened and verified. It is a retrospective evaluation page, separate from the full-year and consolidated-financial pages. The model is not approved for live operational decisions.
 
 ## Fact and measures
 

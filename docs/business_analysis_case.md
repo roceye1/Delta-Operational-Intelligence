@@ -39,7 +39,7 @@ The process problem is a proposed decision-support gap: retrospective reporting 
 
 The ML model is **LightGBM Advanced Tuned**, described as a retrospective risk-prioritization prototype. The proposed cutoff is 60 minutes before scheduled departure; historical schedule snapshots at that time remain unverified. The final notebook uses January–August for training, September for model selection, October 1–15 for calibration, October 16–31 for threshold selection, and November–December for retrospective testing. Earlier full-year EDA and validation experiments limit holdout independence. Departure-delay and recovery information belongs to retrospective outcome analysis and must not become a pre-departure predictor.
 
-Sources: [executed EDA](../notebooks/01_exploration.ipynb), [monthly operations](../powerBI/vw_monthly_operations.csv), [airport-month operations](../powerBI/vw_airport_monthly_operations.csv), [reporting SQL](../sql/04_powerbi_views.sql), and [report identity audit](powerbi_consolidation_audit.md).
+Sources: [executed EDA](../notebooks/01_exploration.ipynb), [monthly operations](../powerBI/vw_monthly_operations.csv), [airport-month operations](../powerBI/vw_airport_monthly_operations.csv), [reporting SQL](../sql/04_powerbi_views.sql).
 
 ## 3. Stakeholders and proposed governance
 

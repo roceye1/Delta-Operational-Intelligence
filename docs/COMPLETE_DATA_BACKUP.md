@@ -32,7 +32,7 @@ python3 src/validate_data.py
 
 ## Database and Power BI
 
-Run `src/load_postgres.py` against a **new, dedicated database/schema** to load the three processed CSVs and create the reporting views from `sql/`. See its `--help` for arguments. Existing `powerBI/vw_*.csv` exports and `powerBI/Delta_Operational_Intelligence_PowerBI_Data.xlsx` are reporting artifacts. The interactive PBIX requires Power BI Desktop, which is unavailable on macOS; compare exported view counts and columns in a PostgreSQL environment before refreshing it.
+Run `src/load_postgres.py` against a **new, dedicated database/schema** to load the three processed CSVs and create the reporting views from `sql/`. See its `--help` for arguments. Existing `powerBI/vw_*.csv` exports are reporting artifacts. The interactive PBIX in `powerBI/report/` requires Power BI Desktop (Windows) or the Power BI service; compare exported view counts and columns in a PostgreSQL environment before refreshing it.
 
 ## Before reclaiming Mac storage
 

@@ -1,6 +1,5 @@
 # Project plan mapped to evidence
 
-> **Update, December 8, 2026:** the current Power BI deliverable is the 17-page [Full Report](../powerBI/Delta%20Operational%20Intelligence%20-%20Full%20Report.pbix) (dashboards on pages 1-2). Statements below that refer to a four-page report describe the earlier version, now archived in `powerBI/archive/`.
 
 This checklist reconciles the charter's three phases, the GitHub restoration history and the implemented predictive-page work. “Complete” refers to portfolio deliverables, not airline production deployment. See the final verification report for the exact tests and limits.
 
@@ -11,7 +10,7 @@ This checklist reconciles the charter's three phases, the GitHub restoration his
 | Python cleaning and validation, database tables/dimensions | Complete, prior recorded execution | `src/`, `sql/01*`, PR #2 isolated rebuild |
 | SQL quality, operations, finance, expense and fuel analysis | Complete | `sql/02*`, `sql/03*`, methodology/validation documents |
 | Seven SQL reporting views | Complete and current exports rechecked | `sql/04*`, seven `powerBI/vw_*.csv`, reporting recheck JSON |
-| Executive, Operational and Financial Power BI pages | Complete and regression checked | Live report, current four-page screenshots, portfolio PDF |
+| Executive, Operational and Financial Power BI pages | Complete and regression checked | 17-page report (`powerBI/report/`), page screenshots, PDF |
 | Full DAX inventory and model documentation follow-up | Complete | 99 measures, ordered TMDL batches, calculated tables, relationship map and model README |
 | EDA notebook and business interpretation | Complete; saved execution inspected | `notebooks/01_exploration.ipynb`: 26 executed cells, zero saved errors |
 | Target, timing, leakage controls and engineered predictors | Complete with cutoff limitation | Modeling notebook, metadata, model card, independent raw-input scorer |
@@ -33,7 +32,7 @@ This checklist reconciles the charter's three phases, the GitHub restoration his
 
 ## Scientific and operational boundaries
 
-Independent future-year evaluation, historical cutoff timestamp evidence, stakeholder sign-off, a real airline intervention and demonstrated savings require information beyond this portfolio. They are not silently marked passed. A current four-page PBIX was not exported; the historical PBIX is preserved and current report/model evidence is supplied separately. Raw pipeline rebuild evidence is the prior merged PR record, while current export/model/report checks are newly performed.
+Independent future-year evaluation, historical cutoff timestamp evidence, stakeholder sign-off, a real airline intervention and demonstrated savings require information beyond this portfolio. They are not silently marked passed. The current 17-page PBIX is published in `powerBI/report/`, with model evidence supplied separately. Raw pipeline rebuild evidence is the prior merged PR record, while current export/model/report checks are newly performed.
 
 GitHub issue/pull-request history was checked: PR #1's initial backup limitations were superseded by merged PR #2's source restoration/rebuild record. No open standalone issue tasks were returned by the repository issues listing. This release adds the model/report evidence and reconciles the stale charter status.
 

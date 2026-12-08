@@ -1,6 +1,5 @@
 # Delta Air Lines | Data Quality & Validation Report
 
-> **Update, December 8, 2026:** the current Power BI deliverable is the 17-page [Full Report](../powerBI/Delta%20Operational%20Intelligence%20-%20Full%20Report.pbix) (dashboards on pages 1-2). Statements below that refer to a four-page report describe the earlier version, now archived in `powerBI/archive/`.
 
 **Project:** Operational & Financial Intelligence  
 **Analysis Period:** 2025 Flight Operations | 2021–2025 Financial & Fuel Data  
@@ -357,12 +356,16 @@ database without understanding the destructive effects.
 
 ## 7. Power BI Reporting Validation
 
-The canonical Power BI report contains four pages:
+The canonical Power BI report contains 17 pages:
 
-1. Executive Overview
-2. Operational Intelligence
-3. Financial Intelligence
-4. Predictive Intelligence — filterable November–December 2025 test flights
+1. Executive Operations Dashboard
+2. Financial and Predictive Dashboard
+3. Project Overview
+4-10. Descriptive and diagnostic operations (reliability, airports, heatmap, routes, carriers, delay causes, recovery)
+11-12. Financial performance, costs and fuel
+13-15. Delay-risk model results, risk bands and drivers, workload and routes (November–December 2025 test flights)
+16. Pilot proposal
+17. Verification and limits
 
 ### Semantic Model
 

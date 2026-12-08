@@ -1,6 +1,5 @@
 # Delta Air Lines | Power BI Technical Documentation
 
-> **Update, December 8, 2026:** the current Power BI deliverable is the 17-page [Full Report](Delta%20Operational%20Intelligence%20-%20Full%20Report.pbix) (dashboards on pages 1-2). Statements below that refer to a four-page report describe the earlier version, now archived in `powerBI/archive/`.
 
 ## Operational & Financial Intelligence
 
@@ -529,7 +528,7 @@ changes in total operating expenses.
 
 **Purpose:** Executive-level operational performance reporting.
 
-[View Executive Dashboard](screenshots/01-Executive_Overview.png)
+[View Executive Dashboard](screenshots/01-Executive_Dashboard.png)
 
 ## Key Visual Components
 
@@ -586,7 +585,7 @@ visualizations.
 
 **Purpose:** Identify and compare operational disruption patterns.
 
-[View Operational Dashboard](screenshots/02-Operational_Intelligence.png)
+[View Operational Dashboard](screenshots/05-Airports.png)
 
 ## Key Visual Components
 
@@ -678,7 +677,7 @@ operating environments, and reporting patterns.
 
 **Purpose:** Consolidated financial performance and FP&A reporting.
 
-[View Financial Dashboard](screenshots/03-Financial_Intelligence.png)
+[View Financial Dashboard](screenshots/11-Financial_Performance.png)
 
 ## Key Visual Components
 
@@ -907,7 +906,7 @@ the underlying causes of each disruption.
 
 ## Predictive Modeling
 
-The retrospective model and all 258,903 saved scores have been independently replayed. Page 4 is implemented with an 18-column flight-level fact and 22 persisted MLP measures, local cohort controls, daily calibration/workload charts, top-ten route table, dynamic confusion matrix and explicit limitations. All four pages were rechecked and the final PDF rendered. Historical cutoff availability and prospective validation remain scientific limitations. See the [implemented field guide](ml_page/BUILD_GUIDE.md) and [model source package](model/README.md).
+The retrospective model and all 258,903 saved scores have been independently replayed. Pages 13-15 are implemented with an 18-column flight-level fact and 22 persisted MLP measures, local cohort controls, daily calibration/workload charts, top-ten route table, dynamic confusion matrix and explicit limitations. All 17 pages were checked after import and the PDF rendered. Historical cutoff availability and prospective validation remain scientific limitations. See the [implemented field guide](ml_page/BUILD_GUIDE.md) and [model source package](model/README.md).
 
 ---
 
@@ -932,15 +931,15 @@ The retrospective model and all 258,903 saved scores have been independently rep
 
 ### Reporting Evidence
 
-- [Executive Overview](screenshots/01-Executive_Overview.png)
-- [Operational Intelligence](screenshots/02-Operational_Intelligence.png)
-- [Financial Intelligence](screenshots/03-Financial_Intelligence.png)
+- [Executive Overview](screenshots/01-Executive_Dashboard.png)
+- [Operational Intelligence](screenshots/05-Airports.png)
+- [Financial Intelligence](screenshots/11-Financial_Performance.png)
 
 ## Current model and report evidence
 
 The [source package](model/README.md) contains all 99 live measure definitions, dependency-ordered TMDL, calculated-table expressions, the recorded relationship map and the new commit-pinned Web fact query. The visible model has 13 tables; INFO.VIEW reports ten active relationship rows, including seven business relationship records and three generated date-table links. Two reciprocal financial relationship records are preserved as observed. The new fact has no business link to descriptive aggregate tables.
 
-The current screenshots of all four pages (`powerBI/screenshots/`) and the portfolio PDF represent the saved report. The current four-page PBIX (`powerBI/Delta Operational Intelligence - Storytelling Redesign.pbix`) was exported from the saved online report on December 7, 2026 and replaces the earlier three-page snapshot.
+The 17 page screenshots (`powerBI/screenshots/`) and the PDF (`powerBI/report/`) show the saved report. The 17-page PBIX (`powerBI/report/Delta Operational Intelligence - Full Report.pbix`) replaces all earlier versions.
 
 Prior end-to-end source restoration/rebuild evidence is recorded in merged PR #2; the current verification separately rechecks seven reporting CSVs, the fitted model and live report interactions. See `docs/final_verification_report.md` for the exact boundaries.
 
@@ -996,4 +995,4 @@ Financial Analyst, and FP&A Analyst roles.
 
 ## Predictive page completion — December 2, 2026
 
-The flight-level fact, measures and report visuals have been implemented and verified in Power BI. The model has 13 visible tables and 99 measures. The final source query, dependency-ordered measure definitions, bindings, cohort results and four-page PDF are linked in the model README and final verification report. The old local-file query remains an alternative, not the live service connection.
+The flight-level fact, measures and report visuals have been implemented and verified in Power BI. The model has 13 visible tables and 99 measures. The final source query, dependency-ordered measure definitions, bindings, cohort results and 17-page PDF are linked in the model README and final verification report. The old local-file query remains an alternative, not the live service connection.

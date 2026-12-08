@@ -1,6 +1,5 @@
 # Retrospective ML verification
 
-> **Update, December 8, 2026:** the current Power BI deliverable is the 17-page [Full Report](../powerBI/Delta%20Operational%20Intelligence%20-%20Full%20Report.pbix) (dashboards on pages 1-2). Statements below that refer to a four-page report describe the earlier version, now archived in `powerBI/archive/`.
 
 The completed notebook, exported predictions and live Power BI model reconcile across all 258,903 November–December 2025 test flights. Confusion counts are TP 15,880; FP 29,571; FN 41,964; TN 171,488. Export recomputation gives precision 34.94%, recall 27.45%, F1 0.3075, ROC-AUC 0.6373, average precision 0.3196 and Brier score 0.1713.
 
@@ -10,7 +9,7 @@ The completed notebook, exported predictions and live Power BI model reconcile a
 
 ## Live Power BI
 
-The existing four-page executive report now contains MLPredictions with 258,903 rows and 18 columns. A public commit-pinned gzip Web source avoids a local-file refresh dependency. Twenty-two persisted flight-level measures power dynamic KPIs, daily observed/predicted risk, alert-share diagnostics, risk rates, top-ten routes and the confusion matrix. November, December, carrier DL and an airport with no flagged flights were tested in the report. Empty-cohort ratios and LGA destination counts were checked in DAX. Original descriptive pages and their month/year controls were rechecked. The report was saved/reopened and the final four-page PDF rendered and visually inspected, including all ten route rows and the corrected workload label.
+The Power BI report's semantic model contains MLPredictions with 258,903 rows and 18 columns. A public commit-pinned gzip Web source avoids a local-file refresh dependency. Twenty-two persisted flight-level measures power dynamic KPIs, daily observed/predicted risk, alert-share diagnostics, risk rates, top-ten routes and the confusion matrix. November, December, carrier DL and an airport with no flagged flights were tested in the report. Empty-cohort ratios and LGA destination counts were checked in DAX. Original descriptive pages and their month/year controls were rechecked. The report was saved/reopened and the PDF rendered and visually inspected, including all ten route rows and the corrected workload label.
 
 ## Interpretation
 

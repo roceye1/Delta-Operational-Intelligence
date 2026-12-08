@@ -1,6 +1,5 @@
 # Delta Air Lines | Project Charter
 
-> **Update, December 8, 2026:** the current Power BI deliverable is the 17-page [Full Report](../powerBI/Delta%20Operational%20Intelligence%20-%20Full%20Report.pbix) (dashboards on pages 1-2). Statements below that refer to a four-page report describe the earlier version, now archived in `powerBI/archive/`.
 
 ## Operational & Financial Intelligence
 
@@ -262,7 +261,7 @@ The completed work includes:
 
 Merged [PR #2](https://github.com/roceye1/Delta-Operational-Intelligence/pull/2) records fresh-clone/LFS hash verification, byte-identical reconstruction of three processed CSVs, an isolated PostgreSQL load, and reconciliation of seven reporting views. This is prior recorded verification, not a new raw-data rerun in the present session. Private financial workbook originals remain private.
 
-The current verification rechecks all seven public reporting CSVs and the live report. All 99 DAX definitions, calculated-table expressions, a relationship map and the flight-level Web query are now supplied in [the model package](../powerBI/model/README.md). The original PBIX remains a three-page historical snapshot; the current report is represented by its four-page PDF and source/model package.
+The current verification rechecks all seven public reporting CSVs and the live report. All 99 DAX definitions, calculated-table expressions, a relationship map and the flight-level Web query are now supplied in [the model package](../powerBI/model/README.md). The current 17-page PBIX and matching PDF are in `powerBI/report/`, alongside the source/model package.
 
 ---
 
@@ -278,7 +277,7 @@ The current verification rechecks all seven public reporting CSVs and the live r
 | Chronological evaluation and class imbalance | January–August training, September selection, split October calibration/thresholding, November–December testing |
 | Classification errors, calibration and risk segmentation | Independently recomputed export metrics and full model replay for 258,903 flights |
 | Explainability and limitations | Exported global SHAP table/chart inspected; SHAP not independently regenerated |
-| Predictive findings in BI | Filterable fourth page, saved and reopened, with four-page PDF evidence |
+| Predictive findings in BI | Filterable predictive pages (13-15), saved and reopened, with 17-page PDF evidence |
 
 Precision is 34.94%, recall 27.45%, ROC-AUC 0.6373, average precision 0.3196 and Brier score 0.1713. These results support a historical prototype. Earlier EDA/experiments limit holdout independence; historical cutoff availability and future-year generalization are not proven. Full replay verifies the saved model, not independent retraining.
 
