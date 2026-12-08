@@ -1,5 +1,7 @@
 # Retrospective ML verification
 
+> **Update, December 8, 2026:** the current Power BI deliverable is the 17-page [Full Report](../powerBI/Delta%20Operational%20Intelligence%20-%20Full%20Report.pbix) (dashboards on pages 1-2). Statements below that refer to a four-page report describe the earlier version, now archived in `powerBI/archive/`.
+
 The completed notebook, exported predictions and live Power BI model reconcile across all 258,903 November–December 2025 test flights. Confusion counts are TP 15,880; FP 29,571; FN 41,964; TN 171,488. Export recomputation gives precision 34.94%, recall 27.45%, F1 0.3075, ROC-AUC 0.6373, average precision 0.3196 and Brier score 0.1713.
 
 ## Independent fitted-model replay

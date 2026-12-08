@@ -1,5 +1,7 @@
 # Delta Air Lines | Data Quality & Validation Report
 
+> **Update, December 8, 2026:** the current Power BI deliverable is the 17-page [Full Report](../powerBI/Delta%20Operational%20Intelligence%20-%20Full%20Report.pbix) (dashboards on pages 1-2). Statements below that refer to a four-page report describe the earlier version, now archived in `powerBI/archive/`.
+
 **Project:** Operational & Financial Intelligence  
 **Analysis Period:** 2025 Flight Operations | 2021–2025 Financial & Fuel Data  
 **Technologies:** Python, Pandas, PostgreSQL, SQL, Power BI, DAX  

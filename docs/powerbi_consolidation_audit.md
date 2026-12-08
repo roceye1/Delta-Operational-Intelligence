@@ -1,5 +1,7 @@
 # Power BI report identity and consolidation audit
 
+> **Update, December 8, 2026:** the current Power BI deliverable is the 17-page [Full Report](../powerBI/Delta%20Operational%20Intelligence%20-%20Full%20Report.pbix) (dashboards on pages 1-2). Statements below that refer to a four-page report describe the earlier version, now archived in `powerBI/archive/`.
+
 Audit date: 2026-11-30 (America/New_York). Independent portfolio project.
 
 ## Canonical deliverables

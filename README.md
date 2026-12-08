@@ -8,7 +8,7 @@ An independent portfolio project analyzing **1.63 million Delta-marketed domesti
 
 The project demonstrates the integration of data preparation, database development, analytical SQL, financial analysis, data modeling, and interactive executive reporting.
 
-> **Project status:** Operational and financial analysis, retrospective predictive modeling, the business improvement proposal, and the four-page Power BI report are complete for portfolio presentation. Independent replay passed for all 258,903 test flights. Live Power BI measures, cohort filters and report reloads were checked; current screenshots of all four pages and a portfolio PDF are included. This is a historical prototype, with no claim of production readiness or proven intervention savings.
+> **Project status:** Operational and financial analysis, retrospective predictive modeling, the business improvement proposal, and the 17-page Power BI report (two dashboard pages first) are complete for portfolio presentation. Independent replay passed for all 258,903 test flights. Power BI measures and report pages were checked after the final import; screenshots of all 17 pages and a matching 17-page PDF are included. This is a historical prototype, with no claim of production readiness or proven intervention savings.
 >
 > **Disclaimer:** Independent analysis using publicly available information. This project is not affiliated with or endorsed by Delta Air Lines.
 
@@ -56,7 +56,7 @@ How have Delta's revenue, operating expenses, profitability, and fuel economics 
 
 ## 2. Executive Performance Dashboard
 
-![Delta Executive Overview](powerBI/screenshots/01-Executive_Overview.png)
+![Delta Executive Overview](powerBI/screenshots/full-report/01-Executive_Dashboard.png)
 
 The Executive Overview provides an integrated summary of Delta-marketed domestic flight operations during 2025.
 
@@ -83,7 +83,7 @@ The Executive Overview provides an integrated summary of Delta-marketed domestic
 
 ## 3. Operational Intelligence Dashboard
 
-![Delta Operational Intelligence](powerBI/screenshots/02-Operational_Intelligence.png)
+![Delta Operational Intelligence](powerBI/screenshots/full-report/05-Airports.png)
 
 The Operational Intelligence dashboard investigates performance differences across airports, directional routes, operating carriers, and reported delay categories.
 
@@ -129,7 +129,7 @@ These categories describe reported attribution, not independently established ro
 
 ## 4. Financial Intelligence Dashboard
 
-![Delta Financial Intelligence](powerBI/screenshots/03-Financial_Intelligence.png)
+![Delta Financial Intelligence](powerBI/screenshots/full-report/11-Financial_Performance.png)
 
 The Financial Intelligence dashboard analyzes Delta Air Lines' consolidated financial results from 2021 through 2025.
 
@@ -251,12 +251,13 @@ POWER BI SEMANTIC MODEL
         |-- Interactive Filters
         |
         v
-FOUR-PAGE POWER BI REPORT
+17-PAGE POWER BI REPORT
         |
-        |-- Executive Overview
-        |-- Operational Intelligence
-        |-- Financial Intelligence
-        |-- Predictive Intelligence (LightGBM, retrospective test)
+        |-- Pages 1-2: Executive and Financial/Predictive dashboards
+        |-- Pages 3-10: Overview, descriptive and diagnostic operations
+        |-- Pages 11-12: Financial performance, costs and fuel
+        |-- Pages 13-15: LightGBM model results, risk bands, workload (retrospective test)
+        |-- Pages 16-17: Pilot proposal, verification and limits
 ```
 
 ---
@@ -534,11 +535,10 @@ Delta-Operational-Intelligence/
 |   |-- business_analysis_case.md
 |
 |-- powerBI/
-|   |-- screenshots/
-|   |   |-- 01-Executive_Overview.png
-|   |   |-- 02-Operational_Intelligence.png
-|   |   |-- 03-Financial_Intelligence.png
-|   |   |-- 04-Predictive_Intelligence.png
+|   |-- Delta Operational Intelligence - Full Report.pbix   # 17-page report
+|   |-- Delta Operational Intelligence - Full Report.pdf    # matching 17-page PDF
+|   |-- screenshots/full-report/   # 17 page images
+|   |-- archive/                   # earlier 4-page PBIX, superseded
 |   |
 |   |-- Delta_Portfolio_Carousel.pdf   # 9-slide portfolio summary
 |   |-- model/                         # 99 DAX measures, relationships, calculated tables
@@ -575,7 +575,7 @@ The [completed ML notebook](notebooks/02_delay_prediction.ipynb) evaluates sched
 
 Verification recomputes exported metrics and independently replays the supplied serialized model on all 258,903 test flights, with zero classification or risk-band mismatches. Training and SHAP were not rerun. Earlier EDA and validation experiments limit holdout independence. Predicted mean risk (15.81%) is below observed test delay frequency (22.34%); no production-readiness or savings claim is made.
 
-![Delta Predictive Intelligence](powerBI/screenshots/04-Predictive_Intelligence.png)
+![Delta Predictive Intelligence](powerBI/screenshots/full-report/13-Delay_Risk_Model_Results.png)
 
 - [Portfolio summary PDF (9 slides)](powerBI/Delta_Portfolio_Carousel.pdf)
 - [Verification scope](docs/ml_verification.md)
@@ -625,13 +625,14 @@ ACCA Affiliate | MS in Business Analytics Candidate, Kent State University
 
 ## Completion and verification
 
-Operational and financial analysis, retrospective predictive modeling, the business improvement proposal, and the four-page Power BI report are complete for portfolio presentation. Independent replay passed for all 258,903 test flights. Live Power BI measures, cohort filters and report reloads were checked; current screenshots of all four pages and a portfolio PDF are included. This is a historical prototype, with no claim of production readiness or proven intervention savings.
+Operational and financial analysis, retrospective predictive modeling, the business improvement proposal, and the 17-page Power BI report (two dashboard pages first) are complete for portfolio presentation. Independent replay passed for all 258,903 test flights. Power BI measures and report pages were checked after the final import; screenshots of all 17 pages and a matching 17-page PDF are included. This is a historical prototype, with no claim of production readiness or proven intervention savings.
 
 - [Plan-to-evidence completion checklist](docs/project_completion_checklist.md)
 - [Final verification report](docs/final_verification_report.md)
 - [Full model scoring replay](outputs/results/model_scoring_parity.json)
 - [All 99 live DAX definitions](powerBI/model/measure_inventory.json)
 - [Model reconstruction and relationship map](powerBI/model/README.md)
+- [Full report PDF (17 pages)](powerBI/Delta%20Operational%20Intelligence%20-%20Full%20Report.pdf)
 - [Portfolio summary PDF](powerBI/Delta_Portfolio_Carousel.pdf)
 
-The current four-page Power BI file, [`powerBI/Delta Operational Intelligence - Storytelling Redesign.pbix`](powerBI/Delta%20Operational%20Intelligence%20-%20Storytelling%20Redesign.pbix), was exported from the saved online report on December 7, 2026 (Executive, Operational, Financial and Predictive pages, with data). It replaces the earlier three-page snapshot. The page screenshots, portfolio PDF, source queries and model definitions document the same report.
+The current Power BI file, [`powerBI/Delta Operational Intelligence - Full Report.pbix`](powerBI/Delta%20Operational%20Intelligence%20-%20Full%20Report.pbix), has 17 pages: two dashboards first, then overview, descriptive, diagnostic, financial, predictive, prescriptive and verification pages (data and the 99 DAX measures included). It was imported to Power BI online and every page was visually checked on December 8, 2026. The PDF and the page screenshots in `powerBI/screenshots/full-report/` show the same content. The earlier four-page file is kept in `powerBI/archive/` for reference only.

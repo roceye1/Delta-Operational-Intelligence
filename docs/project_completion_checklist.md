@@ -1,5 +1,7 @@
 # Project plan mapped to evidence
 
+> **Update, December 8, 2026:** the current Power BI deliverable is the 17-page [Full Report](../powerBI/Delta%20Operational%20Intelligence%20-%20Full%20Report.pbix) (dashboards on pages 1-2). Statements below that refer to a four-page report describe the earlier version, now archived in `powerBI/archive/`.
+
 This checklist reconciles the charter's three phases, the GitHub restoration history and the implemented predictive-page work. “Complete” refers to portfolio deliverables, not airline production deployment. See the final verification report for the exact tests and limits.
 
 | Plan item | Status | Evidence |
